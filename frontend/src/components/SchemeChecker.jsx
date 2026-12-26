@@ -240,6 +240,30 @@ export default function SchemeChecker({ scheme, onBack }) {
         </a>
       </div>
 
+      <div className="card">
+        <h3 style={{ marginTop: 0 }}>{t('checker.detailsHeading')}</h3>
+        <div className="details-grid">
+          <div className="detail-tile">
+            <h4>{t('checker.benefitsLabel')}</h4>
+            <p style={{ margin: 0 }}>{displayBenefits}</p>
+          </div>
+          <div className="detail-tile">
+            <h4>{t('checker.documentsLabel')}</h4>
+            <ul style={{ margin: 0, paddingLeft: '1.15rem' }}>
+              {(displayDocs || []).map((doc, idx) => (
+                <li key={idx}>{doc}</li>
+              ))}
+            </ul>
+          </div>
+          <div className="detail-tile">
+            <h4>{t('checker.startDateLabel')}</h4>
+            <p style={{ margin: '0 0 0.65rem' }}>{startDate}</p>
+            <h4>{t('checker.lastDateLabel')}</h4>
+            <p style={{ margin: 0 }}>{lastDate}</p>
+          </div>
+        </div>
+      </div>
+
       <div className="checker-stepper" aria-label="Progress">
         <div className={`step-pill ${loadingLive ? 'active' : 'done'}`}>
           <span>1</span> {t('checker.steps.liveCheck')}
@@ -463,30 +487,6 @@ export default function SchemeChecker({ scheme, onBack }) {
               t={t}
             />
           )}
-
-          <div className="card">
-            <h3 style={{ marginTop: 0 }}>{t('checker.detailsHeading')}</h3>
-            <div className="details-grid">
-              <div className="detail-tile">
-                <h4>{t('checker.benefitsLabel')}</h4>
-                <p style={{ margin: 0 }}>{displayBenefits}</p>
-              </div>
-              <div className="detail-tile">
-                <h4>{t('checker.documentsLabel')}</h4>
-                <ul style={{ margin: 0, paddingLeft: '1.15rem' }}>
-                  {(displayDocs || []).map((doc, idx) => (
-                    <li key={idx}>{doc}</li>
-                  ))}
-                </ul>
-              </div>
-              <div className="detail-tile">
-                <h4>{t('checker.startDateLabel')}</h4>
-                <p style={{ margin: '0 0 0.65rem' }}>{startDate}</p>
-                <h4>{t('checker.lastDateLabel')}</h4>
-                <p style={{ margin: 0 }}>{lastDate}</p>
-              </div>
-            </div>
-          </div>
 
           {checklist && (
             <div className="card">

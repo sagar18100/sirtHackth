@@ -76,6 +76,18 @@ export default function SchemeList({ category, schemes, onBack, onSelectScheme }
         {visibleSchemes.map((scheme) => {
           const displayName = isHi ? scheme.nameHi : scheme.name;
           const displayBenefits = isHi ? scheme.benefitsHi : scheme.benefits;
+          const rawDocs = isHi ? scheme.documentsHi : scheme.documents;
+          const validDocs = (rawDocs || []).filter(
+            (doc) => doc && doc !== 'Not found' && doc !== 'नहीं मिला'
+          );
+          const startDate =
+            scheme.startDate && scheme.startDate !== 'Not found'
+              ? scheme.startDate
+              : t('checker.notFound');
+          const lastDate =
+            scheme.lastDate && scheme.lastDate !== 'Not found'
+              ? scheme.lastDate
+              : t('checker.notFound');
           const verifiedLabel =
             scheme.verified && scheme.lastVerified
               ? t('schemeCard.verifiedOn', {
@@ -96,7 +108,7 @@ export default function SchemeList({ category, schemes, onBack, onSelectScheme }
                     {t('schemeCard.rulesBadge', { count: scheme.rules?.length || 0 })}
                   </span>
                   <span className="badge badge-muted">
-                    {t('benefitsPage.docsBadge', { count: scheme.documents?.length || 0 })}
+                    {t('benefitsPage.docsBadge', { count: validDocs.length })}
                   </span>
                   {isHi && scheme.machineTranslatedHi && (
                     <span className="badge badge-muted">{t('schemeCard.machineTranslated')}</span>
@@ -107,6 +119,39 @@ export default function SchemeList({ category, schemes, onBack, onSelectScheme }
                 <p style={{ fontSize: '0.9rem', color: 'var(--text-muted)', marginTop: '0.4rem' }}>
                   {displayBenefits}
                 </p>
+
+                <div className="scheme-meta-grid">
+                  <div className="scheme-meta-box">
+                    <span className="scheme-meta-label">{t('checker.startDateLabel')}</span>
+                    <strong className="scheme-meta-value">{startDate}</strong>
+                  </div>
+                  <div className="scheme-meta-box">
+                    <span className="scheme-meta-label">{t('checker.lastDateLabel')}</span>
+                    <strong className="scheme-meta-value">{lastDate}</strong>
+                  </div>
+                </div>
+
+                <div className="scheme-docs-preview">
+                  <div className="scheme-meta-label" style={{ marginBottom: '0.3rem' }}>
+                    {t('checker.documentsLabel')}
+                  </div>
+                  {validDocs.length > 0 ? (
+                    <ul>
+                      {validDocs.slice(0, 3).map((doc, idx) => (
+                        <li key={idx}>{doc}</li>
+                      ))}
+                      {validDocs.length > 3 && (
+                        <li className="scheme-docs-more">
+                          {t('benefitsPage.moreDocs', { count: validDocs.length - 3 })}
+                        </li>
+                      )}
+                    </ul>
+                  ) : (
+                    <span style={{ fontSize: '0.84rem', color: 'var(--text-muted)' }}>
+                      {t('checker.notFound')}
+                    </span>
+                  )}
+                </div>
               </div>
 
               <div className="meta-row" style={{ justifyContent: 'space-between' }}>

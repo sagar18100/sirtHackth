@@ -62,6 +62,7 @@
     "sortDeadlines": "With Dates",
     "sortQuick": "Fewest Rules First",
     "docsBadge": "{{count}} docs",
+    "moreDocs": "+{{count}} more required documents (open checker for full list)",
     "retryTitle": "Unable to reach the Backend Agent",
     "retryHint": "Make sure the backend server is running in backend/ (npm start on port 5001), then click Retry.",
     "retryButton": "Retry Connection",
