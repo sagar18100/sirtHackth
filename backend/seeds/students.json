@@ -1,0 +1,194 @@
+[
+  {
+    "slug": "nmmss-scholarship",
+    "name": "National Means-cum-Merit Scholarship Scheme (NMMSS)",
+    "nameHi": "राष्ट्रीय आय एवं योग्यता आधारित छात्रवृत्ति योजना (NMMSS)",
+    "category": "Students",
+    "officialUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2330936",
+    "portalUrl": "https://scholarships.gov.in",
+    "sourceLanguage": "en",
+    "rules": [
+      {
+        "field": "currentClass",
+        "operator": "eq",
+        "value": 9,
+        "quote": "The scheme provides one lakh fresh scholarships every year to eligible Class IX students who qualify in the selection examination conducted by the respective State/UT Governments.",
+        "labelEn": "Must be studying in Class IX (for fresh scholarship)",
+        "labelHi": "कक्षा 9 में अध्ययनरत होना चाहिए (नई छात्रवृत्ति के लिए)"
+      },
+      {
+        "field": "schoolType",
+        "operator": "in",
+        "value": ["government", "government_aided", "local_body"],
+        "quote": "Eligible students studying in state government and government-aided schools and also schools managed by local self governments, receive ₹12,000 per annum",
+        "labelEn": "Must study in a State Government, Government-aided, or local body school",
+        "labelHi": "राज्य सरकार, सरकारी सहायता प्राप्त या स्थानीय निकाय विद्यालय में अध्ययनरत होना चाहिए"
+      },
+      {
+        "field": "class7Percentage",
+        "operator": "gte",
+        "value": 55,
+        "quote": "For appearing in the selection test, students must have secured at least 55 per cent marks or equivalent grade in Class VII, with a 5-percentage point relaxation for SC/ST students.",
+        "labelEn": "Minimum 55% marks in Class VII (50% for SC/ST)",
+        "labelHi": "कक्षा 7 में न्यूनतम 55% अंक (अनुसूचित जाति/जनजाति के लिए 50%)"
+      },
+      {
+        "field": "annualFamilyIncome",
+        "operator": "lte",
+        "value": 350000,
+        "quote": "The parental income of the applicant should not exceed ₹3.50 lakh per annum.",
+        "labelEn": "Annual parental income must not exceed ₹3,50,000",
+        "labelHi": "माता-पिता की वार्षिक आय ₹3.50 लाख से अधिक नहीं होनी चाहिए"
+      }
+    ],
+    "benefits": "₹12,000 per annum transferred directly to the student's bank account through DBT, continued from Class IX to XII on renewal.",
+    "benefitsHi": "डीबीटी के माध्यम से छात्र के बैंक खाते में प्रति वर्ष ₹12,000, नवीनीकरण पर कक्षा 9 से 12 तक जारी।",
+    "documents": [
+      "Not found"
+    ],
+    "documentsHi": [
+      "नहीं मिला"
+    ],
+    "startDate": "June 1, 2026",
+    "lastDate": "November 15, 2026",
+    "lastVerified": null,
+    "verified": false,
+    "machineTranslatedHi": true
+  },
+  {
+    "slug": "aicte-pragati-scholarship",
+    "name": "AICTE Pragati Scholarship Scheme",
+    "nameHi": "एआईसीटीई प्रगति छात्रवृत्ति योजना",
+    "category": "Students",
+    "officialUrl": "https://pib.gov.in/PressReleasePage.aspx?PRID=1779333",
+    "portalUrl": "https://scholarships.gov.in",
+    "sourceLanguage": "en",
+    "rules": [
+      {
+        "field": "gender",
+        "operator": "eq",
+        "value": "female",
+        "quote": "To encourage girl students to pursue Technical Education, the All India Council for Technical Education (AICTE) has been implementing scholarship scheme namely AICTE Pragati Scholarship Scheme since 2014-15.",
+        "labelEn": "Applicant must be a girl student",
+        "labelHi": "आवेदक छात्रा होनी चाहिए"
+      },
+      {
+        "field": "isAicteApprovedTechnicalCourse",
+        "operator": "boolean",
+        "value": true,
+        "quote": "Students admitted in AICTE approved institutions in 1st year of Degree/ Diploma level course or 2nd year of Degree/ Diploma level course through lateral entry.",
+        "labelEn": "Admitted to 1st year (or 2nd year lateral entry) of Degree/Diploma in an AICTE-approved institution",
+        "labelHi": "एआईसीटीई अनुमोदित संस्थान में डिग्री/डिप्लोमा के प्रथम वर्ष (या लेटरल एंट्री से द्वितीय वर्ष) में प्रवेशित"
+      },
+      {
+        "field": "girlChildRankInFamily",
+        "operator": "lte",
+        "value": 2,
+        "quote": "Maximum two girls per family.",
+        "labelEn": "Maximum two girls per family can avail the scholarship",
+        "labelHi": "प्रति परिवार अधिकतम दो छात्राएं लाभ ले सकती हैं"
+      },
+      {
+        "field": "annualFamilyIncome",
+        "operator": "lt",
+        "value": 800000,
+        "quote": "Total income of the family less than Rs. 8 lakh per annum.",
+        "labelEn": "Total annual family income must be less than ₹8,00,000",
+        "labelHi": "परिवार की कुल वार्षिक आय ₹8 लाख से कम होनी चाहिए"
+      }
+    ],
+    "benefits": "Rs. 50,000/- per annum disbursed to selected girl students pursuing technical Degree or Diploma courses.",
+    "benefitsHi": "तकनीकी डिग्री या डिप्लोमा पाठ्यक्रम करने वाली चयनित छात्राओं को प्रति वर्ष ₹50,000 प्रदान किए जाते हैं।",
+    "documents": [
+      "Not found"
+    ],
+    "documentsHi": [
+      "नहीं मिला"
+    ],
+    "startDate": "Not found",
+    "lastDate": "Not found",
+    "lastVerified": null,
+    "verified": false,
+    "machineTranslatedHi": true
+  },
+  {
+    "slug": "aicte-saksham-scholarship",
+    "name": "Saksham Scholarship Scheme",
+    "nameHi": "सक्षम छात्रवृत्ति योजना",
+    "category": "Students",
+    "officialUrl": "https://pib.gov.in/PressReleasePage.aspx?PRID=1525220",
+    "portalUrl": "https://scholarships.gov.in",
+    "sourceLanguage": "en",
+    "rules": [
+      {
+        "field": "isDifferentlyAbled",
+        "operator": "boolean",
+        "value": true,
+        "quote": "Saksham Scholarship Scheme was launched in 2014-15, with the objective of encouraging economically weaker differently abled students to pursue technical education at Diploma and Degree levels.",
+        "labelEn": "Applicant must be a differently abled student",
+        "labelHi": "आवेदक दिव्यांग छात्र होना चाहिए"
+      },
+      {
+        "field": "isAicteApprovedTechnicalCourse",
+        "operator": "boolean",
+        "value": true,
+        "quote": "making differently abled students, who were directly admitted to All India Council for Technical Education approved institutions, also eligible to apply for the scholarship.",
+        "labelEn": "Admitted to an AICTE-approved institution at Diploma or Degree level",
+        "labelHi": "एआईसीटीई अनुमोदित संस्थान में डिप्लोमा या डिग्री स्तर पर प्रवेशित होना चाहिए"
+      }
+    ],
+    "benefits": "Rs. 30,000 towards tuition fee reimbursement and Rs. 20,000 as contingency allowance per annum (support for Aids and Assistive Devices where tuition is exempted/lower).",
+    "benefitsHi": "प्रति वर्ष ₹30,000 ट्यूशन शुल्क प्रतिपूर्ति और ₹20,000 आकस्मिक भत्ता (जहां ट्यूशन शुल्क कम या माफ हो वहां सहायक उपकरणों के लिए सहायता)।",
+    "documents": [
+      "Not found"
+    ],
+    "documentsHi": [
+      "नहीं मिला"
+    ],
+    "startDate": "Not found",
+    "lastDate": "Not found",
+    "lastVerified": null,
+    "verified": false,
+    "machineTranslatedHi": true
+  },
+  {
+    "slug": "pm-vidyalaxmi",
+    "name": "PM Vidyalaxmi Scheme",
+    "nameHi": "पीएम विद्यालक्ष्मी योजना",
+    "category": "Students",
+    "officialUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2071232",
+    "portalUrl": "Not found",
+    "sourceLanguage": "en",
+    "rules": [
+      {
+        "field": "annualFamilyIncome",
+        "operator": "lte",
+        "value": 800000,
+        "quote": "Shri Pradhan mentioned that students having annual family income of up to ₹8 lakh shall be eligible to get 3% interest subvention on education loans up to ₹10 lakh and loans up to ₹7.5 lakhs shall be eligible for 75% credit guarantee.",
+        "labelEn": "Annual family income must be up to ₹8,00,000 (for 3% interest subvention)",
+        "labelHi": "वार्षिक पारिवारिक आय ₹8,00,000 तक होनी चाहिए (3% ब्याज अनुदान के लिए)"
+      },
+      {
+        "field": "isAdmittedTop860NirfHei",
+        "operator": "boolean",
+        "value": true,
+        "quote": "He said that education loans under PM Vidyalaxmi will be facilitated to students securing admissions in the top 860 HEIs of the country based on NIRF.",
+        "labelEn": "Must secure admission in one of the top 860 NIRF-ranked Higher Education Institutions (HEIs)",
+        "labelHi": "एनआईआरएफ रैंकिंग के आधार पर देश के शीर्ष 860 उच्च शिक्षण संस्थानों में प्रवेश प्राप्त होना चाहिए"
+      }
+    ],
+    "benefits": "Collateral-free, guarantor-free education loans with 3% interest subvention on loans up to ₹10 lakh (for annual family income up to ₹8 lakh) and 75% credit guarantee on loans up to ₹7.5 lakh.",
+    "benefitsHi": "₹8 लाख तक वार्षिक पारिवारिक आय वाले छात्रों को ₹10 लाख तक के शिक्षा ऋण पर 3% ब्याज अनुदान और ₹7.5 लाख तक के ऋण पर 75% क्रेडिट गारंटी के साथ बिना गारंटर शिक्षा ऋण।",
+    "documents": [
+      "Not found"
+    ],
+    "documentsHi": [
+      "नहीं मिला"
+    ],
+    "startDate": "Not found",
+    "lastDate": "Not found",
+    "lastVerified": null,
+    "verified": false,
+    "machineTranslatedHi": true
+  }
+]

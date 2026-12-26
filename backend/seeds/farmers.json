@@ -1,0 +1,188 @@
+[
+  {
+    "slug": "pm-kisan",
+    "name": "Pradhan Mantri Kisan Samman Nidhi (PM-KISAN)",
+    "nameHi": "प्रधानमंत्री किसान सम्मान निधि (पीएम-किसान)",
+    "category": "Farmers",
+    "officialUrl": "https://pib.gov.in/PressReleasePage.aspx?PRID=2242295",
+    "portalUrl": "https://pmkisan.gov.in",
+    "sourceLanguage": "en",
+    "rules": [
+      {
+        "field": "hasCultivableLand",
+        "operator": "boolean",
+        "value": true,
+        "quote": "The Pradhan Mantri Kisan Samman Nidhi (PM-KISAN) is a centrally sponsored scheme launched on 24 February 2019 to provide assured income support to landholding farmer families with cultivable land nationwide.",
+        "labelEn": "Must be a landholding farmer family with cultivable land",
+        "labelHi": "कृषि योग्य भूमि वाला भूमिधारक किसान परिवार होना चाहिए"
+      },
+      {
+        "field": "isIncomeTaxPayer",
+        "operator": "boolean",
+        "value": false,
+        "quote": "Additionally, States and Union Territories are required to initiate recovery proceedings in cases where benefits have been disbursed to ineligible individuals, including income tax payers, government employees, public sector undertaking (PSU) personnel, and holders of constitutional posts.",
+        "labelEn": "Must not be an income tax payer",
+        "labelHi": "आयकर दाता नहीं होना चाहिए"
+      },
+      {
+        "field": "isGovtOrPsuEmployee",
+        "operator": "boolean",
+        "value": false,
+        "quote": "ineligible individuals, including income tax payers, government employees, public sector undertaking (PSU) personnel, and holders of constitutional posts.",
+        "labelEn": "Must not be a government employee, PSU personnel, or constitutional post holder",
+        "labelHi": "सरकारी कर्मचारी, पीएसयू कर्मी या संवैधानिक पद धारक नहीं होना चाहिए"
+      }
+    ],
+    "benefits": "Annual financial assistance of ₹6,000, disbursed in three equal instalments of ₹2,000 through Direct Benefit Transfer (DBT).",
+    "benefitsHi": "प्रत्यक्ष लाभ अंतरण (DBT) के माध्यम से तीन बराबर ₹2,000 की किस्तों में प्रति वर्ष ₹6,000 की वित्तीय सहायता।",
+    "documents": [
+      "Digitised land ownership records (seeded on PM-KISAN portal)",
+      "Bank account details linked with Aadhaar",
+      "Aadhaar-based e-KYC verification"
+    ],
+    "documentsHi": [
+      "डिजिटल भूमि स्वामित्व अभिलेख (पीएम-किसान पोर्टल पर सीडेड)",
+      "आधार से जुड़ा बैंक खाता विवरण",
+      "आधार आधारित ई-केवाईसी सत्यापन"
+    ],
+    "startDate": "Not found",
+    "lastDate": "Not found",
+    "lastVerified": null,
+    "verified": false,
+    "machineTranslatedHi": true
+  },
+  {
+    "slug": "pm-kmy",
+    "name": "Pradhan Mantri Kisan Maandhan Yojana (PM-KMY)",
+    "nameHi": "प्रधानमंत्री किसान मानधन योजना (पीएम-केएमवाई)",
+    "category": "Farmers",
+    "officialUrl": "https://pib.gov.in/PressReleasePage.aspx?PRID=2053142",
+    "portalUrl": "https://www.pmkmy.gov.in",
+    "sourceLanguage": "en",
+    "rules": [
+      {
+        "field": "age",
+        "operator": "gte",
+        "value": 18,
+        "quote": "Farmers aged between 18 and 40 years need to contribute between Rs. 55 to Rs. 200 per month until they turn 60.",
+        "labelEn": "Entry age must be at least 18 years",
+        "labelHi": "प्रवेश आयु कम से कम 18 वर्ष होनी चाहिए"
+      },
+      {
+        "field": "age",
+        "operator": "lte",
+        "value": 40,
+        "quote": "Farmers aged between 18 and 40 years need to contribute between Rs. 55 to Rs. 200 per month until they turn 60.",
+        "labelEn": "Entry age must not exceed 40 years",
+        "labelHi": "प्रवेश आयु 40 वर्ष से अधिक नहीं होनी चाहिए"
+      },
+      {
+        "field": "landHoldingHectares",
+        "operator": "lte",
+        "value": 2,
+        "quote": "All farmers with cultivable land holdings of up to 2 hectares and listed in state/UT land records as of 1st August 2019 are eligible for benefits under the scheme.",
+        "labelEn": "Cultivable land holding must be up to 2 hectares (Small and Marginal Farmer)",
+        "labelHi": "कृषि योग्य भूमि 2 हेक्टेयर तक होनी चाहिए (लघु एवं सीमांत किसान)"
+      }
+    ],
+    "benefits": "Assured minimum monthly pension of Rs. 3,000 after attaining age 60, plus 50% family pension (Rs. 1,500/month) for spouse; matching government contribution.",
+    "benefitsHi": "60 वर्ष की आयु के बाद न्यूनतम ₹3,000 मासिक पेंशन, जीवनसाथी के लिए 50% (₹1,500/माह) पारिवारिक पेंशन और सरकार द्वारा बराबर अंशदान।",
+    "documents": [
+      "Farmer's / Spouse's name and date of birth proof",
+      "Bank account details with IFSC / MICR code",
+      "Active mobile number",
+      "Aadhaar verification (at CSC or portal)"
+    ],
+    "documentsHi": [
+      "किसान/जीवनसाथी का नाम और जन्मतिथि प्रमाण",
+      "IFSC / MICR कोड सहित बैंक खाता विवरण",
+      "सक्रिय मोबाइल नंबर",
+      "आधार सत्यापन (सीएससी या पोर्टल पर)"
+    ],
+    "startDate": "Not found",
+    "lastDate": "Not found",
+    "lastVerified": null,
+    "verified": false,
+    "machineTranslatedHi": true
+  },
+  {
+    "slug": "agriculture-infrastructure-fund",
+    "name": "Agriculture Infrastructure Fund (AIF)",
+    "nameHi": "कृषि अवसंरचना निधि (AIF)",
+    "category": "Farmers",
+    "officialUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2222807",
+    "portalUrl": "Not found",
+    "sourceLanguage": "en",
+    "rules": [
+      {
+        "field": "isFarmingEntityOrGroup",
+        "operator": "boolean",
+        "value": true,
+        "quote": "The loan component can be converged where groups of farmers organized as Self Help Groups (SHGs), Joint Liability Groups (JLGs), Water User Associations, Cooperatives, or similar entities create such facilities eligible under AIF.",
+        "labelEn": "Must be an eligible farmer/FPO/SHG/JLG/Cooperative/agricultural entity",
+        "labelHi": "पात्र किसान/एफपीओ/एसएचजी/जेएलजी/सहकारी संस्था होना चाहिए"
+      },
+      {
+        "field": "isPostHarvestOrSolarPumpProject",
+        "operator": "boolean",
+        "value": true,
+        "quote": "The Agriculture Infrastructure Fund (AIF) is a Central Sector Scheme to mobilize medium and long-term debt financing for the development of post-harvest management infrastructure and community farming assets.",
+        "labelEn": "Project must be for post-harvest management infrastructure, community farming assets, or solar pump convergence",
+        "labelHi": "परियोजना फसल-कटाई उपरांत प्रबंधन अवसंरचना, सामुदायिक कृषि परिसंपत्ति या सौर पंप अभिसरण के लिए होनी चाहिए"
+      }
+    ],
+    "benefits": "Medium and long-term debt financing with 3% per annum interest subvention and credit guarantee coverage for loans up to ₹2 crore under CGTMSE and NABSanrakshan.",
+    "benefitsHi": "सीजीटीएमएसई और नबसंरक्षण के अंतर्गत ₹2 करोड़ तक के ऋण पर क्रेडिट गारंटी कवरेज और प्रति वर्ष 3% ब्याज अनुदान के साथ मध्यम/दीर्घकालिक ऋण वित्तपोषण।",
+    "documents": [
+      "Not found"
+    ],
+    "documentsHi": [
+      "नहीं मिला"
+    ],
+    "startDate": "Not found",
+    "lastDate": "Not found",
+    "lastVerified": null,
+    "verified": false,
+    "machineTranslatedHi": true
+  },
+  {
+    "slug": "pm-kusum",
+    "name": "PM-KUSUM",
+    "nameHi": "प्रधानमंत्री किसान ऊर्जा सुरक्षा एवं उत्थान महाभियान (पीएम-कुसुम)",
+    "category": "Farmers",
+    "officialUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1828698",
+    "portalUrl": "https://pmkusum.mnre.gov.in",
+    "sourceLanguage": "en",
+    "rules": [
+      {
+        "field": "isFarmer",
+        "operator": "boolean",
+        "value": true,
+        "quote": "Ministry of New and Renewable Energy (MNRE) is implementing the Pradhan Mantri Kisan Urja Suraksha evam Utthaan Mahabhiyaan (PM-KUSUM) Scheme, under which subsidy is provided for setting up of standalone solar pumps and for the solarization of agricultural pumps. Farmers can also install grid-connected solar power plants up to 2 MW.",
+        "labelEn": "Applicant must be a farmer",
+        "labelHi": "आवेदक किसान होना चाहिए"
+      },
+      {
+        "field": "wantsSolarPumpOrGridSolarPlant",
+        "operator": "boolean",
+        "value": true,
+        "quote": "under which subsidy is provided for setting up of standalone solar pumps and for the solarization of agricultural pumps. Farmers can also install grid-connected solar power plants up to 2 MW.",
+        "labelEn": "Applying for standalone solar pump, agricultural pump solarization, or grid-connected solar plant (up to 2 MW)",
+        "labelHi": "स्टैंडअलोन सौर पंप, कृषि पंप सौरीकरण या ग्रिड से जुड़े सौर ऊर्जा संयंत्र (2 मेगावाट तक) के लिए आवेदन"
+      }
+    ],
+    "benefits": "Government subsidy for setting up standalone solar pumps, solarization of agricultural pumps, and installation of grid-connected solar power plants up to 2 MW.",
+    "benefitsHi": "स्टैंडअलोन सौर पंप लगाने, कृषि पंपों के सौरीकरण और 2 मेगावाट तक के ग्रिड से जुड़े सौर ऊर्जा संयंत्र स्थापित करने के लिए सरकारी सब्सिडी।",
+    "documents": [
+      "Not found"
+    ],
+    "documentsHi": [
+      "नहीं मिला"
+    ],
+    "startDate": "Not found",
+    "lastDate": "Not found",
+    "lastVerified": null,
+    "verified": false,
+    "machineTranslatedHi": true
+  }
+]

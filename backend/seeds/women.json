@@ -1,0 +1,234 @@
+[
+  {
+    "slug": "pm-ujjwala-yojana-2",
+    "name": "Pradhan Mantri Ujjwala Yojana (PMUY)",
+    "nameHi": "प्रधानमंत्री उज्ज्वला योजना (PMUY)",
+    "category": "Women",
+    "officialUrl": "https://www.pmuy.gov.in/ujjwala2.html",
+    "portalUrl": "https://www.pmuy.gov.in/ujjwala2.html",
+    "sourceLanguage": "en",
+    "rules": [
+      {
+        "field": "gender",
+        "operator": "eq",
+        "value": "female",
+        "quote": "The applicant must be a woman who has attained 18 years of age.",
+        "labelEn": "Applicant must be a woman",
+        "labelHi": "आवेदक महिला होनी चाहिए"
+      },
+      {
+        "field": "age",
+        "operator": "gte",
+        "value": 18,
+        "quote": "The applicant must be a woman who has attained 18 years of age.",
+        "labelEn": "Applicant must have attained 18 years of age",
+        "labelHi": "आवेदक की आयु कम से कम 18 वर्ष होनी चाहिए"
+      },
+      {
+        "field": "hasExistingLpgInHousehold",
+        "operator": "boolean",
+        "value": false,
+        "quote": "There should be no other LPG connection from any Oil Marketing Company (OMC) within the same household.",
+        "labelEn": "No existing LPG connection from any OMC in the same household",
+        "labelHi": "उसी परिवार में किसी भी ओएमसी का कोई अन्य एलपीजी कनेक्शन नहीं होना चाहिए"
+      },
+      {
+        "field": "isPoorHousehold",
+        "operator": "boolean",
+        "value": true,
+        "quote": "The adult woman must belong to a poor household based on submission of a deprivation declaration (as per prescribed format).",
+        "labelEn": "Must belong to an eligible poor household (with deprivation declaration)",
+        "labelHi": "निर्धारित वंचन घोषणा के अनुसार गरीब परिवार से संबंधित होना चाहिए"
+      }
+    ],
+    "benefits": "Deposit-free clean cooking LPG connection for adult women from poor households.",
+    "benefitsHi": "गरीब परिवारों की वयस्क महिलाओं को बिना जमानत राशि के स्वच्छ रसोई एलपीजी कनेक्शन।",
+    "documents": [
+      "Know Your Customer (KYC) application form",
+      "Proof of Identity (Aadhaar copy of Applicant)",
+      "Proof of Address (if address differs from Aadhaar; migrant self-declaration per Annexure I)",
+      "Ration Card / State Govt. document certifying family composition",
+      "Bank Account details (Passbook copy / Cancelled cheque)",
+      "Deprivation Declaration"
+    ],
+    "documentsHi": [
+      "केवाईसी आवेदन पत्र",
+      "पहचान प्रमाण (आवेदक के आधार की प्रति)",
+      "पता प्रमाण (यदि पता आधार से भिन्न हो; प्रवासी स्व-घोषणा अनुलग्नक-I)",
+      "राशन कार्ड / पारिवारिक विवरण प्रमाणित करने वाला राज्य सरकार का दस्तावेज़",
+      "बैंक खाता विवरण (पासबुक प्रति / निरस्त चेक)",
+      "वंचन घोषणा पत्र"
+    ],
+    "startDate": "Not found",
+    "lastDate": "Not found",
+    "lastVerified": null,
+    "verified": false,
+    "machineTranslatedHi": true
+  },
+  {
+    "slug": "stand-up-india-women",
+    "name": "Stand-Up India Scheme",
+    "nameHi": "स्टैंड-अप इंडिया योजना",
+    "category": "Women",
+    "officialUrl": "https://www.standupmitra.in/Home/SUISchemes",
+    "portalUrl": "https://www.standupmitra.in",
+    "sourceLanguage": "en",
+    "rules": [
+      {
+        "field": "entrepreneurCategory",
+        "operator": "in",
+        "value": ["woman", "sc", "st"],
+        "quote": "SC/ST and/or woman entrepreneurs, above 18 years of age.",
+        "labelEn": "Must be a woman, SC, or ST entrepreneur",
+        "labelHi": "महिला, अनुसूचित जाति या अनुसूचित जनजाति उद्यमी होना चाहिए"
+      },
+      {
+        "field": "age",
+        "operator": "gt",
+        "value": 18,
+        "quote": "SC/ST and/or woman entrepreneurs, above 18 years of age.",
+        "labelEn": "Age must be above 18 years",
+        "labelHi": "आयु 18 वर्ष से अधिक होनी चाहिए"
+      },
+      {
+        "field": "isGreenfieldProject",
+        "operator": "boolean",
+        "value": true,
+        "quote": "Loans under the scheme is available for only green field project.",
+        "labelEn": "Enterprise must be a first-time greenfield project",
+        "labelHi": "परियोजना केवल नई (ग्रीनफील्ड) होनी चाहिए"
+      },
+      {
+        "field": "isBankDefaulter",
+        "operator": "boolean",
+        "value": false,
+        "quote": "Borrower should not be in default to any bank/financial institution.",
+        "labelEn": "Must not be in default to any bank or financial institution",
+        "labelHi": "किसी बैंक या वित्तीय संस्थान का चूककर्ता (डिफॉल्टर) नहीं होना चाहिए"
+      }
+    ],
+    "benefits": "Composite bank loans (term loan + working capital) between ₹10 lakh and ₹100 lakh covering up to 85% of project cost for manufacturing, services, agri-allied, or trading greenfield ventures.",
+    "benefitsHi": "विनिर्माण, सेवा, कृषि-संबद्ध या व्यापार क्षेत्र में नए उद्यम के लिए परियोजना लागत के 85% तक ₹10 लाख से ₹100 लाख का समग्र बैंक ऋण।",
+    "documents": [
+      "Not found"
+    ],
+    "documentsHi": [
+      "नहीं मिला"
+    ],
+    "startDate": "Not found",
+    "lastDate": "Not found",
+    "lastVerified": null,
+    "verified": false,
+    "machineTranslatedHi": true
+  },
+  {
+    "slug": "sukanya-samriddhi-yojana",
+    "name": "Sukanya Samriddhi Yojana (SSY)",
+    "nameHi": "सुकन्या समृद्धि योजना (SSY)",
+    "category": "Women",
+    "officialUrl": "https://pib.gov.in/PressReleasePage.aspx?PRID=2094807",
+    "portalUrl": "Not found",
+    "sourceLanguage": "en",
+    "rules": [
+      {
+        "field": "girlChildAge",
+        "operator": "lte",
+        "value": 10,
+        "quote": "The guardian can open the account immediately after the birth of the girl child till she attains the age of 10 years.",
+        "labelEn": "Girl child must be 10 years old or younger at account opening",
+        "labelHi": "खाता खोलते समय बालिका की आयु 10 वर्ष या उससे कम होनी चाहिए"
+      },
+      {
+        "field": "isGirlChildResidentIndian",
+        "operator": "boolean",
+        "value": true,
+        "quote": "Any girl child who is a resident Indian from the time of opening the account till the time of maturity/closure is eligible for the scheme.",
+        "labelEn": "Girl child must be a resident Indian",
+        "labelHi": "बालिका निवासी भारतीय होनी चाहिए"
+      },
+      {
+        "field": "existingFamilySsyAccounts",
+        "operator": "lt",
+        "value": 2,
+        "quote": "Only one account is allowed per child. Parents can open a maximum of two accounts for each of their children. However, there is an exception allowed for more accounts in case of twins or triplets.",
+        "labelEn": "Fewer than 2 existing family SSY accounts (exceptions for twins/triplets)",
+        "labelHi": "परिवार में पहले से 2 से कम SSY खाते हों (जुड़वां/तिड़वां में अपवाद)"
+      }
+    ],
+    "benefits": "Small savings account for girl child (minimum ₹250/year, max ₹1,50,000/year); matures at 21 years from opening, with up to 50% partial withdrawal permitted for higher education after age 18 or Class 10.",
+    "benefitsHi": "बालिका के लिए लघु बचत खाता (न्यूनतम ₹250/वर्ष, अधिकतम ₹1,50,000/वर्ष); 21 वर्ष में परिपक्वता और 18 वर्ष या कक्षा 10 के बाद उच्च शिक्षा हेतु 50% आंशिक निकासी।",
+    "documents": [
+      "Sukanya Samriddhi Account Opening Form",
+      "Birth certificate of girl child",
+      "Identity proof (as per RBI KYC guidelines)",
+      "Residence proof (as per RBI KYC guidelines)"
+    ],
+    "documentsHi": [
+      "सुकन्या समृद्धि खाता खोलने का फॉर्म",
+      "बालिका का जन्म प्रमाण पत्र",
+      "पहचान प्रमाण (आरबीआई केवाईसी दिशानिर्देशों के अनुसार)",
+      "निवास प्रमाण (आरबीआई केवाईसी दिशानिर्देशों के अनुसार)"
+    ],
+    "startDate": "Not found",
+    "lastDate": "Not found",
+    "lastVerified": null,
+    "verified": false,
+    "machineTranslatedHi": true
+  },
+  {
+    "slug": "pm-matru-vandana-yojana",
+    "name": "Pradhan Mantri Matru Vandana Yojana (PMMVY)",
+    "nameHi": "प्रधानमंत्री मातृ वंदना योजना (PMMVY)",
+    "category": "Women",
+    "officialUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2084399",
+    "portalUrl": "Not found",
+    "sourceLanguage": "en",
+    "rules": [
+      {
+        "field": "gender",
+        "operator": "eq",
+        "value": "female",
+        "quote": "Under Pradhan Mantri Matru Vandana Yojana (PMMVY), maternity benefits are provided to eligible women aged between 18 years 7 months and 55 years.",
+        "labelEn": "Applicant must be a woman",
+        "labelHi": "आवेदक महिला होनी चाहिए"
+      },
+      {
+        "field": "age",
+        "operator": "gte",
+        "value": 18.6,
+        "quote": "Under Pradhan Mantri Matru Vandana Yojana (PMMVY), maternity benefits are provided to eligible women aged between 18 years 7 months and 55 years.",
+        "labelEn": "Age must be at least 18 years 7 months",
+        "labelHi": "आयु कम से कम 18 वर्ष 7 माह होनी चाहिए"
+      },
+      {
+        "field": "age",
+        "operator": "lte",
+        "value": 55,
+        "quote": "Under Pradhan Mantri Matru Vandana Yojana (PMMVY), maternity benefits are provided to eligible women aged between 18 years 7 months and 55 years.",
+        "labelEn": "Age must not exceed 55 years",
+        "labelHi": "आयु 55 वर्ष से अधिक नहीं होनी चाहिए"
+      },
+      {
+        "field": "isPregnantOrLactatingMother",
+        "operator": "boolean",
+        "value": true,
+        "quote": "Under Pradhan Mantri Matru Vandana Yojana (PMMVY), maternity benefits are provided to eligible women aged between 18 years 7 months and 55 years.",
+        "labelEn": "Must be a pregnant woman or lactating mother eligible for maternity benefits",
+        "labelHi": "मातृत्व लाभ के लिए पात्र गर्भवती महिला या स्तनपान कराने वाली माता होनी चाहिए"
+      }
+    ],
+    "benefits": "Maternity benefits provided to eligible women under Umbrella Mission Shakti (husband's Aadhaar is not mandatory under PMMVYSoft).",
+    "benefitsHi": "अम्ब्रेला मिशन शक्ति के अंतर्गत पात्र महिलाओं को मातृत्व लाभ प्रदान किए जाते हैं (PMMVYSoft में पति का आधार अनिवार्य नहीं है)।",
+    "documents": [
+      "Not found"
+    ],
+    "documentsHi": [
+      "नहीं मिला"
+    ],
+    "startDate": "Not found",
+    "lastDate": "Not found",
+    "lastVerified": null,
+    "verified": false,
+    "machineTranslatedHi": true
+  }
+]
