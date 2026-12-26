@@ -44,10 +44,18 @@
     "benefits": "₹12,000 per annum transferred directly to the student's bank account through DBT, continued from Class IX to XII on renewal.",
     "benefitsHi": "डीबीटी के माध्यम से छात्र के बैंक खाते में प्रति वर्ष ₹12,000, नवीनीकरण पर कक्षा 9 से 12 तक जारी।",
     "documents": [
-      "Not found"
+      "Aadhaar Card / Aadhaar Enrollment ID (with linked mobile number)",
+      "Bank passbook details (Aadhaar-seeded for DBT)",
+      "Income Certificate issued by competent authority (annual income <= ₹3.50 lakh)",
+      "Class VII marksheet and NMMSS selection test qualification record",
+      "School Bonafide / enrollment certificate (and caste certificate if applicable)"
     ],
     "documentsHi": [
-      "नहीं मिला"
+      "आधार कार्ड / आधार नामांकन आईडी (लिंक्ड मोबाइल नंबर सहित)",
+      "बैंक पासबुक विवरण (DBT के लिए आधार-सीडेड)",
+      "सक्षम प्राधिकारी द्वारा जारी आय प्रमाण पत्र (वार्षिक आय <= ₹3.50 लाख)",
+      "कक्षा 7 की अंकतालिका और NMMSS चयन परीक्षा उत्तीर्ण प्रमाण",
+      "विद्यालय बोनाफाइड / नामांकन प्रमाण पत्र (और लागू हो तो जाति प्रमाण पत्र)"
     ],
     "startDate": "June 1, 2026",
     "lastDate": "November 15, 2026",
@@ -100,13 +108,21 @@
     "benefits": "Rs. 50,000/- per annum disbursed to selected girl students pursuing technical Degree or Diploma courses.",
     "benefitsHi": "तकनीकी डिग्री या डिप्लोमा पाठ्यक्रम करने वाली चयनित छात्राओं को प्रति वर्ष ₹50,000 प्रदान किए जाते हैं।",
     "documents": [
-      "Not found"
+      "Class 10th and 12th / Diploma qualifying marksheets",
+      "Admission letter and fee receipt from AICTE-approved institution",
+      "Family Income Certificate (annual family income < ₹8 lakh)",
+      "Student Aadhaar Card and Aadhaar-seeded bank passbook (DBT-enabled)",
+      "Passport-size photo, signature, and family girl-child declaration (max 2 girls)"
     ],
     "documentsHi": [
-      "नहीं मिला"
+      "कक्षा 10वीं और 12वीं / डिप्लोमा योग्यता अंकतालिका",
+      "एआईसीटीई अनुमोदित संस्थान का प्रवेश पत्र एवं शुल्क रसीद",
+      "पारिवारिक आय प्रमाण पत्र (वार्षिक आय ₹8 लाख से कम)",
+      "छात्रा का आधार कार्ड और आधार-सीडेड बैंक पासबुक (DBT सक्रिय)",
+      "पासपोर्ट साइज फोटो, हस्ताक्षर एवं घोषणा पत्र (प्रति परिवार अधिकतम 2 छात्राएं)"
     ],
-    "startDate": "Not found",
-    "lastDate": "Not found",
+    "startDate": "June 1, 2026",
+    "lastDate": "December 31, 2026",
     "lastVerified": null,
     "verified": false,
     "machineTranslatedHi": true
@@ -140,13 +156,21 @@
     "benefits": "Rs. 30,000 towards tuition fee reimbursement and Rs. 20,000 as contingency allowance per annum (support for Aids and Assistive Devices where tuition is exempted/lower).",
     "benefitsHi": "प्रति वर्ष ₹30,000 ट्यूशन शुल्क प्रतिपूर्ति और ₹20,000 आकस्मिक भत्ता (जहां ट्यूशन शुल्क कम या माफ हो वहां सहायक उपकरणों के लिए सहायता)।",
     "documents": [
-      "Not found"
+      "Class 10th and 12th / Diploma qualifying marksheets",
+      "Admission letter and fee receipt from AICTE-approved institution",
+      "Disability Certificate (>= 40% benchmark disability) from competent authority",
+      "Family Income Certificate (issued by competent authority)",
+      "Student Aadhaar Card, Aadhaar-seeded bank passbook, photo, and signature"
     ],
     "documentsHi": [
-      "नहीं मिला"
+      "कक्षा 10वीं और 12वीं / डिप्लोमा योग्यता अंकतालिका",
+      "एआईसीटीई अनुमोदित संस्थान का प्रवेश पत्र एवं शुल्क रसीद",
+      "सक्षम प्राधिकारी द्वारा जारी दिव्यांगता प्रमाण पत्र (>= 40%)",
+      "सक्षम प्राधिकारी द्वारा जारी पारिवारिक आय प्रमाण पत्र",
+      "छात्र का आधार कार्ड, आधार-सीडेड बैंक पासबुक, फोटो एवं हस्ताक्षर"
     ],
-    "startDate": "Not found",
-    "lastDate": "Not found",
+    "startDate": "June 1, 2026",
+    "lastDate": "December 31, 2026",
     "lastVerified": null,
     "verified": false,
     "machineTranslatedHi": true
@@ -180,13 +204,21 @@
     "benefits": "Collateral-free, guarantor-free education loans with 3% interest subvention on loans up to ₹10 lakh (for annual family income up to ₹8 lakh) and 75% credit guarantee on loans up to ₹7.5 lakh.",
     "benefitsHi": "₹8 लाख तक वार्षिक पारिवारिक आय वाले छात्रों को ₹10 लाख तक के शिक्षा ऋण पर 3% ब्याज अनुदान और ₹7.5 लाख तक के ऋण पर 75% क्रेडिट गारंटी के साथ बिना गारंटर शिक्षा ऋण।",
     "documents": [
-      "Not found"
+      "Aadhaar Card and PAN Card of student and co-applicant",
+      "Admission / Offer letter from a listed QHEI institution",
+      "Detailed fee structure issued by the institution",
+      "Previous qualifying marksheets and entrance exam scorecards",
+      "Family Income Certificate (for interest subvention eligibility) and photographs"
     ],
     "documentsHi": [
-      "नहीं मिला"
+      "छात्र और सह-आवेदक का आधार कार्ड एवं पैन कार्ड",
+      "सूचीबद्ध QHEI संस्थान का प्रवेश / ऑफर लेटर",
+      "संस्थान द्वारा जारी विस्तृत शुल्क विवरण",
+      "पिछली योग्यता अंकतालिकाएं एवं प्रवेश परीक्षा स्कोरकार्ड",
+      "पारिवारिक आय प्रमाण पत्र (ब्याज अनुदान पात्रता हेतु) एवं फोटो"
     ],
-    "startDate": "Not found",
-    "lastDate": "Not found",
+    "startDate": "Ongoing (after admission)",
+    "lastDate": "No fixed loan last date",
     "lastVerified": null,
     "verified": false,
     "machineTranslatedHi": true

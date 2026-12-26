@@ -45,8 +45,8 @@
       "आधार से जुड़ा बैंक खाता विवरण",
       "आधार आधारित ई-केवाईसी सत्यापन"
     ],
-    "startDate": "Not found",
-    "lastDate": "Not found",
+    "startDate": "Ongoing (open year-round)",
+    "lastDate": "No fixed last date",
     "lastVerified": null,
     "verified": false,
     "machineTranslatedHi": true
@@ -99,8 +99,8 @@
       "सक्रिय मोबाइल नंबर",
       "आधार सत्यापन (सीएससी या पोर्टल पर)"
     ],
-    "startDate": "Not found",
-    "lastDate": "Not found",
+    "startDate": "Ongoing (open year-round)",
+    "lastDate": "No fixed last date",
     "lastVerified": null,
     "verified": false,
     "machineTranslatedHi": true
@@ -134,13 +134,21 @@
     "benefits": "Medium and long-term debt financing with 3% per annum interest subvention and credit guarantee coverage for loans up to ₹2 crore under CGTMSE and NABSanrakshan.",
     "benefitsHi": "सीजीटीएमएसई और नबसंरक्षण के अंतर्गत ₹2 करोड़ तक के ऋण पर क्रेडिट गारंटी कवरेज और प्रति वर्ष 3% ब्याज अनुदान के साथ मध्यम/दीर्घकालिक ऋण वित्तपोषण।",
     "documents": [
-      "Not found"
+      "Identity and address proof of promoters (Aadhaar, PAN, Voter ID, or Driving License)",
+      "Entity registration proof (Company/Partnership/FPO/Cooperative/Udyam) and Board Resolution",
+      "Detailed Project Report (DPR) with cost and cash-flow projections",
+      "Land ownership title or registered lease deed",
+      "Bank statements (last 6-12 months) and audited financials / ITR (if applicable)"
     ],
     "documentsHi": [
-      "नहीं मिला"
+      "प्रवर्तकों का पहचान एवं पता प्रमाण (आधार, पैन, मतदाता पहचान पत्र या ड्राइविंग लाइसेंस)",
+      "संस्था पंजीकरण प्रमाण (कंपनी/साझेदारी/एफपीओ/सहकारी/उद्यम) एवं बोर्ड प्रस्ताव",
+      "लागत एवं नकदी प्रवाह अनुमान सहित विस्तृत परियोजना रिपोर्ट (DPR)",
+      "भूमि स्वामित्व दस्तावेज या पंजीकृत लीज डीड",
+      "बैंक स्टेटमेंट (पिछले 6-12 माह) और ऑडिटेड वित्तीय विवरण / आईटीआर (यदि लागू हो)"
     ],
-    "startDate": "Not found",
-    "lastDate": "Not found",
+    "startDate": "Ongoing (open year-round)",
+    "lastDate": "No fixed last date",
     "lastVerified": null,
     "verified": false,
     "machineTranslatedHi": true
@@ -174,13 +182,21 @@
     "benefits": "Government subsidy for setting up standalone solar pumps, solarization of agricultural pumps, and installation of grid-connected solar power plants up to 2 MW.",
     "benefitsHi": "स्टैंडअलोन सौर पंप लगाने, कृषि पंपों के सौरीकरण और 2 मेगावाट तक के ग्रिड से जुड़े सौर ऊर्जा संयंत्र स्थापित करने के लिए सरकारी सब्सिडी।",
     "documents": [
-      "Not found"
+      "Aadhaar Card linked with bank account for DBT",
+      "Land ownership / lease records (7/12, Jamabandi, Khasra, or Khatauni)",
+      "Bank passbook copy or cancelled cheque (Aadhaar-seeded)",
+      "Electricity connection / consumer number (for solarization) or water source proof",
+      "Passport-size photographs and Aadhaar-linked mobile number"
     ],
     "documentsHi": [
-      "नहीं मिला"
+      "DBT के लिए बैंक खाते से जुड़ा आधार कार्ड",
+      "भूमि स्वामित्व / लीज अभिलेख (7/12, जमाबंदी, खसरा या खतौनी)",
+      "बैंक पासबुक की प्रति या निरस्त चेक (आधार-सीडेड)",
+      "बिजली कनेक्शन / उपभोक्ता संख्या (सौरीकरण हेतु) या जल स्रोत प्रमाण",
+      "पासपोर्ट साइज फोटो और आधार से जुड़ा मोबाइल नंबर"
     ],
-    "startDate": "Not found",
-    "lastDate": "Not found",
+    "startDate": "State-wise portal windows",
+    "lastDate": "Varies by state quota",
     "lastVerified": null,
     "verified": false,
     "machineTranslatedHi": true

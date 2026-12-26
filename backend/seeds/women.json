@@ -59,8 +59,8 @@
       "बैंक खाता विवरण (पासबुक प्रति / निरस्त चेक)",
       "वंचन घोषणा पत्र"
     ],
-    "startDate": "Not found",
-    "lastDate": "Not found",
+    "startDate": "Ongoing (open year-round)",
+    "lastDate": "No fixed last date",
     "lastVerified": null,
     "verified": false,
     "machineTranslatedHi": true
@@ -110,13 +110,21 @@
     "benefits": "Composite bank loans (term loan + working capital) between ₹10 lakh and ₹100 lakh covering up to 85% of project cost for manufacturing, services, agri-allied, or trading greenfield ventures.",
     "benefitsHi": "विनिर्माण, सेवा, कृषि-संबद्ध या व्यापार क्षेत्र में नए उद्यम के लिए परियोजना लागत के 85% तक ₹10 लाख से ₹100 लाख का समग्र बैंक ऋण।",
     "documents": [
-      "Not found"
+      "Identity proof (Voter ID, Passport, Driving License, or PAN)",
+      "Residence proof (utility bill, property tax receipt, Passport, or Voter ID)",
+      "Category/Caste certificate (for SC/ST applicants)",
+      "Business registration, address proof, and Udyam/MSME registration",
+      "Project report, ITR (last 3 years if applicable), and 12-month bank statements"
     ],
     "documentsHi": [
-      "नहीं मिला"
+      "पहचान प्रमाण (मतदाता पहचान पत्र, पासपोर्ट, ड्राइविंग लाइसेंस या पैन)",
+      "निवास प्रमाण (बिजली/टेलीफोन बिल, संपत्ति कर रसीद, पासपोर्ट या वोटर आईडी)",
+      "श्रेणी/जाति प्रमाण पत्र (अनुसूचित जाति/जनजाति आवेदकों के लिए)",
+      "व्यवसाय पंजीकरण, पता प्रमाण एवं उद्यम/एमएसएमई पंजीकरण",
+      "परियोजना रिपोर्ट, आईटीआर (लागू हो तो पिछले 3 वर्ष) एवं 12 माह का बैंक स्टेटमेंट"
     ],
-    "startDate": "Not found",
-    "lastDate": "Not found",
+    "startDate": "Ongoing (open year-round)",
+    "lastDate": "No fixed last date",
     "lastVerified": null,
     "verified": false,
     "machineTranslatedHi": true
@@ -169,8 +177,8 @@
       "पहचान प्रमाण (आरबीआई केवाईसी दिशानिर्देशों के अनुसार)",
       "निवास प्रमाण (आरबीआई केवाईसी दिशानिर्देशों के अनुसार)"
     ],
-    "startDate": "Not found",
-    "lastDate": "Not found",
+    "startDate": "Ongoing (open year-round)",
+    "lastDate": "Before girl child turns 10",
     "lastVerified": null,
     "verified": false,
     "machineTranslatedHi": true
@@ -220,13 +228,21 @@
     "benefits": "Maternity benefits provided to eligible women under Umbrella Mission Shakti (husband's Aadhaar is not mandatory under PMMVYSoft).",
     "benefitsHi": "अम्ब्रेला मिशन शक्ति के अंतर्गत पात्र महिलाओं को मातृत्व लाभ प्रदान किए जाते हैं (PMMVYSoft में पति का आधार अनिवार्य नहीं है)।",
     "documents": [
-      "Not found"
+      "Aadhaar Card of beneficiary and Aadhaar-linked mobile number",
+      "Mother and Child Protection (MCP) / RCHI Card with LMP and ANC details",
+      "Beneficiary's own Aadhaar-seeded bank or post office passbook",
+      "Category eligibility proof (e.g., MGNREGA, PM-KISAN, or income < ₹8 lakh if applicable)",
+      "Child birth registration and immunization record (for subsequent/girl-child installments)"
     ],
     "documentsHi": [
-      "नहीं मिला"
+      "लाभार्थी का आधार कार्ड एवं आधार-लिंक्ड मोबाइल नंबर",
+      "LMP और ANC विवरण सहित मातृ एवं शिशु सुरक्षा (MCP) / RCHI कार्ड",
+      "लाभार्थी की स्वयं की आधार-सीडेड बैंक या डाकघर पासबुक",
+      "पात्रता श्रेणी प्रमाण (जैसे मनरेगा, पीएम-किसान या आय ₹8 लाख से कम, यदि लागू हो)",
+      "शिशु जन्म पंजीकरण एवं टीकाकरण रिकॉर्ड (आगामी/बालिका किस्तों हेतु)"
     ],
-    "startDate": "Not found",
-    "lastDate": "Not found",
+    "startDate": "Ongoing (register during pregnancy)",
+    "lastDate": "As per childbirth/ANC window",
     "lastVerified": null,
     "verified": false,
     "machineTranslatedHi": true
