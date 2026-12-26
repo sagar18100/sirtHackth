@@ -1,0 +1,214 @@
+{
+  "appTitle": "Scheme Discovery & Application Planning Agent",
+  "appSubtitle": "Verify official government scheme rules live, check eligibility deterministically, and prepare your application checklist safely.",
+  "topBar": {
+    "languageToggle": "हिन्दी",
+    "lightMode": "Light",
+    "darkMode": "Dark",
+    "backendOnline": "Agent Online",
+    "backendOffline": "Backend Offline",
+    "backendChecking": "Connecting..."
+  },
+  "breadcrumbs": {
+    "home": "Categories",
+    "checker": "Eligibility & Plan"
+  },
+  "pipeline": {
+    "title": "How This AI Agent Works",
+    "toggleShow": "Show Workflow",
+    "toggleHide": "Hide Workflow",
+    "steps": {
+      "fetch": {
+        "title": "1. Live Portal Check",
+        "short": "Fetches .gov.in HTML/PDF in <=10s",
+        "detail": "Checks live that the official government page loads within 10 seconds and contains both the scheme name and an eligibility section."
+      },
+      "extract": {
+        "title": "2. Quote-Verified AI",
+        "short": "Extracts rules with exact quotes",
+        "detail": "Gemini extracts rules alongside exact supporting text; backend code verifies every quote verbatim and rejects any ungrounded rule."
+      },
+      "decide": {
+        "title": "3. Plain JS Decision",
+        "short": "Deterministic eligibility check",
+        "detail": "Plain JavaScript asks only missing required questions (never Aadhaar/PAN/bank numbers) and evaluates rules without AI guessing."
+      },
+      "plan": {
+        "title": "4. Approved Handoff",
+        "short": "Checklist gate before portal",
+        "detail": "Generates a personalised document checklist with dates and official links. You approve it before visiting the official portal."
+      }
+    }
+  },
+  "benefitsPage": {
+    "heroBadge": "Live Official Verification • Deterministic JS Rules",
+    "heading": "Browse Government Benefits by Category",
+    "subheading": "Select an active category below or search schemes directly. Every check verifies the official source live.",
+    "searchPlaceholder": "Search schemes by name or benefit (e.g., scholarship, pension, solar, LPG)...",
+    "searchResults": "Matching Schemes ({{count}})",
+    "noSearchMatches": "No schemes matched your search.",
+    "clearSearch": "Clear",
+    "quickTagsLabel": "Popular searches:",
+    "quickTags": ["Scholarship", "Pension", "Solar", "LPG", "Loan"],
+    "filterAllActive": "All Active ({{count}})",
+    "recentChecks": "Recently Checked",
+    "viewSchemesCta": "Explore Schemes →",
+    "comingSoon": "Coming soon",
+    "comingSoonToast": "\"{{name}}\" is coming soon! Currently Students, Farmers, and Women categories are active.",
+    "schemesCount": "{{count}} schemes",
+    "backToCategories": "Back to Categories",
+    "backToSchemes": "Back to Schemes",
+    "sortAll": "All ({{count}})",
+    "sortDeadlines": "With Dates",
+    "sortQuick": "Fewest Rules First",
+    "docsBadge": "{{count}} docs",
+    "retryTitle": "Unable to reach the Backend Agent",
+    "retryHint": "Make sure the backend server is running in backend/ (npm start on port 5001), then click Retry.",
+    "retryButton": "Retry Connection",
+    "loadingSchemes": "Loading government schemes..."
+  },
+  "categories": {
+    "Students": {
+      "title": "Students",
+      "desc": "Scholarships and education loan support for school & higher education."
+    },
+    "Farmers": {
+      "title": "Farmers",
+      "desc": "Direct income support, pension, solar pumps, and agricultural infrastructure."
+    },
+    "Women": {
+      "title": "Women",
+      "desc": "Clean cooking fuel, entrepreneurship loans, girl child savings, and maternity support."
+    },
+    "SeniorCitizens": {
+      "title": "Senior Citizens",
+      "desc": "Pension, healthcare, and elder welfare programs."
+    },
+    "PwD": {
+      "title": "Persons with Disabilities",
+      "desc": "Assistive devices, pensions, and inclusive support."
+    },
+    "Entrepreneurs": {
+      "title": "Entrepreneurs & MSMEs",
+      "desc": "Micro-enterprise credit and startup support."
+    },
+    "Housing": {
+      "title": "Housing & Shelter",
+      "desc": "Rural and urban housing assistance schemes."
+    },
+    "Healthcare": {
+      "title": "Healthcare & Insurance",
+      "desc": "Cashless treatment and health coverage schemes."
+    },
+    "Skill": {
+      "title": "Skill & Employment",
+      "desc": "Vocational training and livelihood placement programs."
+    },
+    "Pension": {
+      "title": "Social Security & Pension",
+      "desc": "Life, accident, and old-age security schemes."
+    }
+  },
+  "schemeCard": {
+    "unverified": "Unverified",
+    "verifiedOn": "Verified on {{date}}",
+    "officialSource": "Official Source",
+    "checkEligibility": "Check Eligibility & Plan",
+    "machineTranslated": "Machine-translated Hindi details — confirm on official source",
+    "rulesBadge": "{{count}} rules"
+  },
+  "checker": {
+    "checkingLive": "Fetching official URL live and verifying rules against saved record...",
+    "retryLiveCheck": "Retry Live Check",
+    "steps": {
+      "liveCheck": "Live Source",
+      "ruleReview": "Rule Diff",
+      "questions": "Questions",
+      "checklist": "Plan & Portal"
+    },
+    "liveCheckHeading": "Live Official Source Check",
+    "ruleComparisonHeading": "Rule Comparison (Saved vs. Live Page)",
+    "savedRule": "Saved Record",
+    "liveRule": "Live Official Page",
+    "statusUnchanged": "Matched",
+    "statusChanged": "Rule Differs — Review Both",
+    "statusAdded": "New Rule Found Live",
+    "statusCouldNotCheck": "Could not check",
+    "privacyBanner": "Privacy Guard: This app never asks for Aadhaar, PAN, or bank account numbers, and never submits applications on your behalf.",
+    "questionsHeading": "Eligibility Questions (Only What This Scheme Needs)",
+    "questionsProgress": "{{answered}} of {{total}} rules answered",
+    "submitAnswers": "Check My Eligibility",
+    "resetAnswers": "Reset Answers",
+    "allQuestionsAnswered": "All required questions for this scheme have been answered.",
+    "yes": "Yes",
+    "no": "No",
+    "selectOption": "Select an option...",
+    "enterNumber": "Enter number...",
+    "verdictHeading": "Eligibility Result (Deterministic Rule Engine)",
+    "verdictEligible": "Eligible",
+    "verdictNotEligible": "Not eligible",
+    "verdictNeedMoreInfo": "Need more information",
+    "reasonsHeading": "Decision Reasons",
+    "citedRulesHeading": "Cited Rules & Exact Supporting Quotes",
+    "quoteLabel": "Exact quote from official source:",
+    "detailsHeading": "Scheme Benefits, Documents & Deadlines",
+    "benefitsLabel": "Benefits",
+    "documentsLabel": "Required Documents",
+    "startDateLabel": "Start Date",
+    "lastDateLabel": "Last Date",
+    "checklistHeading": "Personalised Application Checklist",
+    "checklistSubtitle": "Review every item below and confirm before opening the official government portal.",
+    "checklistProgress": "{{checked}} of {{total}} items reviewed",
+    "copyChecklist": "Copy Checklist",
+    "copiedChecklist": "Copied!",
+    "approveChecklist": "I have reviewed and approve this checklist (I understand this app never submits applications).",
+    "goToPortal": "Go to Official Portal",
+    "portalLockedHint": "Please review and approve the checklist above to unlock the official portal button.",
+    "savedCheckLabel": "Result from Saved Record",
+    "liveCheckLabel": "Result from Live Extracted Rules",
+    "notFound": "Not found"
+  },
+  "footerInfo": {
+    "badge": "Information Notice",
+    "aboutTitle": "About This Platform",
+    "aboutBody": "Scheme Discovery & Application Planning Agent helps citizens check official government schemes using live page verification and deterministic JavaScript rules.",
+    "safetyTitle": "Safety & Informational Disclaimer",
+    "safetyBody": "Provided strictly for informational and planning purposes. This app never asks for Aadhaar, PAN, or bank details and never submits applications. Always confirm final terms on the official portal.",
+    "ownerTitle": "Owner & Contact Info",
+    "defaultOwnerName": "Project Team / Administrator",
+    "defaultRole": "Scheme Information Portal Maintainer",
+    "defaultContact": "Add your email, college, or team details here (click Edit)",
+    "defaultNote": "All scheme records start as Unverified until manually checked against official .gov.in sources.",
+    "editBtn": "Customize Info",
+    "saveBtn": "Save Info",
+    "cancelBtn": "Cancel",
+    "namePlaceholder": "Your name or team name",
+    "rolePlaceholder": "Role / Organization",
+    "contactPlaceholder": "Email, link, or contact info",
+    "notePlaceholder": "Additional informational note"
+  },
+  "yourSiri": {
+    "buttonLabel": "Your Siri",
+    "title": "Your Siri",
+    "subtitle": "Spontaneous Two-Way Voice • English & हिन्दी",
+    "voiceOnlyNote": "Hands-free two-way voice mode (no text chat). Tap once to start talking—Your Siri auto-detects when you pause, replies aloud, and listens again automatically.",
+    "speakEnglish": "Speak English",
+    "speakHindi": "हिन्दी में बोलें",
+    "tapToSpeak": "Tap Orb to Start Two-Way Voice",
+    "listening": "Listening... Speak naturally (auto-sends when you pause)",
+    "listeningSpeech": "Hearing your voice... Pause when done",
+    "thinking": "Your Siri is thinking...",
+    "speaking": "Speaking... Will listen again automatically",
+    "endConversation": "End Voice Call",
+    "sendNow": "Send Now",
+    "replayVoice": "Replay Last Reply",
+    "youSaid": "You said:",
+    "assistantReply": "Your Siri:",
+    "openScheme": "Open Scheme Checker →",
+    "unsupported": "Voice conversation requires Chrome or Edge with microphone permission.",
+    "micError": "Microphone error ({{code}}). Please allow microphone permission and try again.",
+    "noSpeech": "Did not hear speech. Speak naturally or tap End Voice Call.",
+    "fileProtocolHint": "Note: Browsers block microphone access on file:// or inside VS Code preview. For live voice, open http://localhost:5174/ in Google Chrome or Edge.",
+    "machineTranslated": "Machine-translated Hindi voice reply — confirm on official source"
+  }
+}

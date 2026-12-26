@@ -1,0 +1,130 @@
+import React, { useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+
+export default function SchemeList({ category, schemes, onBack, onSelectScheme }) {
+  const { t, i18n } = useTranslation();
+  const isHi = i18n.language === 'hi';
+  const [filterText, setFilterText] = useState('');
+  const [sortMode, setSortMode] = useState('all');
+
+  const visibleSchemes = useMemo(() => {
+    const q = filterText.trim().toLowerCase();
+    let list = q
+      ? schemes.filter((s) =>
+          `${s.name} ${s.nameHi} ${s.benefits} ${s.benefitsHi}`.toLowerCase().includes(q)
+        )
+      : [...schemes];
+
+    if (sortMode === 'deadlines') {
+      list = list.filter(
+        (s) =>
+          (s.startDate && s.startDate !== 'Not found') ||
+          (s.lastDate && s.lastDate !== 'Not found')
+      );
+    } else if (sortMode === 'quick') {
+      list.sort((a, b) => (a.rules?.length || 0) - (b.rules?.length || 0));
+    }
+    return list;
+  }, [schemes, filterText, sortMode]);
+
+  return (
+    <section className="fade-in">
+      <div style={{ marginBottom: '1rem' }}>
+        <button type="button" className="btn" onClick={onBack}>
+          ← {t('benefitsPage.backToCategories')}
+        </button>
+      </div>
+
+      <div className="hero-panel" style={{ padding: '1.15rem 1.35rem' }}>
+        <h2 style={{ marginTop: 0 }}>{t(`categories.${category}.title`)}</h2>
+        <p style={{ marginBottom: '0.85rem' }}>{t(`categories.${category}.desc`)}</p>
+        <div className="search-bar">
+          <input
+            type="search"
+            className="search-input"
+            placeholder={t('benefitsPage.searchPlaceholder')}
+            value={filterText}
+            onChange={(e) => setFilterText(e.target.value)}
+          />
+        </div>
+        <div className="quick-chips-row">
+          <button
+            type="button"
+            className={`chip-btn ${sortMode === 'all' ? 'selected' : ''}`}
+            onClick={() => setSortMode('all')}
+          >
+            {t('benefitsPage.sortAll', { count: schemes.length })}
+          </button>
+          <button
+            type="button"
+            className={`chip-btn ${sortMode === 'deadlines' ? 'selected' : ''}`}
+            onClick={() => setSortMode('deadlines')}
+          >
+            {t('benefitsPage.sortDeadlines')}
+          </button>
+          <button
+            type="button"
+            className={`chip-btn ${sortMode === 'quick' ? 'selected' : ''}`}
+            onClick={() => setSortMode('quick')}
+          >
+            {t('benefitsPage.sortQuick')}
+          </button>
+        </div>
+      </div>
+
+      <div className="scheme-list">
+        {visibleSchemes.map((scheme) => {
+          const displayName = isHi ? scheme.nameHi : scheme.name;
+          const displayBenefits = isHi ? scheme.benefitsHi : scheme.benefits;
+          const verifiedLabel =
+            scheme.verified && scheme.lastVerified
+              ? t('schemeCard.verifiedOn', {
+                  date: String(scheme.lastVerified).slice(0, 10),
+                })
+              : t('schemeCard.unverified');
+
+          return (
+            <article key={scheme.slug} className="card scheme-card">
+              <div>
+                <div className="meta-row" style={{ marginBottom: '0.5rem' }}>
+                  <span
+                    className={`badge ${scheme.verified ? 'badge-success' : 'badge-warning'}`}
+                  >
+                    {verifiedLabel}
+                  </span>
+                  <span className="badge badge-primary">
+                    {t('schemeCard.rulesBadge', { count: scheme.rules?.length || 0 })}
+                  </span>
+                  <span className="badge badge-muted">
+                    {t('benefitsPage.docsBadge', { count: scheme.documents?.length || 0 })}
+                  </span>
+                  {isHi && scheme.machineTranslatedHi && (
+                    <span className="badge badge-muted">{t('schemeCard.machineTranslated')}</span>
+                  )}
+                </div>
+
+                <h3>{displayName}</h3>
+                <p style={{ fontSize: '0.9rem', color: 'var(--text-muted)', marginTop: '0.4rem' }}>
+                  {displayBenefits}
+                </p>
+              </div>
+
+              <div className="meta-row" style={{ justifyContent: 'space-between' }}>
+                <a href={scheme.officialUrl} target="_blank" rel="noopener noreferrer">
+                  {t('schemeCard.officialSource')} ↗
+                </a>
+                <button
+                  type="button"
+                  className="btn btn-primary"
+                  onClick={() => onSelectScheme(scheme)}
+                >
+                  {t('schemeCard.checkEligibility')}
+                </button>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
