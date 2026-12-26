@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import TopBar from './components/TopBar.jsx';
 import AgentPipelineBanner from './components/AgentPipelineBanner.jsx';
+import AgentDiscoveryBox from './components/AgentDiscoveryBox.jsx';
 import CategoryGrid from './components/CategoryGrid.jsx';
 import SchemeList from './components/SchemeList.jsx';
 import SchemeChecker from './components/SchemeChecker.jsx';
@@ -153,6 +154,13 @@ export default function App() {
         {!loading && !error && !showEvalReport && !selectedCategory && !selectedScheme && (
           <>
             <AgentPipelineBanner />
+            <AgentDiscoveryBox
+              schemes={schemes}
+              onSelectScheme={(scheme) => {
+                setSelectedCategory(scheme.category);
+                setSelectedScheme(scheme);
+              }}
+            />
             <CategoryGrid
               schemes={schemes}
               countsByCategory={countsByCategory}
@@ -180,6 +188,11 @@ export default function App() {
         {!loading && !error && !showEvalReport && selectedScheme && (
           <SchemeChecker
             scheme={selectedScheme}
+            allSchemes={schemes}
+            onSelectScheme={(altScheme) => {
+              setSelectedCategory(altScheme.category);
+              setSelectedScheme(altScheme);
+            }}
             onBack={() => setSelectedScheme(null)}
           />
         )}

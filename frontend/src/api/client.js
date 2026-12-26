@@ -50,6 +50,13 @@ export function fetchEvaluationReport() {
   return requestJson('/api/evaluation');
 }
 
+export function runAgentOrchestrator(payload = {}) {
+  return requestJson('/api/agent/run', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  });
+}
+
 export function askYourSiriVoice(
   transcript,
   preferredLanguage = 'en',

@@ -7,6 +7,7 @@ import { connectDB } from './config/db.js';
 import schemesRouter from './routes/schemes.js';
 import voiceRouter from './routes/voice.js';
 import evaluationRouter from './routes/evaluation.js';
+import agentRouter from './routes/agent.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -30,6 +31,7 @@ export function createApp() {
   app.use('/api/schemes', schemesRouter);
   app.use('/api/voice-assistant', voiceRouter);
   app.use('/api/evaluation', evaluationRouter);
+  app.use('/api/agent', agentRouter);
 
   app.use((err, _req, res, _next) => {
     console.error('Unhandled backend error:', err.message);

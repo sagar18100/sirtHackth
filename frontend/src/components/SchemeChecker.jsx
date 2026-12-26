@@ -4,7 +4,9 @@ import {
   checkSchemeLive,
   evaluateSchemeAnswers,
   submitAdaptiveTurn,
+  runAgentOrchestrator,
 } from '../api/client.js';
+import AgentToolTrace from './AgentToolTrace.jsx';
 
 function formatRuleText(rule, isHi) {
   if (!rule) return '—';
@@ -113,7 +115,7 @@ function EvaluationBlock({ title, evaluation, isHi, t, schemeOfficialUrl }) {
   );
 }
 
-export default function SchemeChecker({ scheme, onBack }) {
+export default function SchemeChecker({ scheme, allSchemes = [], onSelectScheme, onBack }) {
   const { t, i18n } = useTranslation();
   const isHi = i18n.language === 'hi';
 
@@ -135,6 +137,9 @@ export default function SchemeChecker({ scheme, onBack }) {
   const [approvedAt, setApprovedAt] = useState(null);
   const [copied, setCopied] = useState(false);
   const [retryCounter, setRetryCounter] = useState(0);
+  const [agentTrace, setAgentTrace] = useState([]);
+  const [agentMode, setAgentMode] = useState('deterministic_tool_chain');
+  const [alternatives, setAlternatives] = useState([]);
 
   useEffect(() => {
     try {
@@ -162,6 +167,8 @@ export default function SchemeChecker({ scheme, onBack }) {
     setChecklistApproved(false);
     setApprovedAt(null);
     setCopied(false);
+    setAgentTrace([]);
+    setAlternatives([]);
 
     checkSchemeLive(scheme.slug, {})
       .then((res) => {
@@ -234,6 +241,23 @@ export default function SchemeChecker({ scheme, onBack }) {
           unparsedReply: res.unparsedReply,
         },
       ]);
+
+      // When definitively Not Eligible, trigger bounded agent orchestrator to find alternative schemes
+      if (res.evaluation?.savedEvaluation?.status === 'Not Eligible') {
+        try {
+          const orch = await runAgentOrchestrator({
+            query: `User is Not Eligible for ${scheme.name}. Suggest alternatives using captured facts.`,
+            activeSchemeSlug: scheme.slug,
+            answers: res.updatedAnswers || {},
+            preferredLanguage: isHi ? 'hi' : 'en',
+          });
+          setAgentTrace(orch.toolTrace || []);
+          setAgentMode(orch.mode || 'deterministic_tool_chain');
+          setAlternatives(orch.alternatives || []);
+        } catch {
+          // Non-blocking: keep main verdict visible
+        }
+      }
     } catch (err) {
       setErrorMsg(err.message || 'Adaptive question turn failed.');
     } finally {
@@ -259,6 +283,22 @@ export default function SchemeChecker({ scheme, onBack }) {
       const nextQ = res.evaluation?.nextQuestions?.[0] || null;
       setCurrentQuestion(nextQ);
       setAdaptiveDone(res.evaluation?.savedEvaluation?.status === 'Not Eligible' || !nextQ);
+
+      if (res.evaluation?.savedEvaluation?.status === 'Not Eligible') {
+        try {
+          const orch = await runAgentOrchestrator({
+            query: `User is Not Eligible for ${scheme.name}. Suggest alternatives using captured facts.`,
+            activeSchemeSlug: scheme.slug,
+            answers: merged,
+            preferredLanguage: isHi ? 'hi' : 'en',
+          });
+          setAgentTrace(orch.toolTrace || []);
+          setAgentMode(orch.mode || 'deterministic_tool_chain');
+          setAlternatives(orch.alternatives || []);
+        } catch {
+          // Non-blocking
+        }
+      }
     } catch (err) {
       setErrorMsg(err.message || 'Evaluation failed.');
     } finally {
@@ -274,6 +314,8 @@ export default function SchemeChecker({ scheme, onBack }) {
       const res = await evaluateSchemeAnswers(scheme.slug, {}, comparison);
       setAnswers({});
       setDraftAnswers({});
+      setAgentTrace([]);
+      setAlternatives([]);
       setEvaluationData(res.evaluation);
       const firstQ = res.evaluation?.nextQuestions?.[0] || null;
       setCurrentQuestion(firstQ);
@@ -765,6 +807,65 @@ export default function SchemeChecker({ scheme, onBack }) {
               t={t}
               schemeOfficialUrl={scheme.officialUrl}
             />
+          )}
+
+          {(alternatives.length > 0 || agentTrace.length > 0) && (
+            <div className="card fade-in">
+              {alternatives.length > 0 && (
+                <>
+                  <h3 style={{ marginTop: 0 }}>
+                    {isHi
+                      ? 'वैकल्पिक योजनाएं जिनके लिए आप पात्र हो सकते हैं'
+                      : 'Alternative Schemes You May Qualify For'}
+                  </h3>
+                  <p style={{ marginTop: 0, fontSize: '0.88rem', color: 'var(--text-muted)' }}>
+                    {isHi
+                      ? 'आपकी पहले से दी गई जानकारी का उपयोग करके जांचा गया (दोबारा टाइप करने की आवश्यकता नहीं)।'
+                      : 'Checked automatically using your already-captured facts — zero re-typing needed.'}
+                  </p>
+                  <div className="scheme-list" style={{ marginBottom: agentTrace.length ? '1rem' : 0 }}>
+                    {alternatives.map((alt) => (
+                      <article key={alt.slug} className="card scheme-card">
+                        <div>
+                          <div className="meta-row" style={{ marginBottom: '0.4rem' }}>
+                            <span className="badge badge-primary">{alt.category}</span>
+                            <span
+                              className={`badge ${
+                                alt.status === 'Eligible' ? 'badge-success' : 'badge-warning'
+                              }`}
+                            >
+                              {alt.status}
+                            </span>
+                          </div>
+                          <h4 style={{ margin: '0.2rem 0' }}>{isHi ? alt.nameHi : alt.name}</h4>
+                          <p style={{ margin: '0.25rem 0 0', fontSize: '0.84rem', color: 'var(--text-muted)' }}>
+                            {isHi ? alt.benefitsHi : alt.benefits}
+                          </p>
+                        </div>
+                        <div className="meta-row" style={{ justifyContent: 'space-between' }}>
+                          <a href={alt.officialUrl} target="_blank" rel="noopener noreferrer">
+                            Official Source ↗
+                          </a>
+                          {onSelectScheme && (
+                            <button
+                              type="button"
+                              className="btn btn-primary btn-sm"
+                              onClick={() => {
+                                const full = allSchemes.find((s) => s.slug === alt.slug);
+                                if (full) onSelectScheme(full);
+                              }}
+                            >
+                              Check This Scheme →
+                            </button>
+                          )}
+                        </div>
+                      </article>
+                    ))}
+                  </div>
+                </>
+              )}
+              <AgentToolTrace trace={agentTrace} mode={agentMode} isHi={isHi} />
+            </div>
           )}
 
           {checklist && (
