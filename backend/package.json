@@ -1,0 +1,27 @@
+{
+  "name": "scheme-agent-backend",
+  "version": "1.0.0",
+  "description": "Backend for Scheme Discovery and Application Planning Agent",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch-path=src src/server.js",
+    "seed": "node scripts/seed.js",
+    "mark-verified": "node scripts/markVerified.js",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@google/genai": "^1.0.0",
+    "cheerio": "^1.0.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "mongoose": "^8.13.2",
+    "pdf-parse": "^1.1.1",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "vitest": "^3.0.9"
+  }
+}

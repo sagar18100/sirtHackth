@@ -1,0 +1,5 @@
+PORT=5001
+MONGODB_URI=mongodb+srv://hack:ps5sh@cluster0.1wucunx.mongodb.net/scheme_agent?retryWrites=true&w=majority
+GEMINI_API_KEY=AQ.Ab8RN6IHBsqy3DkiPUQxOFdMzfsUQeFp6g2-hH4lzz-PCLaZHA
+GEMINI_MODEL=gemini-3.5-flash-lite
+ 
