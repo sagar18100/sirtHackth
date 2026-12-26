@@ -6,6 +6,7 @@ import {
   runLiveSchemeCheck,
   evaluateSchemeWithAnswers,
 } from '../services/schemeCheckService.js';
+import { runAdaptiveTurn } from '../services/adaptiveAgent.js';
 
 const router = express.Router();
 
@@ -31,15 +32,18 @@ function serializeScheme(doc) {
     nameHi: doc.nameHi,
     category: doc.category,
     officialUrl: doc.officialUrl,
-    portalUrl: doc.portalUrl || 'Not found',
+    portalUrl: doc.portalUrl || 'Not found in official source',
     sourceLanguage: doc.sourceLanguage || 'en',
     rules: doc.rules || [],
-    benefits: doc.benefits || 'Not found',
-    benefitsHi: doc.benefitsHi || 'नहीं मिला',
-    documents: doc.documents?.length ? doc.documents : ['Not found'],
-    documentsHi: doc.documentsHi?.length ? doc.documentsHi : ['नहीं मिला'],
-    startDate: doc.startDate || 'Not found',
-    lastDate: doc.lastDate || 'Not found',
+    benefits: doc.benefits || 'Not found in official source',
+    benefitsHi: doc.benefitsHi || 'आधिकारिक स्रोत में नहीं मिला',
+    documents: doc.documents?.length ? doc.documents : ['Not found in official source'],
+    documentsHi: doc.documentsHi?.length ? doc.documentsHi : ['आधिकारिक स्रोत में नहीं मिला'],
+    documentItems: doc.documentItems || [],
+    startDate: doc.startDate || 'Not found in official source',
+    lastDate: doc.lastDate || 'Not found in official source',
+    deadlineInfo: doc.deadlineInfo || null,
+    corpusStatus: doc.corpusStatus || null,
     lastVerified: doc.lastVerified || null,
     verified: Boolean(doc.verified),
     machineTranslatedHi: doc.machineTranslatedHi !== false,
@@ -124,6 +128,42 @@ router.post('/:slug/evaluate', async (req, res, next) => {
   } catch (err) {
     if (err instanceof z.ZodError) {
       return res.status(400).json({ error: 'Invalid request payload', details: err.errors });
+    }
+    return next(err);
+  }
+});
+
+const AdaptiveTurnSchema = z.object({
+  message: z.string().max(1000).default(''),
+  currentField: z.string().nullable().optional(),
+  answers: z.record(z.unknown()).default({}),
+  askedFields: z.array(z.string()).default([]),
+  preferredLanguage: z.enum(['en', 'hi']).default('en'),
+  comparison: z.any().optional(),
+});
+
+// POST /api/schemes/:slug/adaptive-turn — Adaptive free-text Q&A (Gemini + deterministic JS engine)
+router.post('/:slug/adaptive-turn', async (req, res, next) => {
+  try {
+    const doc = await Scheme.findOne({ slug: req.params.slug }).lean();
+    if (!doc) {
+      return res.status(404).json({ error: 'Scheme not found' });
+    }
+
+    const body = AdaptiveTurnSchema.parse(req.body || {});
+    const scheme = serializeScheme(doc);
+    const result = await runAdaptiveTurn(scheme, {
+      ...body,
+      answers: sanitizeAnswers(body.answers),
+    });
+
+    return res.json({
+      scheme,
+      ...result,
+    });
+  } catch (err) {
+    if (err instanceof z.ZodError) {
+      return res.status(400).json({ error: 'Invalid adaptive turn payload', details: err.errors });
     }
     return next(err);
   }

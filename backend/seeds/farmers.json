@@ -14,7 +14,12 @@
         "value": true,
         "quote": "The Pradhan Mantri Kisan Samman Nidhi (PM-KISAN) is a centrally sponsored scheme launched on 24 February 2019 to provide assured income support to landholding farmer families with cultivable land nationwide.",
         "labelEn": "Must be a landholding farmer family with cultivable land",
-        "labelHi": "कृषि योग्य भूमि वाला भूमिधारक किसान परिवार होना चाहिए"
+        "labelHi": "कृषि योग्य भूमि वाला भूमिधारक किसान परिवार होना चाहिए",
+        "condition": "Must be a landholding farmer family with cultivable land",
+        "sourceUrl": "https://pib.gov.in/PressReleasePage.aspx?PRID=2242295",
+        "supportingText": "The Pradhan Mantri Kisan Samman Nidhi (PM-KISAN) is a centrally sponsored scheme launched on 24 February 2019 to provide assured income support to landholding farmer families with cultivable land nationwide.",
+        "lastCheckedDate": "2026-12-26",
+        "exceptions": []
       },
       {
         "field": "isIncomeTaxPayer",
@@ -22,7 +27,12 @@
         "value": false,
         "quote": "Additionally, States and Union Territories are required to initiate recovery proceedings in cases where benefits have been disbursed to ineligible individuals, including income tax payers, government employees, public sector undertaking (PSU) personnel, and holders of constitutional posts.",
         "labelEn": "Must not be an income tax payer",
-        "labelHi": "आयकर दाता नहीं होना चाहिए"
+        "labelHi": "आयकर दाता नहीं होना चाहिए",
+        "condition": "Must not be an income tax payer",
+        "sourceUrl": "https://pib.gov.in/PressReleasePage.aspx?PRID=2242295",
+        "supportingText": "Additionally, States and Union Territories are required to initiate recovery proceedings in cases where benefits have been disbursed to ineligible individuals, including income tax payers, government employees, public sector undertaking (PSU) personnel, and holders of constitutional posts.",
+        "lastCheckedDate": "2026-12-26",
+        "exceptions": []
       },
       {
         "field": "isGovtOrPsuEmployee",
@@ -30,7 +40,12 @@
         "value": false,
         "quote": "ineligible individuals, including income tax payers, government employees, public sector undertaking (PSU) personnel, and holders of constitutional posts.",
         "labelEn": "Must not be a government employee, PSU personnel, or constitutional post holder",
-        "labelHi": "सरकारी कर्मचारी, पीएसयू कर्मी या संवैधानिक पद धारक नहीं होना चाहिए"
+        "labelHi": "सरकारी कर्मचारी, पीएसयू कर्मी या संवैधानिक पद धारक नहीं होना चाहिए",
+        "condition": "Must not be a government employee, PSU personnel, or constitutional post holder",
+        "sourceUrl": "https://pib.gov.in/PressReleasePage.aspx?PRID=2242295",
+        "supportingText": "ineligible individuals, including income tax payers, government employees, public sector undertaking (PSU) personnel, and holders of constitutional posts.",
+        "lastCheckedDate": "2026-12-26",
+        "exceptions": []
       }
     ],
     "benefits": "Annual financial assistance of ₹6,000, disbursed in three equal instalments of ₹2,000 through Direct Benefit Transfer (DBT).",
@@ -49,7 +64,46 @@
     "lastDate": "No fixed last date",
     "lastVerified": null,
     "verified": false,
-    "machineTranslatedHi": true
+    "machineTranslatedHi": true,
+    "corpusStatus": {
+      "readable": true,
+      "lastFetchedAt": "2026-12-26T20:50:59.344Z",
+      "sourceUrl": "https://pib.gov.in/PressReleasePage.aspx?PRID=2242295",
+      "contentType": "text/html; charset=utf-8",
+      "textLength": 30307,
+      "errorType": null,
+      "error": null
+    },
+    "documentItems": [
+      {
+        "name": "Digitised land ownership records (seeded on PM-KISAN portal)",
+        "nameHi": "डिजिटल भूमि स्वामित्व अभिलेख (पीएम-किसान पोर्टल पर सीडेड)",
+        "sourceUrl": "Not found in official source",
+        "supportingText": "Not found in official source",
+        "lastCheckedDate": null
+      },
+      {
+        "name": "Bank account details linked with Aadhaar",
+        "nameHi": "आधार से जुड़ा बैंक खाता विवरण",
+        "sourceUrl": "Not found in official source",
+        "supportingText": "Not found in official source",
+        "lastCheckedDate": null
+      },
+      {
+        "name": "Aadhaar-based e-KYC verification",
+        "nameHi": "आधार आधारित ई-केवाईसी सत्यापन",
+        "sourceUrl": "Not found in official source",
+        "supportingText": "Not found in official source",
+        "lastCheckedDate": null
+      }
+    ],
+    "deadlineInfo": {
+      "startDate": "Ongoing (open year-round)",
+      "lastDate": "No fixed last date",
+      "sourceUrl": "Not found in official source",
+      "supportingText": "Not found in official source",
+      "lastCheckedDate": null
+    }
   },
   {
     "slug": "pm-kmy",
@@ -66,7 +120,12 @@
         "value": 18,
         "quote": "Farmers aged between 18 and 40 years need to contribute between Rs. 55 to Rs. 200 per month until they turn 60.",
         "labelEn": "Entry age must be at least 18 years",
-        "labelHi": "प्रवेश आयु कम से कम 18 वर्ष होनी चाहिए"
+        "labelHi": "प्रवेश आयु कम से कम 18 वर्ष होनी चाहिए",
+        "condition": "Entry age must be at least 18 years",
+        "sourceUrl": "https://pib.gov.in/PressReleasePage.aspx?PRID=2053142",
+        "supportingText": "Farmers aged between 18 and 40 years need to contribute between Rs. 55 to Rs. 200 per month until they turn 60.",
+        "lastCheckedDate": "2026-12-26",
+        "exceptions": []
       },
       {
         "field": "age",
@@ -74,7 +133,12 @@
         "value": 40,
         "quote": "Farmers aged between 18 and 40 years need to contribute between Rs. 55 to Rs. 200 per month until they turn 60.",
         "labelEn": "Entry age must not exceed 40 years",
-        "labelHi": "प्रवेश आयु 40 वर्ष से अधिक नहीं होनी चाहिए"
+        "labelHi": "प्रवेश आयु 40 वर्ष से अधिक नहीं होनी चाहिए",
+        "condition": "Entry age must not exceed 40 years",
+        "sourceUrl": "https://pib.gov.in/PressReleasePage.aspx?PRID=2053142",
+        "supportingText": "Farmers aged between 18 and 40 years need to contribute between Rs. 55 to Rs. 200 per month until they turn 60.",
+        "lastCheckedDate": "2026-12-26",
+        "exceptions": []
       },
       {
         "field": "landHoldingHectares",
@@ -82,7 +146,12 @@
         "value": 2,
         "quote": "All farmers with cultivable land holdings of up to 2 hectares and listed in state/UT land records as of 1st August 2019 are eligible for benefits under the scheme.",
         "labelEn": "Cultivable land holding must be up to 2 hectares (Small and Marginal Farmer)",
-        "labelHi": "कृषि योग्य भूमि 2 हेक्टेयर तक होनी चाहिए (लघु एवं सीमांत किसान)"
+        "labelHi": "कृषि योग्य भूमि 2 हेक्टेयर तक होनी चाहिए (लघु एवं सीमांत किसान)",
+        "condition": "Cultivable land holding must be up to 2 hectares (Small and Marginal Farmer)",
+        "sourceUrl": "https://pib.gov.in/PressReleasePage.aspx?PRID=2053142",
+        "supportingText": "All farmers with cultivable land holdings of up to 2 hectares and listed in state/UT land records as of 1st August 2019 are eligible for benefits under the scheme.",
+        "lastCheckedDate": "2026-12-26",
+        "exceptions": []
       }
     ],
     "benefits": "Assured minimum monthly pension of Rs. 3,000 after attaining age 60, plus 50% family pension (Rs. 1,500/month) for spouse; matching government contribution.",
@@ -103,7 +172,53 @@
     "lastDate": "No fixed last date",
     "lastVerified": null,
     "verified": false,
-    "machineTranslatedHi": true
+    "machineTranslatedHi": true,
+    "corpusStatus": {
+      "readable": true,
+      "lastFetchedAt": "2026-12-26T20:51:00.298Z",
+      "sourceUrl": "https://pib.gov.in/PressReleasePage.aspx?PRID=2053142",
+      "contentType": "text/html; charset=utf-8",
+      "textLength": 10637,
+      "errorType": null,
+      "error": null
+    },
+    "documentItems": [
+      {
+        "name": "Farmer's / Spouse's name and date of birth proof",
+        "nameHi": "किसान/जीवनसाथी का नाम और जन्मतिथि प्रमाण",
+        "sourceUrl": "Not found in official source",
+        "supportingText": "Not found in official source",
+        "lastCheckedDate": null
+      },
+      {
+        "name": "Bank account details with IFSC / MICR code",
+        "nameHi": "IFSC / MICR कोड सहित बैंक खाता विवरण",
+        "sourceUrl": "Not found in official source",
+        "supportingText": "Not found in official source",
+        "lastCheckedDate": null
+      },
+      {
+        "name": "Active mobile number",
+        "nameHi": "सक्रिय मोबाइल नंबर",
+        "sourceUrl": "Not found in official source",
+        "supportingText": "Not found in official source",
+        "lastCheckedDate": null
+      },
+      {
+        "name": "Aadhaar verification (at CSC or portal)",
+        "nameHi": "आधार सत्यापन (सीएससी या पोर्टल पर)",
+        "sourceUrl": "Not found in official source",
+        "supportingText": "Not found in official source",
+        "lastCheckedDate": null
+      }
+    ],
+    "deadlineInfo": {
+      "startDate": "Ongoing (open year-round)",
+      "lastDate": "No fixed last date",
+      "sourceUrl": "Not found in official source",
+      "supportingText": "Not found in official source",
+      "lastCheckedDate": null
+    }
   },
   {
     "slug": "agriculture-infrastructure-fund",
@@ -120,7 +235,12 @@
         "value": true,
         "quote": "The loan component can be converged where groups of farmers organized as Self Help Groups (SHGs), Joint Liability Groups (JLGs), Water User Associations, Cooperatives, or similar entities create such facilities eligible under AIF.",
         "labelEn": "Must be an eligible farmer/FPO/SHG/JLG/Cooperative/agricultural entity",
-        "labelHi": "पात्र किसान/एफपीओ/एसएचजी/जेएलजी/सहकारी संस्था होना चाहिए"
+        "labelHi": "पात्र किसान/एफपीओ/एसएचजी/जेएलजी/सहकारी संस्था होना चाहिए",
+        "condition": "Must be an eligible farmer/FPO/SHG/JLG/Cooperative/agricultural entity",
+        "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2222807",
+        "supportingText": "The loan component can be converged where groups of farmers organized as Self Help Groups (SHGs), Joint Liability Groups (JLGs), Water User Associations, Cooperatives, or similar entities create such facilities eligible under AIF.",
+        "lastCheckedDate": "2026-12-26",
+        "exceptions": []
       },
       {
         "field": "isPostHarvestOrSolarPumpProject",
@@ -128,7 +248,12 @@
         "value": true,
         "quote": "The Agriculture Infrastructure Fund (AIF) is a Central Sector Scheme to mobilize medium and long-term debt financing for the development of post-harvest management infrastructure and community farming assets.",
         "labelEn": "Project must be for post-harvest management infrastructure, community farming assets, or solar pump convergence",
-        "labelHi": "परियोजना फसल-कटाई उपरांत प्रबंधन अवसंरचना, सामुदायिक कृषि परिसंपत्ति या सौर पंप अभिसरण के लिए होनी चाहिए"
+        "labelHi": "परियोजना फसल-कटाई उपरांत प्रबंधन अवसंरचना, सामुदायिक कृषि परिसंपत्ति या सौर पंप अभिसरण के लिए होनी चाहिए",
+        "condition": "Project must be for post-harvest management infrastructure, community farming assets, or solar pump convergence",
+        "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2222807",
+        "supportingText": "The Agriculture Infrastructure Fund (AIF) is a Central Sector Scheme to mobilize medium and long-term debt financing for the development of post-harvest management infrastructure and community farming assets.",
+        "lastCheckedDate": "2026-12-26",
+        "exceptions": []
       }
     ],
     "benefits": "Medium and long-term debt financing with 3% per annum interest subvention and credit guarantee coverage for loans up to ₹2 crore under CGTMSE and NABSanrakshan.",
@@ -151,7 +276,60 @@
     "lastDate": "No fixed last date",
     "lastVerified": null,
     "verified": false,
-    "machineTranslatedHi": true
+    "machineTranslatedHi": true,
+    "corpusStatus": {
+      "readable": true,
+      "lastFetchedAt": "2026-12-26T20:51:00.681Z",
+      "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2222807",
+      "contentType": "text/html; charset=utf-8",
+      "textLength": 3940,
+      "errorType": null,
+      "error": null
+    },
+    "documentItems": [
+      {
+        "name": "Identity and address proof of promoters (Aadhaar, PAN, Voter ID, or Driving License)",
+        "nameHi": "प्रवर्तकों का पहचान एवं पता प्रमाण (आधार, पैन, मतदाता पहचान पत्र या ड्राइविंग लाइसेंस)",
+        "sourceUrl": "Not found in official source",
+        "supportingText": "Not found in official source",
+        "lastCheckedDate": null
+      },
+      {
+        "name": "Entity registration proof (Company/Partnership/FPO/Cooperative/Udyam) and Board Resolution",
+        "nameHi": "संस्था पंजीकरण प्रमाण (कंपनी/साझेदारी/एफपीओ/सहकारी/उद्यम) एवं बोर्ड प्रस्ताव",
+        "sourceUrl": "Not found in official source",
+        "supportingText": "Not found in official source",
+        "lastCheckedDate": null
+      },
+      {
+        "name": "Detailed Project Report (DPR) with cost and cash-flow projections",
+        "nameHi": "लागत एवं नकदी प्रवाह अनुमान सहित विस्तृत परियोजना रिपोर्ट (DPR)",
+        "sourceUrl": "Not found in official source",
+        "supportingText": "Not found in official source",
+        "lastCheckedDate": null
+      },
+      {
+        "name": "Land ownership title or registered lease deed",
+        "nameHi": "भूमि स्वामित्व दस्तावेज या पंजीकृत लीज डीड",
+        "sourceUrl": "Not found in official source",
+        "supportingText": "Not found in official source",
+        "lastCheckedDate": null
+      },
+      {
+        "name": "Bank statements (last 6-12 months) and audited financials / ITR (if applicable)",
+        "nameHi": "बैंक स्टेटमेंट (पिछले 6-12 माह) और ऑडिटेड वित्तीय विवरण / आईटीआर (यदि लागू हो)",
+        "sourceUrl": "Not found in official source",
+        "supportingText": "Not found in official source",
+        "lastCheckedDate": null
+      }
+    ],
+    "deadlineInfo": {
+      "startDate": "Ongoing (open year-round)",
+      "lastDate": "No fixed last date",
+      "sourceUrl": "Not found in official source",
+      "supportingText": "Not found in official source",
+      "lastCheckedDate": null
+    }
   },
   {
     "slug": "pm-kusum",
@@ -168,7 +346,12 @@
         "value": true,
         "quote": "Ministry of New and Renewable Energy (MNRE) is implementing the Pradhan Mantri Kisan Urja Suraksha evam Utthaan Mahabhiyaan (PM-KUSUM) Scheme, under which subsidy is provided for setting up of standalone solar pumps and for the solarization of agricultural pumps. Farmers can also install grid-connected solar power plants up to 2 MW.",
         "labelEn": "Applicant must be a farmer",
-        "labelHi": "आवेदक किसान होना चाहिए"
+        "labelHi": "आवेदक किसान होना चाहिए",
+        "condition": "Applicant must be a farmer",
+        "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1828698",
+        "supportingText": "Ministry of New and Renewable Energy (MNRE) is implementing the Pradhan Mantri Kisan Urja Suraksha evam Utthaan Mahabhiyaan (PM-KUSUM) Scheme, under which subsidy is provided for setting up of standalone solar pumps and for the solarization of agricultural pumps. Farmers can also install grid-connected solar power plants up to 2 MW.",
+        "lastCheckedDate": "2026-12-26",
+        "exceptions": []
       },
       {
         "field": "wantsSolarPumpOrGridSolarPlant",
@@ -176,7 +359,12 @@
         "value": true,
         "quote": "under which subsidy is provided for setting up of standalone solar pumps and for the solarization of agricultural pumps. Farmers can also install grid-connected solar power plants up to 2 MW.",
         "labelEn": "Applying for standalone solar pump, agricultural pump solarization, or grid-connected solar plant (up to 2 MW)",
-        "labelHi": "स्टैंडअलोन सौर पंप, कृषि पंप सौरीकरण या ग्रिड से जुड़े सौर ऊर्जा संयंत्र (2 मेगावाट तक) के लिए आवेदन"
+        "labelHi": "स्टैंडअलोन सौर पंप, कृषि पंप सौरीकरण या ग्रिड से जुड़े सौर ऊर्जा संयंत्र (2 मेगावाट तक) के लिए आवेदन",
+        "condition": "Applying for standalone solar pump, agricultural pump solarization, or grid-connected solar plant (up to 2 MW)",
+        "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1828698",
+        "supportingText": "under which subsidy is provided for setting up of standalone solar pumps and for the solarization of agricultural pumps. Farmers can also install grid-connected solar power plants up to 2 MW.",
+        "lastCheckedDate": "2026-12-26",
+        "exceptions": []
       }
     ],
     "benefits": "Government subsidy for setting up standalone solar pumps, solarization of agricultural pumps, and installation of grid-connected solar power plants up to 2 MW.",
@@ -199,6 +387,59 @@
     "lastDate": "Varies by state quota",
     "lastVerified": null,
     "verified": false,
-    "machineTranslatedHi": true
+    "machineTranslatedHi": true,
+    "corpusStatus": {
+      "readable": true,
+      "lastFetchedAt": "2026-12-26T20:51:01.000Z",
+      "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1828698",
+      "contentType": "text/html; charset=utf-8",
+      "textLength": 4195,
+      "errorType": null,
+      "error": null
+    },
+    "documentItems": [
+      {
+        "name": "Aadhaar Card linked with bank account for DBT",
+        "nameHi": "DBT के लिए बैंक खाते से जुड़ा आधार कार्ड",
+        "sourceUrl": "Not found in official source",
+        "supportingText": "Not found in official source",
+        "lastCheckedDate": null
+      },
+      {
+        "name": "Land ownership / lease records (7/12, Jamabandi, Khasra, or Khatauni)",
+        "nameHi": "भूमि स्वामित्व / लीज अभिलेख (7/12, जमाबंदी, खसरा या खतौनी)",
+        "sourceUrl": "Not found in official source",
+        "supportingText": "Not found in official source",
+        "lastCheckedDate": null
+      },
+      {
+        "name": "Bank passbook copy or cancelled cheque (Aadhaar-seeded)",
+        "nameHi": "बैंक पासबुक की प्रति या निरस्त चेक (आधार-सीडेड)",
+        "sourceUrl": "Not found in official source",
+        "supportingText": "Not found in official source",
+        "lastCheckedDate": null
+      },
+      {
+        "name": "Electricity connection / consumer number (for solarization) or water source proof",
+        "nameHi": "बिजली कनेक्शन / उपभोक्ता संख्या (सौरीकरण हेतु) या जल स्रोत प्रमाण",
+        "sourceUrl": "Not found in official source",
+        "supportingText": "Not found in official source",
+        "lastCheckedDate": null
+      },
+      {
+        "name": "Passport-size photographs and Aadhaar-linked mobile number",
+        "nameHi": "पासपोर्ट साइज फोटो और आधार से जुड़ा मोबाइल नंबर",
+        "sourceUrl": "Not found in official source",
+        "supportingText": "Not found in official source",
+        "lastCheckedDate": null
+      }
+    ],
+    "deadlineInfo": {
+      "startDate": "State-wise portal windows",
+      "lastDate": "Varies by state quota",
+      "sourceUrl": "Not found in official source",
+      "supportingText": "Not found in official source",
+      "lastCheckedDate": null
+    }
   }
 ]

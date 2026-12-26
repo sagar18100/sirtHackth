@@ -5,6 +5,7 @@ export default function TopBar({
   theme,
   onToggleTheme,
   onGoHome,
+  onOpenEvaluation,
   backendStatus = 'checking',
   onRetryBackend,
 }) {
@@ -60,6 +61,9 @@ export default function TopBar({
           >
             <span className="status-dot" aria-hidden="true" />
             <span>{statusLabel}</span>
+          </button>
+          <button type="button" className="btn" onClick={onOpenEvaluation}>
+            📊 Eval Report
           </button>
           <button type="button" className="btn" onClick={toggleLanguage}>
             🌐 {t('topBar.languageToggle')}

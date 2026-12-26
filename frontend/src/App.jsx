@@ -7,6 +7,7 @@ import SchemeList from './components/SchemeList.jsx';
 import SchemeChecker from './components/SchemeChecker.jsx';
 import FooterInfoBox from './components/FooterInfoBox.jsx';
 import YourSiriPopup from './components/YourSiriPopup.jsx';
+import EvaluationReport from './components/EvaluationReport.jsx';
 import { checkBackendHealth, fetchSchemes } from './api/client.js';
 
 export default function App() {
@@ -22,6 +23,7 @@ export default function App() {
   const [backendStatus, setBackendStatus] = useState('checking');
   const [selectedCategory, setSelectedCategory] = useState(null);
   const [selectedScheme, setSelectedScheme] = useState(null);
+  const [showEvalReport, setShowEvalReport] = useState(false);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -38,7 +40,7 @@ export default function App() {
         fetchSchemes(),
       ]);
       setSchemes(schemesRes.schemes || []);
-      setBackendStatus(healthRes?.ok ? 'online' : 'online');
+      setBackendStatus(healthRes?.ok ? 'online' : 'offline');
     } catch (err) {
       setBackendStatus('offline');
       setError(err.message || 'Unable to load schemes from backend.');
@@ -67,6 +69,7 @@ export default function App() {
   const handleGoHome = () => {
     setSelectedScheme(null);
     setSelectedCategory(null);
+    setShowEvalReport(false);
   };
 
   const activeCategoryForCrumb = selectedCategory || selectedScheme?.category || null;
@@ -77,6 +80,10 @@ export default function App() {
         theme={theme}
         onToggleTheme={() => setTheme((prev) => (prev === 'light' ? 'dark' : 'light'))}
         onGoHome={handleGoHome}
+        onOpenEvaluation={() => {
+          setShowEvalReport(true);
+          setSelectedScheme(null);
+        }}
         backendStatus={backendStatus}
         onRetryBackend={loadAppData}
       />
@@ -139,7 +146,11 @@ export default function App() {
           </div>
         )}
 
-        {!loading && !error && !selectedCategory && !selectedScheme && (
+        {!loading && !error && showEvalReport && (
+          <EvaluationReport onBack={() => setShowEvalReport(false)} />
+        )}
+
+        {!loading && !error && !showEvalReport && !selectedCategory && !selectedScheme && (
           <>
             <AgentPipelineBanner />
             <CategoryGrid
@@ -157,7 +168,7 @@ export default function App() {
           </>
         )}
 
-        {!loading && !error && selectedCategory && !selectedScheme && (
+        {!loading && !error && !showEvalReport && selectedCategory && !selectedScheme && (
           <SchemeList
             category={selectedCategory}
             schemes={categorySchemes}
@@ -166,7 +177,7 @@ export default function App() {
           />
         )}
 
-        {!loading && !error && selectedScheme && (
+        {!loading && !error && !showEvalReport && selectedScheme && (
           <SchemeChecker
             scheme={selectedScheme}
             onBack={() => setSelectedScheme(null)}

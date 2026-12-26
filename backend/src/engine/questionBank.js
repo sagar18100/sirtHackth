@@ -232,6 +232,30 @@ export const QUESTION_BANK = {
     promptEn: 'Is the applicant a pregnant woman or lactating mother seeking maternity benefits?',
     promptHi: 'क्या आवेदक मातृत्व लाभ चाहने वाली गर्भवती महिला या स्तनपान कराने वाली माता हैं?',
   },
+  socialCategory: {
+    field: 'socialCategory',
+    type: 'select',
+    promptEn: 'Which social category do you belong to? (Used to check official relaxation rules like SC/ST)',
+    promptHi: 'आप किस सामाजिक श्रेणी से संबंधित हैं? (SC/ST छूट नियमों की जांच हेतु)',
+    options: [
+      { value: 'general', labelEn: 'General / Unreserved', labelHi: 'सामान्य / अनारक्षित' },
+      { value: 'obc', labelEn: 'OBC', labelHi: 'अन्य पिछड़ा वर्ग (OBC)' },
+      { value: 'sc', labelEn: 'Scheduled Caste (SC)', labelHi: 'अनुसूचित जाति (SC)' },
+      { value: 'st', labelEn: 'Scheduled Tribe (ST)', labelHi: 'अनुसूचित जनजाति (ST)' },
+    ],
+  },
+  hasTwinsOrTriplets: {
+    field: 'hasTwinsOrTriplets',
+    type: 'boolean',
+    promptEn: 'Are the additional accounts being opened for twins or triplets? (Official exception check)',
+    promptHi: 'क्या अतिरिक्त खाते जुड़वां या तिड़वां बच्चों के लिए खोले जा रहे हैं? (आधिकारिक अपवाद जांच)',
+  },
+  isMigrantOrDifferentAddress: {
+    field: 'isMigrantOrDifferentAddress',
+    type: 'boolean',
+    promptEn: 'Is your current residing address different from the address on your Aadhaar?',
+    promptHi: 'क्या आपका वर्तमान निवास पता आपके आधार कार्ड के पते से भिन्न है?',
+  },
 };
 
 function buildFallbackQuestion(rule) {

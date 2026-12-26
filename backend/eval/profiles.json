@@ -1,0 +1,79 @@
+[
+  {
+    "id": "eval-1-student-eligible",
+    "name": "Ananya (Fictional Student)",
+    "category": "Students",
+    "schemeSlug": "nmmss-scholarship",
+    "scenario": "Class IX SC student at a government school with 52% in Class VII and ₹2,40,000 family income (tests official 5% SC/ST relaxation exception).",
+    "expectedResult": "Eligible",
+    "expectedNote": "Verify 5% SC/ST relaxation (50% threshold) and ₹3.50 lakh income cap on the official PIB/NSP source.",
+    "verifiedAgainstOfficial": false,
+    "turns": [
+      { "field": "currentClass", "input": "9" },
+      { "field": "schoolType", "input": "government" },
+      { "field": "class7Percentage", "input": "52" },
+      { "field": "socialCategory", "input": "sc" },
+      { "field": "annualFamilyIncome", "input": "240000" }
+    ]
+  },
+  {
+    "id": "eval-2-farmer-eligible",
+    "name": "Suresh (Fictional Farmer)",
+    "category": "Farmers",
+    "schemeSlug": "pm-kisan",
+    "scenario": "Landholding farmer family; not an income tax payer and not a government/PSU employee.",
+    "expectedResult": "Eligible",
+    "expectedNote": "Verify cultivable land and exclusion criteria (income tax payers / govt & PSU employees) on the official PIB source.",
+    "verifiedAgainstOfficial": false,
+    "turns": [
+      { "field": "hasCultivableLand", "input": "Yes" },
+      { "field": "isIncomeTaxPayer", "input": "No" },
+      { "field": "isGovtOrPsuEmployee", "input": "No" }
+    ]
+  },
+  {
+    "id": "eval-3-woman-eligible",
+    "name": "Sunita (Fictional Woman Entrepreneur)",
+    "category": "Women",
+    "schemeSlug": "stand-up-india-women",
+    "scenario": "29-year-old woman entrepreneur starting a first-time greenfield enterprise with no bank default.",
+    "expectedResult": "Eligible",
+    "expectedNote": "Verify age > 18, greenfield project, and non-defaulter requirements on standupmitra.in.",
+    "verifiedAgainstOfficial": false,
+    "turns": [
+      { "field": "entrepreneurCategory", "input": "woman" },
+      { "field": "age", "input": "29" },
+      { "field": "isGreenfieldProject", "input": "Yes" },
+      { "field": "isBankDefaulter", "input": "No" }
+    ]
+  },
+  {
+    "id": "eval-4-student-ineligible",
+    "name": "Rohan (Fictional Student — Ineligible)",
+    "category": "Students",
+    "schemeSlug": "aicte-pragati-scholarship",
+    "scenario": "Male student asking about AICTE Pragati (girl students only). Should stop early after the gender rule fails.",
+    "expectedResult": "Not Eligible",
+    "expectedNote": "Verify AICTE Pragati is restricted to girl students on the official PIB source.",
+    "verifiedAgainstOfficial": false,
+    "turns": [
+      { "field": "gender", "input": "male" },
+      { "field": "isAicteApprovedTechnicalCourse", "input": "Yes" },
+      { "field": "annualFamilyIncome", "input": "400000" }
+    ]
+  },
+  {
+    "id": "eval-5-farmer-cannot-determine",
+    "name": "Ramesh (Fictional Farmer — Insufficient Info)",
+    "category": "Farmers",
+    "schemeSlug": "pm-kmy",
+    "scenario": "32-year-old farmer who answers \"I don't know\" for land holding size in hectares.",
+    "expectedResult": "Cannot Determine",
+    "expectedNote": "Verify 18-40 age range and up to 2 hectares land holding rule on the official PIB source.",
+    "verifiedAgainstOfficial": false,
+    "turns": [
+      { "field": "age", "input": "32" },
+      { "field": "landHoldingHectares", "input": "I don't know" }
+    ]
+  }
+]

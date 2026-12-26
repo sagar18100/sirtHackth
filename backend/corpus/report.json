@@ -1,0 +1,337 @@
+{
+  "generatedAt": "2026-12-26T20:50:56.165Z",
+  "checkedDate": "2026-12-26",
+  "totalSchemes": 12,
+  "readableCount": 12,
+  "unreadableCount": 0,
+  "schemes": [
+    {
+      "slug": "nmmss-scholarship",
+      "name": "National Means-cum-Merit Scholarship Scheme (NMMSS)",
+      "category": "Students",
+      "officialUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2330936",
+      "readable": true,
+      "contentType": "text/html; charset=utf-8",
+      "textLength": 4853,
+      "errorType": null,
+      "error": null,
+      "quoteChecks": [
+        {
+          "field": "currentClass",
+          "matchedVerbatim": true
+        },
+        {
+          "field": "schoolType",
+          "matchedVerbatim": true
+        },
+        {
+          "field": "class7Percentage",
+          "matchedVerbatim": true
+        },
+        {
+          "field": "annualFamilyIncome",
+          "matchedVerbatim": true
+        }
+      ],
+      "matchedQuotes": 4,
+      "totalRules": 4
+    },
+    {
+      "slug": "aicte-pragati-scholarship",
+      "name": "AICTE Pragati Scholarship Scheme",
+      "category": "Students",
+      "officialUrl": "https://pib.gov.in/PressReleasePage.aspx?PRID=1779333",
+      "readable": true,
+      "contentType": "text/html; charset=utf-8",
+      "textLength": 2431,
+      "errorType": null,
+      "error": null,
+      "quoteChecks": [
+        {
+          "field": "gender",
+          "matchedVerbatim": true
+        },
+        {
+          "field": "isAicteApprovedTechnicalCourse",
+          "matchedVerbatim": true
+        },
+        {
+          "field": "girlChildRankInFamily",
+          "matchedVerbatim": true
+        },
+        {
+          "field": "annualFamilyIncome",
+          "matchedVerbatim": true
+        }
+      ],
+      "matchedQuotes": 4,
+      "totalRules": 4
+    },
+    {
+      "slug": "aicte-saksham-scholarship",
+      "name": "Saksham Scholarship Scheme",
+      "category": "Students",
+      "officialUrl": "https://pib.gov.in/PressReleasePage.aspx?PRID=1525220",
+      "readable": true,
+      "contentType": "text/html; charset=utf-8",
+      "textLength": 3503,
+      "errorType": null,
+      "error": null,
+      "quoteChecks": [
+        {
+          "field": "isDifferentlyAbled",
+          "matchedVerbatim": true
+        },
+        {
+          "field": "isAicteApprovedTechnicalCourse",
+          "matchedVerbatim": true
+        }
+      ],
+      "matchedQuotes": 2,
+      "totalRules": 2
+    },
+    {
+      "slug": "pm-vidyalaxmi",
+      "name": "PM Vidyalaxmi Scheme",
+      "category": "Students",
+      "officialUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2071232",
+      "readable": true,
+      "contentType": "text/html; charset=utf-8",
+      "textLength": 5232,
+      "errorType": null,
+      "error": null,
+      "quoteChecks": [
+        {
+          "field": "annualFamilyIncome",
+          "matchedVerbatim": true
+        },
+        {
+          "field": "isAdmittedTop860NirfHei",
+          "matchedVerbatim": true
+        }
+      ],
+      "matchedQuotes": 2,
+      "totalRules": 2
+    },
+    {
+      "slug": "pm-kisan",
+      "name": "Pradhan Mantri Kisan Samman Nidhi (PM-KISAN)",
+      "category": "Farmers",
+      "officialUrl": "https://pib.gov.in/PressReleasePage.aspx?PRID=2242295",
+      "readable": true,
+      "contentType": "text/html; charset=utf-8",
+      "textLength": 30307,
+      "errorType": null,
+      "error": null,
+      "quoteChecks": [
+        {
+          "field": "hasCultivableLand",
+          "matchedVerbatim": true
+        },
+        {
+          "field": "isIncomeTaxPayer",
+          "matchedVerbatim": true
+        },
+        {
+          "field": "isGovtOrPsuEmployee",
+          "matchedVerbatim": true
+        }
+      ],
+      "matchedQuotes": 3,
+      "totalRules": 3
+    },
+    {
+      "slug": "pm-kmy",
+      "name": "Pradhan Mantri Kisan Maandhan Yojana (PM-KMY)",
+      "category": "Farmers",
+      "officialUrl": "https://pib.gov.in/PressReleasePage.aspx?PRID=2053142",
+      "readable": true,
+      "contentType": "text/html; charset=utf-8",
+      "textLength": 10637,
+      "errorType": null,
+      "error": null,
+      "quoteChecks": [
+        {
+          "field": "age",
+          "matchedVerbatim": true
+        },
+        {
+          "field": "age",
+          "matchedVerbatim": true
+        },
+        {
+          "field": "landHoldingHectares",
+          "matchedVerbatim": true
+        }
+      ],
+      "matchedQuotes": 3,
+      "totalRules": 3
+    },
+    {
+      "slug": "agriculture-infrastructure-fund",
+      "name": "Agriculture Infrastructure Fund (AIF)",
+      "category": "Farmers",
+      "officialUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2222807",
+      "readable": true,
+      "contentType": "text/html; charset=utf-8",
+      "textLength": 3940,
+      "errorType": null,
+      "error": null,
+      "quoteChecks": [
+        {
+          "field": "isFarmingEntityOrGroup",
+          "matchedVerbatim": true
+        },
+        {
+          "field": "isPostHarvestOrSolarPumpProject",
+          "matchedVerbatim": true
+        }
+      ],
+      "matchedQuotes": 2,
+      "totalRules": 2
+    },
+    {
+      "slug": "pm-kusum",
+      "name": "PM-KUSUM",
+      "category": "Farmers",
+      "officialUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1828698",
+      "readable": true,
+      "contentType": "text/html; charset=utf-8",
+      "textLength": 4195,
+      "errorType": null,
+      "error": null,
+      "quoteChecks": [
+        {
+          "field": "isFarmer",
+          "matchedVerbatim": true
+        },
+        {
+          "field": "wantsSolarPumpOrGridSolarPlant",
+          "matchedVerbatim": true
+        }
+      ],
+      "matchedQuotes": 2,
+      "totalRules": 2
+    },
+    {
+      "slug": "pm-ujjwala-yojana-2",
+      "name": "Pradhan Mantri Ujjwala Yojana (PMUY)",
+      "category": "Women",
+      "officialUrl": "https://www.pmuy.gov.in/ujjwala2.html",
+      "readable": true,
+      "contentType": "text/html",
+      "textLength": 1700,
+      "errorType": null,
+      "error": null,
+      "quoteChecks": [
+        {
+          "field": "gender",
+          "matchedVerbatim": true
+        },
+        {
+          "field": "age",
+          "matchedVerbatim": true
+        },
+        {
+          "field": "hasExistingLpgInHousehold",
+          "matchedVerbatim": true
+        },
+        {
+          "field": "isPoorHousehold",
+          "matchedVerbatim": true
+        }
+      ],
+      "matchedQuotes": 4,
+      "totalRules": 4
+    },
+    {
+      "slug": "stand-up-india-women",
+      "name": "Stand-Up India Scheme",
+      "category": "Women",
+      "officialUrl": "https://www.standupmitra.in/Home/SUISchemes",
+      "readable": true,
+      "contentType": "text/html; charset=utf-8",
+      "textLength": 6245,
+      "errorType": null,
+      "error": null,
+      "quoteChecks": [
+        {
+          "field": "entrepreneurCategory",
+          "matchedVerbatim": true
+        },
+        {
+          "field": "age",
+          "matchedVerbatim": true
+        },
+        {
+          "field": "isGreenfieldProject",
+          "matchedVerbatim": true
+        },
+        {
+          "field": "isBankDefaulter",
+          "matchedVerbatim": true
+        }
+      ],
+      "matchedQuotes": 4,
+      "totalRules": 4
+    },
+    {
+      "slug": "sukanya-samriddhi-yojana",
+      "name": "Sukanya Samriddhi Yojana (SSY)",
+      "category": "Women",
+      "officialUrl": "https://pib.gov.in/PressReleasePage.aspx?PRID=2094807",
+      "readable": true,
+      "contentType": "text/html; charset=utf-8",
+      "textLength": 14306,
+      "errorType": null,
+      "error": null,
+      "quoteChecks": [
+        {
+          "field": "girlChildAge",
+          "matchedVerbatim": true
+        },
+        {
+          "field": "isGirlChildResidentIndian",
+          "matchedVerbatim": true
+        },
+        {
+          "field": "existingFamilySsyAccounts",
+          "matchedVerbatim": true
+        }
+      ],
+      "matchedQuotes": 3,
+      "totalRules": 3
+    },
+    {
+      "slug": "pm-matru-vandana-yojana",
+      "name": "Pradhan Mantri Matru Vandana Yojana (PMMVY)",
+      "category": "Women",
+      "officialUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2084399",
+      "readable": true,
+      "contentType": "text/html; charset=utf-8",
+      "textLength": 2066,
+      "errorType": null,
+      "error": null,
+      "quoteChecks": [
+        {
+          "field": "gender",
+          "matchedVerbatim": true
+        },
+        {
+          "field": "age",
+          "matchedVerbatim": true
+        },
+        {
+          "field": "age",
+          "matchedVerbatim": true
+        },
+        {
+          "field": "isPregnantOrLactatingMother",
+          "matchedVerbatim": true
+        }
+      ],
+      "matchedQuotes": 4,
+      "totalRules": 4
+    }
+  ]
+}

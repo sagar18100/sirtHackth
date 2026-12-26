@@ -14,15 +14,29 @@
         "value": 9,
         "quote": "The scheme provides one lakh fresh scholarships every year to eligible Class IX students who qualify in the selection examination conducted by the respective State/UT Governments.",
         "labelEn": "Must be studying in Class IX (for fresh scholarship)",
-        "labelHi": "कक्षा 9 में अध्ययनरत होना चाहिए (नई छात्रवृत्ति के लिए)"
+        "labelHi": "कक्षा 9 में अध्ययनरत होना चाहिए (नई छात्रवृत्ति के लिए)",
+        "condition": "Must be studying in Class IX (for fresh scholarship)",
+        "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2330936",
+        "supportingText": "The scheme provides one lakh fresh scholarships every year to eligible Class IX students who qualify in the selection examination conducted by the respective State/UT Governments.",
+        "lastCheckedDate": "2026-12-26",
+        "exceptions": []
       },
       {
         "field": "schoolType",
         "operator": "in",
-        "value": ["government", "government_aided", "local_body"],
+        "value": [
+          "government",
+          "government_aided",
+          "local_body"
+        ],
         "quote": "Eligible students studying in state government and government-aided schools and also schools managed by local self governments, receive ₹12,000 per annum",
         "labelEn": "Must study in a State Government, Government-aided, or local body school",
-        "labelHi": "राज्य सरकार, सरकारी सहायता प्राप्त या स्थानीय निकाय विद्यालय में अध्ययनरत होना चाहिए"
+        "labelHi": "राज्य सरकार, सरकारी सहायता प्राप्त या स्थानीय निकाय विद्यालय में अध्ययनरत होना चाहिए",
+        "condition": "Must study in a State Government, Government-aided, or local body school",
+        "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2330936",
+        "supportingText": "Eligible students studying in state government and government-aided schools and also schools managed by local self governments, receive ₹12,000 per annum",
+        "lastCheckedDate": "2026-12-26",
+        "exceptions": []
       },
       {
         "field": "class7Percentage",
@@ -30,7 +44,27 @@
         "value": 55,
         "quote": "For appearing in the selection test, students must have secured at least 55 per cent marks or equivalent grade in Class VII, with a 5-percentage point relaxation for SC/ST students.",
         "labelEn": "Minimum 55% marks in Class VII (50% for SC/ST)",
-        "labelHi": "कक्षा 7 में न्यूनतम 55% अंक (अनुसूचित जाति/जनजाति के लिए 50%)"
+        "labelHi": "कक्षा 7 में न्यूनतम 55% अंक (अनुसूचित जाति/जनजाति के लिए 50%)",
+        "condition": "Minimum 55% marks in Class VII (50% for SC/ST)",
+        "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2330936",
+        "supportingText": "For appearing in the selection test, students must have secured at least 55 per cent marks or equivalent grade in Class VII, with a 5-percentage point relaxation for SC/ST students.",
+        "lastCheckedDate": "2026-12-26",
+        "exceptions": [
+          {
+            "description": "5-percentage point relaxation for SC/ST students (minimum 50% instead of 55%)",
+            "descriptionHi": "अनुसूचित जाति/जनजाति (SC/ST) छात्रों के लिए 5% की छूट (55% के स्थान पर न्यूनतम 50%)",
+            "field": "socialCategory",
+            "operator": "in",
+            "value": [
+              "sc",
+              "st"
+            ],
+            "overrideValue": 50,
+            "supportingText": "For appearing in the selection test, students must have secured at least 55 per cent marks or equivalent grade in Class VII, with a 5-percentage point relaxation for SC/ST students.",
+            "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2330936",
+            "lastCheckedDate": "2026-12-26"
+          }
+        ]
       },
       {
         "field": "annualFamilyIncome",
@@ -38,7 +72,12 @@
         "value": 350000,
         "quote": "The parental income of the applicant should not exceed ₹3.50 lakh per annum.",
         "labelEn": "Annual parental income must not exceed ₹3,50,000",
-        "labelHi": "माता-पिता की वार्षिक आय ₹3.50 लाख से अधिक नहीं होनी चाहिए"
+        "labelHi": "माता-पिता की वार्षिक आय ₹3.50 लाख से अधिक नहीं होनी चाहिए",
+        "condition": "Annual parental income must not exceed ₹3,50,000",
+        "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2330936",
+        "supportingText": "The parental income of the applicant should not exceed ₹3.50 lakh per annum.",
+        "lastCheckedDate": "2026-12-26",
+        "exceptions": []
       }
     ],
     "benefits": "₹12,000 per annum transferred directly to the student's bank account through DBT, continued from Class IX to XII on renewal.",
@@ -61,7 +100,69 @@
     "lastDate": "November 15, 2026",
     "lastVerified": null,
     "verified": false,
-    "machineTranslatedHi": true
+    "machineTranslatedHi": true,
+    "corpusStatus": {
+      "readable": true,
+      "lastFetchedAt": "2026-12-26T20:50:56.841Z",
+      "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2330936",
+      "contentType": "text/html; charset=utf-8",
+      "textLength": 4853,
+      "errorType": null,
+      "error": null
+    },
+    "documentItems": [
+      {
+        "name": "Aadhaar Card / Aadhaar Enrollment ID (with linked mobile number)",
+        "nameHi": "आधार कार्ड / आधार नामांकन आईडी (लिंक्ड मोबाइल नंबर सहित)",
+        "sourceUrl": "Not found in official source",
+        "supportingText": "Not found in official source",
+        "lastCheckedDate": null
+      },
+      {
+        "name": "Bank passbook details (Aadhaar-seeded for DBT)",
+        "nameHi": "बैंक पासबुक विवरण (DBT के लिए आधार-सीडेड)",
+        "sourceUrl": "Not found in official source",
+        "supportingText": "Not found in official source",
+        "lastCheckedDate": null
+      },
+      {
+        "name": "Income Certificate issued by competent authority (annual income <= ₹3.50 lakh)",
+        "nameHi": "सक्षम प्राधिकारी द्वारा जारी आय प्रमाण पत्र (वार्षिक आय <= ₹3.50 लाख)",
+        "sourceUrl": "Not found in official source",
+        "supportingText": "Not found in official source",
+        "lastCheckedDate": null
+      },
+      {
+        "name": "Class VII marksheet and NMMSS selection test qualification record",
+        "nameHi": "कक्षा 7 की अंकतालिका और NMMSS चयन परीक्षा उत्तीर्ण प्रमाण",
+        "sourceUrl": "Not found in official source",
+        "supportingText": "Not found in official source",
+        "lastCheckedDate": null
+      },
+      {
+        "name": "School Bonafide / enrollment certificate (and caste certificate if applicable)",
+        "nameHi": "विद्यालय बोनाफाइड / नामांकन प्रमाण पत्र (और लागू हो तो जाति प्रमाण पत्र)",
+        "sourceUrl": "Not found in official source",
+        "supportingText": "Not found in official source",
+        "lastCheckedDate": null,
+        "requiredWhen": {
+          "field": "socialCategory",
+          "operator": "in",
+          "value": [
+            "sc",
+            "st",
+            "obc"
+          ]
+        }
+      }
+    ],
+    "deadlineInfo": {
+      "startDate": "June 1, 2026",
+      "lastDate": "November 15, 2026",
+      "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2330936",
+      "supportingText": "The National Scholarship Portal (NSP) has been open for student applications since June 1, 2026.",
+      "lastCheckedDate": "2026-12-26"
+    }
   },
   {
     "slug": "aicte-pragati-scholarship",
@@ -78,7 +179,12 @@
         "value": "female",
         "quote": "To encourage girl students to pursue Technical Education, the All India Council for Technical Education (AICTE) has been implementing scholarship scheme namely AICTE Pragati Scholarship Scheme since 2014-15.",
         "labelEn": "Applicant must be a girl student",
-        "labelHi": "आवेदक छात्रा होनी चाहिए"
+        "labelHi": "आवेदक छात्रा होनी चाहिए",
+        "condition": "Applicant must be a girl student",
+        "sourceUrl": "https://pib.gov.in/PressReleasePage.aspx?PRID=1779333",
+        "supportingText": "To encourage girl students to pursue Technical Education, the All India Council for Technical Education (AICTE) has been implementing scholarship scheme namely AICTE Pragati Scholarship Scheme since 2014-15.",
+        "lastCheckedDate": "2026-12-26",
+        "exceptions": []
       },
       {
         "field": "isAicteApprovedTechnicalCourse",
@@ -86,7 +192,12 @@
         "value": true,
         "quote": "Students admitted in AICTE approved institutions in 1st year of Degree/ Diploma level course or 2nd year of Degree/ Diploma level course through lateral entry.",
         "labelEn": "Admitted to 1st year (or 2nd year lateral entry) of Degree/Diploma in an AICTE-approved institution",
-        "labelHi": "एआईसीटीई अनुमोदित संस्थान में डिग्री/डिप्लोमा के प्रथम वर्ष (या लेटरल एंट्री से द्वितीय वर्ष) में प्रवेशित"
+        "labelHi": "एआईसीटीई अनुमोदित संस्थान में डिग्री/डिप्लोमा के प्रथम वर्ष (या लेटरल एंट्री से द्वितीय वर्ष) में प्रवेशित",
+        "condition": "Admitted to 1st year (or 2nd year lateral entry) of Degree/Diploma in an AICTE-approved institution",
+        "sourceUrl": "https://pib.gov.in/PressReleasePage.aspx?PRID=1779333",
+        "supportingText": "Students admitted in AICTE approved institutions in 1st year of Degree/ Diploma level course or 2nd year of Degree/ Diploma level course through lateral entry.",
+        "lastCheckedDate": "2026-12-26",
+        "exceptions": []
       },
       {
         "field": "girlChildRankInFamily",
@@ -94,7 +205,12 @@
         "value": 2,
         "quote": "Maximum two girls per family.",
         "labelEn": "Maximum two girls per family can avail the scholarship",
-        "labelHi": "प्रति परिवार अधिकतम दो छात्राएं लाभ ले सकती हैं"
+        "labelHi": "प्रति परिवार अधिकतम दो छात्राएं लाभ ले सकती हैं",
+        "condition": "Maximum two girls per family can avail the scholarship",
+        "sourceUrl": "https://pib.gov.in/PressReleasePage.aspx?PRID=1779333",
+        "supportingText": "Maximum two girls per family.",
+        "lastCheckedDate": "2026-12-26",
+        "exceptions": []
       },
       {
         "field": "annualFamilyIncome",
@@ -102,7 +218,12 @@
         "value": 800000,
         "quote": "Total income of the family less than Rs. 8 lakh per annum.",
         "labelEn": "Total annual family income must be less than ₹8,00,000",
-        "labelHi": "परिवार की कुल वार्षिक आय ₹8 लाख से कम होनी चाहिए"
+        "labelHi": "परिवार की कुल वार्षिक आय ₹8 लाख से कम होनी चाहिए",
+        "condition": "Total annual family income must be less than ₹8,00,000",
+        "sourceUrl": "https://pib.gov.in/PressReleasePage.aspx?PRID=1779333",
+        "supportingText": "Total income of the family less than Rs. 8 lakh per annum.",
+        "lastCheckedDate": "2026-12-26",
+        "exceptions": []
       }
     ],
     "benefits": "Rs. 50,000/- per annum disbursed to selected girl students pursuing technical Degree or Diploma courses.",
@@ -125,7 +246,60 @@
     "lastDate": "December 31, 2026",
     "lastVerified": null,
     "verified": false,
-    "machineTranslatedHi": true
+    "machineTranslatedHi": true,
+    "corpusStatus": {
+      "readable": true,
+      "lastFetchedAt": "2026-12-26T20:50:57.574Z",
+      "sourceUrl": "https://pib.gov.in/PressReleasePage.aspx?PRID=1779333",
+      "contentType": "text/html; charset=utf-8",
+      "textLength": 2431,
+      "errorType": null,
+      "error": null
+    },
+    "documentItems": [
+      {
+        "name": "Class 10th and 12th / Diploma qualifying marksheets",
+        "nameHi": "कक्षा 10वीं और 12वीं / डिप्लोमा योग्यता अंकतालिका",
+        "sourceUrl": "Not found in official source",
+        "supportingText": "Not found in official source",
+        "lastCheckedDate": null
+      },
+      {
+        "name": "Admission letter and fee receipt from AICTE-approved institution",
+        "nameHi": "एआईसीटीई अनुमोदित संस्थान का प्रवेश पत्र एवं शुल्क रसीद",
+        "sourceUrl": "Not found in official source",
+        "supportingText": "Not found in official source",
+        "lastCheckedDate": null
+      },
+      {
+        "name": "Family Income Certificate (annual family income < ₹8 lakh)",
+        "nameHi": "पारिवारिक आय प्रमाण पत्र (वार्षिक आय ₹8 लाख से कम)",
+        "sourceUrl": "Not found in official source",
+        "supportingText": "Not found in official source",
+        "lastCheckedDate": null
+      },
+      {
+        "name": "Student Aadhaar Card and Aadhaar-seeded bank passbook (DBT-enabled)",
+        "nameHi": "छात्रा का आधार कार्ड और आधार-सीडेड बैंक पासबुक (DBT सक्रिय)",
+        "sourceUrl": "Not found in official source",
+        "supportingText": "Not found in official source",
+        "lastCheckedDate": null
+      },
+      {
+        "name": "Passport-size photo, signature, and family girl-child declaration (max 2 girls)",
+        "nameHi": "पासपोर्ट साइज फोटो, हस्ताक्षर एवं घोषणा पत्र (प्रति परिवार अधिकतम 2 छात्राएं)",
+        "sourceUrl": "Not found in official source",
+        "supportingText": "Not found in official source",
+        "lastCheckedDate": null
+      }
+    ],
+    "deadlineInfo": {
+      "startDate": "June 1, 2026",
+      "lastDate": "December 31, 2026",
+      "sourceUrl": "Not found in official source",
+      "supportingText": "Not found in official source",
+      "lastCheckedDate": null
+    }
   },
   {
     "slug": "aicte-saksham-scholarship",
@@ -142,7 +316,12 @@
         "value": true,
         "quote": "Saksham Scholarship Scheme was launched in 2014-15, with the objective of encouraging economically weaker differently abled students to pursue technical education at Diploma and Degree levels.",
         "labelEn": "Applicant must be a differently abled student",
-        "labelHi": "आवेदक दिव्यांग छात्र होना चाहिए"
+        "labelHi": "आवेदक दिव्यांग छात्र होना चाहिए",
+        "condition": "Applicant must be a differently abled student",
+        "sourceUrl": "https://pib.gov.in/PressReleasePage.aspx?PRID=1525220",
+        "supportingText": "Saksham Scholarship Scheme was launched in 2014-15, with the objective of encouraging economically weaker differently abled students to pursue technical education at Diploma and Degree levels.",
+        "lastCheckedDate": "2026-12-26",
+        "exceptions": []
       },
       {
         "field": "isAicteApprovedTechnicalCourse",
@@ -150,7 +329,12 @@
         "value": true,
         "quote": "making differently abled students, who were directly admitted to All India Council for Technical Education approved institutions, also eligible to apply for the scholarship.",
         "labelEn": "Admitted to an AICTE-approved institution at Diploma or Degree level",
-        "labelHi": "एआईसीटीई अनुमोदित संस्थान में डिप्लोमा या डिग्री स्तर पर प्रवेशित होना चाहिए"
+        "labelHi": "एआईसीटीई अनुमोदित संस्थान में डिप्लोमा या डिग्री स्तर पर प्रवेशित होना चाहिए",
+        "condition": "Admitted to an AICTE-approved institution at Diploma or Degree level",
+        "sourceUrl": "https://pib.gov.in/PressReleasePage.aspx?PRID=1525220",
+        "supportingText": "making differently abled students, who were directly admitted to All India Council for Technical Education approved institutions, also eligible to apply for the scholarship.",
+        "lastCheckedDate": "2026-12-26",
+        "exceptions": []
       }
     ],
     "benefits": "Rs. 30,000 towards tuition fee reimbursement and Rs. 20,000 as contingency allowance per annum (support for Aids and Assistive Devices where tuition is exempted/lower).",
@@ -173,7 +357,65 @@
     "lastDate": "December 31, 2026",
     "lastVerified": null,
     "verified": false,
-    "machineTranslatedHi": true
+    "machineTranslatedHi": true,
+    "corpusStatus": {
+      "readable": true,
+      "lastFetchedAt": "2026-12-26T20:50:58.241Z",
+      "sourceUrl": "https://pib.gov.in/PressReleasePage.aspx?PRID=1525220",
+      "contentType": "text/html; charset=utf-8",
+      "textLength": 3503,
+      "errorType": null,
+      "error": null
+    },
+    "documentItems": [
+      {
+        "name": "Class 10th and 12th / Diploma qualifying marksheets",
+        "nameHi": "कक्षा 10वीं और 12वीं / डिप्लोमा योग्यता अंकतालिका",
+        "sourceUrl": "Not found in official source",
+        "supportingText": "Not found in official source",
+        "lastCheckedDate": null
+      },
+      {
+        "name": "Admission letter and fee receipt from AICTE-approved institution",
+        "nameHi": "एआईसीटीई अनुमोदित संस्थान का प्रवेश पत्र एवं शुल्क रसीद",
+        "sourceUrl": "Not found in official source",
+        "supportingText": "Not found in official source",
+        "lastCheckedDate": null
+      },
+      {
+        "name": "Disability Certificate (>= 40% benchmark disability) from competent authority",
+        "nameHi": "सक्षम प्राधिकारी द्वारा जारी दिव्यांगता प्रमाण पत्र (>= 40%)",
+        "requiredWhen": {
+          "field": "isDifferentlyAbled",
+          "operator": "boolean",
+          "value": true
+        },
+        "sourceUrl": "Not found in official source",
+        "supportingText": "Not found in official source",
+        "lastCheckedDate": null
+      },
+      {
+        "name": "Family Income Certificate (issued by competent authority)",
+        "nameHi": "सक्षम प्राधिकारी द्वारा जारी पारिवारिक आय प्रमाण पत्र",
+        "sourceUrl": "Not found in official source",
+        "supportingText": "Not found in official source",
+        "lastCheckedDate": null
+      },
+      {
+        "name": "Student Aadhaar Card, Aadhaar-seeded bank passbook, photo, and signature",
+        "nameHi": "छात्र का आधार कार्ड, आधार-सीडेड बैंक पासबुक, फोटो एवं हस्ताक्षर",
+        "sourceUrl": "Not found in official source",
+        "supportingText": "Not found in official source",
+        "lastCheckedDate": null
+      }
+    ],
+    "deadlineInfo": {
+      "startDate": "June 1, 2026",
+      "lastDate": "December 31, 2026",
+      "sourceUrl": "Not found in official source",
+      "supportingText": "Not found in official source",
+      "lastCheckedDate": null
+    }
   },
   {
     "slug": "pm-vidyalaxmi",
@@ -190,7 +432,12 @@
         "value": 800000,
         "quote": "Shri Pradhan mentioned that students having annual family income of up to ₹8 lakh shall be eligible to get 3% interest subvention on education loans up to ₹10 lakh and loans up to ₹7.5 lakhs shall be eligible for 75% credit guarantee.",
         "labelEn": "Annual family income must be up to ₹8,00,000 (for 3% interest subvention)",
-        "labelHi": "वार्षिक पारिवारिक आय ₹8,00,000 तक होनी चाहिए (3% ब्याज अनुदान के लिए)"
+        "labelHi": "वार्षिक पारिवारिक आय ₹8,00,000 तक होनी चाहिए (3% ब्याज अनुदान के लिए)",
+        "condition": "Annual family income must be up to ₹8,00,000 (for 3% interest subvention)",
+        "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2071232",
+        "supportingText": "Shri Pradhan mentioned that students having annual family income of up to ₹8 lakh shall be eligible to get 3% interest subvention on education loans up to ₹10 lakh and loans up to ₹7.5 lakhs shall be eligible for 75% credit guarantee.",
+        "lastCheckedDate": "2026-12-26",
+        "exceptions": []
       },
       {
         "field": "isAdmittedTop860NirfHei",
@@ -198,7 +445,12 @@
         "value": true,
         "quote": "He said that education loans under PM Vidyalaxmi will be facilitated to students securing admissions in the top 860 HEIs of the country based on NIRF.",
         "labelEn": "Must secure admission in one of the top 860 NIRF-ranked Higher Education Institutions (HEIs)",
-        "labelHi": "एनआईआरएफ रैंकिंग के आधार पर देश के शीर्ष 860 उच्च शिक्षण संस्थानों में प्रवेश प्राप्त होना चाहिए"
+        "labelHi": "एनआईआरएफ रैंकिंग के आधार पर देश के शीर्ष 860 उच्च शिक्षण संस्थानों में प्रवेश प्राप्त होना चाहिए",
+        "condition": "Must secure admission in one of the top 860 NIRF-ranked Higher Education Institutions (HEIs)",
+        "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2071232",
+        "supportingText": "He said that education loans under PM Vidyalaxmi will be facilitated to students securing admissions in the top 860 HEIs of the country based on NIRF.",
+        "lastCheckedDate": "2026-12-26",
+        "exceptions": []
       }
     ],
     "benefits": "Collateral-free, guarantor-free education loans with 3% interest subvention on loans up to ₹10 lakh (for annual family income up to ₹8 lakh) and 75% credit guarantee on loans up to ₹7.5 lakh.",
@@ -221,6 +473,59 @@
     "lastDate": "No fixed loan last date",
     "lastVerified": null,
     "verified": false,
-    "machineTranslatedHi": true
+    "machineTranslatedHi": true,
+    "corpusStatus": {
+      "readable": true,
+      "lastFetchedAt": "2026-12-26T20:50:58.538Z",
+      "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2071232",
+      "contentType": "text/html; charset=utf-8",
+      "textLength": 5232,
+      "errorType": null,
+      "error": null
+    },
+    "documentItems": [
+      {
+        "name": "Aadhaar Card and PAN Card of student and co-applicant",
+        "nameHi": "छात्र और सह-आवेदक का आधार कार्ड एवं पैन कार्ड",
+        "sourceUrl": "Not found in official source",
+        "supportingText": "Not found in official source",
+        "lastCheckedDate": null
+      },
+      {
+        "name": "Admission / Offer letter from a listed QHEI institution",
+        "nameHi": "सूचीबद्ध QHEI संस्थान का प्रवेश / ऑफर लेटर",
+        "sourceUrl": "Not found in official source",
+        "supportingText": "Not found in official source",
+        "lastCheckedDate": null
+      },
+      {
+        "name": "Detailed fee structure issued by the institution",
+        "nameHi": "संस्थान द्वारा जारी विस्तृत शुल्क विवरण",
+        "sourceUrl": "Not found in official source",
+        "supportingText": "Not found in official source",
+        "lastCheckedDate": null
+      },
+      {
+        "name": "Previous qualifying marksheets and entrance exam scorecards",
+        "nameHi": "पिछली योग्यता अंकतालिकाएं एवं प्रवेश परीक्षा स्कोरकार्ड",
+        "sourceUrl": "Not found in official source",
+        "supportingText": "Not found in official source",
+        "lastCheckedDate": null
+      },
+      {
+        "name": "Family Income Certificate (for interest subvention eligibility) and photographs",
+        "nameHi": "पारिवारिक आय प्रमाण पत्र (ब्याज अनुदान पात्रता हेतु) एवं फोटो",
+        "sourceUrl": "Not found in official source",
+        "supportingText": "Not found in official source",
+        "lastCheckedDate": null
+      }
+    ],
+    "deadlineInfo": {
+      "startDate": "Ongoing (after admission)",
+      "lastDate": "No fixed loan last date",
+      "sourceUrl": "Not found in official source",
+      "supportingText": "Not found in official source",
+      "lastCheckedDate": null
+    }
   }
 ]

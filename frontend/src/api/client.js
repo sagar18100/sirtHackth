@@ -39,6 +39,17 @@ export function evaluateSchemeAnswers(slug, answers = {}, comparison = null) {
   });
 }
 
+export function submitAdaptiveTurn(slug, payload = {}) {
+  return requestJson(`/api/schemes/${encodeURIComponent(slug)}/adaptive-turn`, {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  });
+}
+
+export function fetchEvaluationReport() {
+  return requestJson('/api/evaluation');
+}
+
 export function askYourSiriVoice(
   transcript,
   preferredLanguage = 'en',

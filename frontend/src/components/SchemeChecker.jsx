@@ -1,29 +1,33 @@
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { checkSchemeLive, evaluateSchemeAnswers } from '../api/client.js';
+import {
+  checkSchemeLive,
+  evaluateSchemeAnswers,
+  submitAdaptiveTurn,
+} from '../api/client.js';
 
 function formatRuleText(rule, isHi) {
   if (!rule) return '—';
-  const label = isHi ? rule.labelHi || rule.labelEn || rule.field : rule.labelEn || rule.field;
+  const label = isHi ? rule.labelHi || rule.labelEn || rule.field : rule.condition || rule.labelEn || rule.field;
   return `${label} (${rule.field} ${rule.operator} ${JSON.stringify(rule.value)})`;
 }
 
-function EvaluationBlock({ title, evaluation, isHi, t }) {
+function EvaluationBlock({ title, evaluation, isHi, t, schemeOfficialUrl }) {
   if (!evaluation) return null;
 
   const badgeClass =
     evaluation.status === 'Eligible'
       ? 'badge-success'
-      : evaluation.status === 'Not eligible'
+      : evaluation.status === 'Not Eligible'
         ? 'badge-danger'
         : 'badge-warning';
 
   const statusText =
     evaluation.status === 'Eligible'
-      ? t('checker.verdictEligible')
-      : evaluation.status === 'Not eligible'
-        ? t('checker.verdictNotEligible')
-        : t('checker.verdictNeedMoreInfo');
+      ? 'Eligible'
+      : evaluation.status === 'Not Eligible'
+        ? 'Not Eligible'
+        : 'Cannot Determine';
 
   const reasons = isHi ? evaluation.reasonsHi : evaluation.reasonsEn;
 
@@ -31,10 +35,17 @@ function EvaluationBlock({ title, evaluation, isHi, t }) {
     <div className="card fade-in">
       <div className="meta-row" style={{ justifyContent: 'space-between', marginBottom: '0.75rem' }}>
         <h3 style={{ margin: 0 }}>{title}</h3>
-        <span className={`badge ${badgeClass}`} style={{ fontSize: '0.9rem', padding: '0.35rem 0.8rem' }}>
+        <span className={`badge ${badgeClass}`} style={{ fontSize: '0.9rem', padding: '0.35rem 0.85rem' }}>
           {statusText}
         </span>
       </div>
+
+      {evaluation.status === 'Cannot Determine' && evaluation.missingFields?.length > 0 && (
+        <div className="banner banner-warning" style={{ marginBottom: '0.75rem' }}>
+          <strong>{isHi ? 'अस्पष्ट / छूटी जानकारी:' : 'Exact missing / unknown information:'}</strong>{' '}
+          {evaluation.missingFields.join(', ')}
+        </div>
+      )}
 
       <h4>{t('checker.reasonsHeading')}</h4>
       <ul>
@@ -44,30 +55,60 @@ function EvaluationBlock({ title, evaluation, isHi, t }) {
       </ul>
 
       <h4>{t('checker.citedRulesHeading')}</h4>
-      {(evaluation.citedRules || []).map((cr, idx) => (
-        <div key={`${cr.field}-${idx}`} className="comparison-item">
-          <div className="meta-row" style={{ justifyContent: 'space-between' }}>
-            <strong>{isHi ? cr.labelHi || cr.labelEn : cr.labelEn || cr.field}</strong>
-            <span
-              className={`badge ${
-                cr.outcome === 'pass'
-                  ? 'badge-success'
-                  : cr.outcome === 'fail'
-                    ? 'badge-danger'
-                    : 'badge-warning'
-              }`}
-            >
-              {cr.outcome}
-            </span>
+      {(evaluation.citedRules || []).map((cr, idx) => {
+        const citeUrl = cr.sourceUrl && cr.sourceUrl !== 'Not found in official source'
+          ? cr.sourceUrl
+          : schemeOfficialUrl;
+        return (
+          <div key={`${cr.field}-${idx}`} className="comparison-item">
+            <div className="meta-row" style={{ justifyContent: 'space-between' }}>
+              <strong>{isHi ? cr.labelHi || cr.labelEn : cr.condition || cr.labelEn || cr.field}</strong>
+              <span
+                className={`badge ${
+                  cr.outcome === 'pass'
+                    ? 'badge-success'
+                    : cr.outcome === 'fail'
+                      ? 'badge-danger'
+                      : 'badge-warning'
+                }`}
+              >
+                {cr.outcome}
+              </span>
+            </div>
+
+            {cr.exceptionApplied && (
+              <div className="meta-row" style={{ marginTop: '0.35rem' }}>
+                <span className="badge badge-primary">
+                  {isHi ? 'आधिकारिक अपवाद लागू:' : 'Official exception applied:'}{' '}
+                  {isHi ? cr.exceptionApplied.descriptionHi || cr.exceptionApplied.description : cr.exceptionApplied.description}
+                </span>
+              </div>
+            )}
+
+            <div className="quote-block">
+              <span style={{ fontStyle: 'normal', fontWeight: 600 }}>
+                {t('checker.quoteLabel')}{' '}
+              </span>
+              “{cr.supportingText || cr.quote || 'Not found in official source'}”
+            </div>
+
+            <div className="citation-meta-row">
+              {citeUrl && /^https?:\/\//.test(citeUrl) ? (
+                <a href={citeUrl} target="_blank" rel="noopener noreferrer">
+                  {t('schemeCard.officialSource')} ↗
+                </a>
+              ) : (
+                <span>Not found in official source</span>
+              )}
+              <span>•</span>
+              <span>
+                {isHi ? 'अंतिम जांच:' : 'Last checked:'}{' '}
+                {cr.lastCheckedDate || 'Not found in official source'}
+              </span>
+            </div>
           </div>
-          <div className="quote-block">
-            <span style={{ fontStyle: 'normal', fontWeight: 600 }}>
-              {t('checker.quoteLabel')}{' '}
-            </span>
-            “{cr.quote}”
-          </div>
-        </div>
-      ))}
+        );
+      })}
     </div>
   );
 }
@@ -81,10 +122,17 @@ export default function SchemeChecker({ scheme, onBack }) {
   const [comparison, setComparison] = useState(null);
   const [evaluationData, setEvaluationData] = useState(null);
   const [answers, setAnswers] = useState({});
+  const [askedFields, setAskedFields] = useState([]);
   const [draftAnswers, setDraftAnswers] = useState({});
+  const [inputMode, setInputMode] = useState('adaptive'); // 'adaptive' | 'form'
+  const [chatLog, setChatLog] = useState([]);
+  const [typedInput, setTypedInput] = useState('');
+  const [currentQuestion, setCurrentQuestion] = useState(null);
+  const [adaptiveDone, setAdaptiveDone] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [checkedItems, setCheckedItems] = useState({});
   const [checklistApproved, setChecklistApproved] = useState(false);
+  const [approvedAt, setApprovedAt] = useState(null);
   const [copied, setCopied] = useState(false);
   const [retryCounter, setRetryCounter] = useState(0);
 
@@ -104,9 +152,15 @@ export default function SchemeChecker({ scheme, onBack }) {
     setLoadingLive(true);
     setErrorMsg('');
     setAnswers({});
+    setAskedFields([]);
     setDraftAnswers({});
+    setChatLog([]);
+    setTypedInput('');
+    setCurrentQuestion(null);
+    setAdaptiveDone(false);
     setCheckedItems({});
     setChecklistApproved(false);
+    setApprovedAt(null);
     setCopied(false);
 
     checkSchemeLive(scheme.slug, {})
@@ -114,6 +168,19 @@ export default function SchemeChecker({ scheme, onBack }) {
         if (!active) return;
         setComparison(res.comparison);
         setEvaluationData(res.evaluation);
+        const firstQ = res.evaluation?.nextQuestions?.[0] || null;
+        setCurrentQuestion(firstQ);
+        setAdaptiveDone(!firstQ);
+        if (firstQ) {
+          setAskedFields([firstQ.field]);
+          setChatLog([
+            {
+              role: 'assistant',
+              text: isHi ? firstQ.promptHi : firstQ.promptEn,
+              field: firstQ.field,
+            },
+          ]);
+        }
       })
       .catch((err) => {
         if (!active) return;
@@ -128,6 +195,52 @@ export default function SchemeChecker({ scheme, onBack }) {
     };
   }, [scheme.slug, retryCounter]);
 
+  const clearApproval = () => {
+    setChecklistApproved(false);
+    setApprovedAt(null);
+  };
+
+  const handleAdaptiveSubmit = async (explicitMessage = null) => {
+    const message = (explicitMessage ?? typedInput).trim();
+    if (!message || submitting || adaptiveDone) return;
+
+    setSubmitting(true);
+    setErrorMsg('');
+    setChatLog((prev) => [...prev, { role: 'user', text: message }]);
+    setTypedInput('');
+    clearApproval();
+
+    try {
+      const res = await submitAdaptiveTurn(scheme.slug, {
+        message,
+        currentField: currentQuestion?.field || null,
+        answers,
+        askedFields,
+        preferredLanguage: isHi ? 'hi' : 'en',
+        comparison,
+      });
+
+      setAnswers(res.updatedAnswers || {});
+      setAskedFields(res.askedFields || []);
+      setEvaluationData(res.evaluation);
+      setCurrentQuestion(res.nextQuestion || null);
+      setAdaptiveDone(Boolean(res.done));
+      setChatLog((prev) => [
+        ...prev,
+        {
+          role: 'assistant',
+          text: isHi ? res.assistantMessageHi : res.assistantMessageEn,
+          aiUsed: res.aiUsed,
+          unparsedReply: res.unparsedReply,
+        },
+      ]);
+    } catch (err) {
+      setErrorMsg(err.message || 'Adaptive question turn failed.');
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
   const handleDraftChange = (field, val) => {
     setDraftAnswers((prev) => ({ ...prev, [field]: val }));
   };
@@ -137,12 +250,15 @@ export default function SchemeChecker({ scheme, onBack }) {
     const merged = { ...answers, ...draftAnswers };
     setSubmitting(true);
     setErrorMsg('');
+    clearApproval();
     try {
       const res = await evaluateSchemeAnswers(scheme.slug, merged, comparison);
       setAnswers(merged);
       setDraftAnswers({});
       setEvaluationData(res.evaluation);
-      setChecklistApproved(false);
+      const nextQ = res.evaluation?.nextQuestions?.[0] || null;
+      setCurrentQuestion(nextQ);
+      setAdaptiveDone(res.evaluation?.savedEvaluation?.status === 'Not Eligible' || !nextQ);
     } catch (err) {
       setErrorMsg(err.message || 'Evaluation failed.');
     } finally {
@@ -153,12 +269,21 @@ export default function SchemeChecker({ scheme, onBack }) {
   const handleResetAnswers = async () => {
     setSubmitting(true);
     setErrorMsg('');
+    clearApproval();
     try {
       const res = await evaluateSchemeAnswers(scheme.slug, {}, comparison);
       setAnswers({});
       setDraftAnswers({});
       setEvaluationData(res.evaluation);
-      setChecklistApproved(false);
+      const firstQ = res.evaluation?.nextQuestions?.[0] || null;
+      setCurrentQuestion(firstQ);
+      setAdaptiveDone(!firstQ);
+      setAskedFields(firstQ ? [firstQ.field] : []);
+      setChatLog(
+        firstQ
+          ? [{ role: 'assistant', text: isHi ? firstQ.promptHi : firstQ.promptEn, field: firstQ.field }]
+          : []
+      );
     } catch (err) {
       setErrorMsg(err.message || 'Reset failed.');
     } finally {
@@ -166,9 +291,17 @@ export default function SchemeChecker({ scheme, onBack }) {
     }
   };
 
+  const handleApprovalToggle = (checked) => {
+    setChecklistApproved(checked);
+    setApprovedAt(checked ? new Date().toLocaleString() : null);
+  };
+
   const handleCopyChecklist = async (checklist) => {
+    if (!checklistApproved) return;
     const lines = [
       `${isHi ? scheme.nameHi : scheme.name}`,
+      `Verdict: ${evaluationData?.savedEvaluation?.status || 'Cannot Determine'}`,
+      `Approved & Finalized at: ${approvedAt || 'Confirmed'}`,
       `${t('checker.startDateLabel')}: ${startDate} | ${t('checker.lastDateLabel')}: ${lastDate}`,
       '',
       ...checklist.items.map((it, i) => `${i + 1}. ${isHi ? it.textHi : it.textEn}`),
@@ -190,11 +323,11 @@ export default function SchemeChecker({ scheme, onBack }) {
   const startDate =
     scheme.startDate && scheme.startDate !== 'Not found'
       ? scheme.startDate
-      : t('checker.notFound');
+      : 'Not found in official source';
   const lastDate =
     scheme.lastDate && scheme.lastDate !== 'Not found'
       ? scheme.lastDate
-      : t('checker.notFound');
+      : 'Not found in official source';
 
   const bannerClass =
     comparison?.mode === 'live_ok'
@@ -230,6 +363,11 @@ export default function SchemeChecker({ scheme, onBack }) {
               ? t('schemeCard.verifiedOn', { date: String(scheme.lastVerified).slice(0, 10) })
               : t('schemeCard.unverified')}
           </span>
+          {scheme.corpusStatus?.readable && (
+            <span className="badge badge-success">
+              {isHi ? 'आधिकारिक स्रोत पठनीय' : 'Official Corpus Verified'}
+            </span>
+          )}
           {isHi && scheme.machineTranslatedHi && (
             <span className="badge badge-muted">{t('schemeCard.machineTranslated')}</span>
           )}
@@ -274,7 +412,7 @@ export default function SchemeChecker({ scheme, onBack }) {
         <div
           className={`step-pill ${
             !loadingLive && evaluationData
-              ? nextQuestions.length === 0
+              ? adaptiveDone
                 ? 'done'
                 : 'active'
               : ''
@@ -365,7 +503,9 @@ export default function SchemeChecker({ scheme, onBack }) {
 
           <div className="card">
             <div className="meta-row" style={{ justifyContent: 'space-between' }}>
-              <h3 style={{ marginTop: 0, marginBottom: '0.25rem' }}>{t('checker.questionsHeading')}</h3>
+              <h3 style={{ marginTop: 0, marginBottom: '0.25rem' }}>
+                {isHi ? 'अनुकूली पात्रता प्रश्नोत्तरी (AI)' : 'Adaptive Eligibility Interview'}
+              </h3>
               <div className="meta-row">
                 <span className="badge badge-primary">
                   {t('checker.questionsProgress', {
@@ -373,6 +513,20 @@ export default function SchemeChecker({ scheme, onBack }) {
                     total: citedRules.length,
                   })}
                 </span>
+                <button
+                  type="button"
+                  className={`chip-btn ${inputMode === 'adaptive' ? 'selected' : ''}`}
+                  onClick={() => setInputMode('adaptive')}
+                >
+                  {isHi ? 'टाइप चैट' : 'Adaptive Chat'}
+                </button>
+                <button
+                  type="button"
+                  className={`chip-btn ${inputMode === 'form' ? 'selected' : ''}`}
+                  onClick={() => setInputMode('form')}
+                >
+                  {isHi ? 'त्वरित फ़ॉर्म' : 'Quick Form'}
+                </button>
                 {Object.keys(answers).length > 0 && (
                   <button type="button" className="btn btn-sm" onClick={handleResetAnswers} disabled={submitting}>
                     {t('checker.resetAnswers')}
@@ -385,7 +539,119 @@ export default function SchemeChecker({ scheme, onBack }) {
               <div className="progress-fill" style={{ width: `${ruleProgressPct}%` }} />
             </div>
 
-            {nextQuestions.length === 0 ? (
+            {Object.keys(answers).length > 0 && (
+              <div className="facts-strip">
+                <span className="scheme-meta-label">{isHi ? 'एकत्र तथ्य:' : 'Facts captured:'}</span>
+                {Object.entries(answers).map(([k, v]) => (
+                  <span key={k} className="badge badge-muted">
+                    {k}: {String(v)}
+                  </span>
+                ))}
+              </div>
+            )}
+
+            {inputMode === 'adaptive' ? (
+              <div className="adaptive-chat-box">
+                <div className="adaptive-messages">
+                  {chatLog.map((msg, idx) => (
+                    <div
+                      key={idx}
+                      className={`chat-bubble ${msg.role === 'user' ? 'chat-user' : 'chat-assistant'}`}
+                    >
+                      <div className="chat-role">
+                        {msg.role === 'user' ? (isHi ? 'आप' : 'You') : isHi ? 'AI एजेंट' : 'Agent'}
+                        {msg.aiUsed === true && (
+                          <span className="badge badge-primary" style={{ marginLeft: '0.4rem' }}>
+                            Gemini
+                          </span>
+                        )}
+                      </div>
+                      <div>{msg.text}</div>
+                      {msg.unparsedReply && (
+                        <div className="chat-hint">
+                          {isHi
+                            ? 'स्पष्ट उत्तर लिखें या "पता नहीं" चुनें।'
+                            : 'Could not extract a clear value. Please clarify or click "I don\'t know".'}
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                </div>
+
+                {!adaptiveDone && currentQuestion ? (
+                  <div className="adaptive-input-area">
+                    {currentQuestion.type === 'boolean' && (
+                      <div className="quick-chips-row" style={{ marginBottom: '0.55rem' }}>
+                        <button type="button" className="chip-btn" disabled={submitting} onClick={() => handleAdaptiveSubmit('Yes')}>
+                          ✓ {t('checker.yes')}
+                        </button>
+                        <button type="button" className="chip-btn" disabled={submitting} onClick={() => handleAdaptiveSubmit('No')}>
+                          ✕ {t('checker.no')}
+                        </button>
+                        <button type="button" className="chip-btn" disabled={submitting} onClick={() => handleAdaptiveSubmit("I don't know")}>
+                          ? {isHi ? 'पता नहीं' : "I don't know"}
+                        </button>
+                      </div>
+                    )}
+
+                    {currentQuestion.type === 'select' && Array.isArray(currentQuestion.options) && (
+                      <div className="quick-chips-row" style={{ marginBottom: '0.55rem' }}>
+                        {currentQuestion.options.map((opt) => (
+                          <button
+                            key={opt.value}
+                            type="button"
+                            className="chip-btn"
+                            disabled={submitting}
+                            onClick={() => handleAdaptiveSubmit(opt.value)}
+                          >
+                            {isHi ? opt.labelHi : opt.labelEn}
+                          </button>
+                        ))}
+                        <button type="button" className="chip-btn" disabled={submitting} onClick={() => handleAdaptiveSubmit("I don't know")}>
+                          ? {isHi ? 'पता नहीं' : "I don't know"}
+                        </button>
+                      </div>
+                    )}
+
+                    {currentQuestion.type === 'number' && (
+                      <div className="quick-chips-row" style={{ marginBottom: '0.55rem' }}>
+                        <button type="button" className="chip-btn" disabled={submitting} onClick={() => handleAdaptiveSubmit("I don't know")}>
+                          ? {isHi ? 'पता नहीं' : "I don't know"}
+                        </button>
+                      </div>
+                    )}
+
+                    <form
+                      className="search-bar"
+                      onSubmit={(e) => {
+                        e.preventDefault();
+                        handleAdaptiveSubmit();
+                      }}
+                    >
+                      <input
+                        type="text"
+                        className="search-input"
+                        placeholder={
+                          isHi
+                            ? 'अपना उत्तर लिखें (जैसे "हाँ", "2.5 लाख", या "पता नहीं")...'
+                            : 'Type your answer freely (e.g., "yes", "2.5 lakh", "I am in class 9", or "I don\'t know")...'
+                        }
+                        value={typedInput}
+                        onChange={(e) => setTypedInput(e.target.value)}
+                        disabled={submitting}
+                      />
+                      <button type="submit" className="btn btn-primary" disabled={submitting || !typedInput.trim()}>
+                        {submitting ? '...' : isHi ? 'भेजें' : 'Send'}
+                      </button>
+                    </form>
+                  </div>
+                ) : (
+                  <p style={{ color: 'var(--text-muted)', margin: '0.5rem 0 0' }}>
+                    {isHi ? 'प्रश्नोत्तरी पूर्ण हुई। नीचे अंतिम परिणाम और उद्धरण देखें।' : 'Interview complete. Review the verdict and official citations below.'}
+                  </p>
+                )}
+              </div>
+            ) : nextQuestions.length === 0 ? (
               <p style={{ color: 'var(--text-muted)', marginBottom: 0 }}>
                 {t('checker.allQuestionsAnswered')}
               </p>
@@ -413,6 +679,13 @@ export default function SchemeChecker({ scheme, onBack }) {
                         >
                           ✕ {t('checker.no')}
                         </button>
+                        <button
+                          type="button"
+                          className={`pill-btn ${draftAnswers[q.field] === "I don't know" ? 'selected' : ''}`}
+                          onClick={() => handleDraftChange(q.field, "I don't know")}
+                        >
+                          ? {isHi ? 'पता नहीं' : "I don't know"}
+                        </button>
                       </div>
                     )}
 
@@ -429,21 +702,25 @@ export default function SchemeChecker({ scheme, onBack }) {
                             {isHi ? opt.labelHi : opt.labelEn}
                           </option>
                         ))}
+                        <option value="I don't know">{isHi ? 'पता नहीं' : "I don't know"}</option>
                       </select>
                     )}
 
                     {q.type === 'number' && (
                       <input
                         id={`q-${q.field}`}
-                        type="number"
-                        step="any"
+                        type="text"
                         className="input-control"
-                        placeholder={t('checker.enterNumber')}
+                        placeholder={isHi ? 'संख्या लिखें या "पता नहीं"' : 'Enter number or "I don\'t know"'}
                         value={draftAnswers[q.field] ?? ''}
                         onChange={(e) =>
                           handleDraftChange(
                             q.field,
-                            e.target.value === '' ? '' : Number(e.target.value)
+                            e.target.value === ''
+                              ? ''
+                              : Number.isNaN(Number(e.target.value))
+                                ? e.target.value
+                                : Number(e.target.value)
                           )
                         }
                       />
@@ -477,6 +754,7 @@ export default function SchemeChecker({ scheme, onBack }) {
             evaluation={evaluationData.savedEvaluation}
             isHi={isHi}
             t={t}
+            schemeOfficialUrl={scheme.officialUrl}
           />
 
           {evaluationData.liveEvaluation && (
@@ -485,15 +763,25 @@ export default function SchemeChecker({ scheme, onBack }) {
               evaluation={evaluationData.liveEvaluation}
               isHi={isHi}
               t={t}
+              schemeOfficialUrl={scheme.officialUrl}
             />
           )}
 
           {checklist && (
             <div className="card">
               <div className="meta-row" style={{ justifyContent: 'space-between' }}>
-                <h3 style={{ marginTop: 0, marginBottom: '0.25rem' }}>
-                  {t('checker.checklistHeading')}
-                </h3>
+                <div className="meta-row">
+                  <h3 style={{ margin: 0 }}>{t('checker.checklistHeading')}</h3>
+                  <span className={`badge ${checklistApproved ? 'badge-success' : 'badge-warning'}`}>
+                    {checklistApproved
+                      ? isHi
+                        ? 'स्वीकृत व अंतिम'
+                        : 'Approved & Finalized'
+                      : isHi
+                        ? 'ड्राफ्ट — स्वीकृति आवश्यक'
+                        : 'Draft — Needs Approval'}
+                  </span>
+                </div>
                 <div className="meta-row">
                   <span className="badge badge-primary">
                     {t('checker.checklistProgress', {
@@ -504,13 +792,15 @@ export default function SchemeChecker({ scheme, onBack }) {
                   <button
                     type="button"
                     className="btn btn-sm"
+                    disabled={!checklistApproved}
                     onClick={() => handleCopyChecklist(checklist)}
+                    title={!checklistApproved ? t('checker.portalLockedHint') : ''}
                   >
                     📋 {copied ? t('checker.copiedChecklist') : t('checker.copyChecklist')}
                   </button>
                 </div>
               </div>
-              <p style={{ color: 'var(--text-muted)', marginTop: '0.25rem' }}>
+              <p style={{ color: 'var(--text-muted)', marginTop: '0.35rem' }}>
                 {t('checker.checklistSubtitle')}
               </p>
 
@@ -534,20 +824,55 @@ export default function SchemeChecker({ scheme, onBack }) {
                         }))
                       }
                     />
-                    <span>{isHi ? item.textHi : item.textEn}</span>
+                    <div style={{ flex: 1 }}>
+                      <span>{isHi ? item.textHi : item.textEn}</span>
+                      {item.sourceUrl && (
+                        <div className="citation-meta-row" style={{ marginTop: '0.2rem' }}>
+                          {/^https?:\/\//.test(item.sourceUrl) ? (
+                            <a href={item.sourceUrl} target="_blank" rel="noopener noreferrer">
+                              {isHi ? 'स्रोत देखें' : 'Source'} ↗
+                            </a>
+                          ) : (
+                            <span>{item.sourceUrl}</span>
+                          )}
+                          {item.lastCheckedDate && (
+                            <>
+                              <span>•</span>
+                              <span>{item.lastCheckedDate}</span>
+                            </>
+                          )}
+                        </div>
+                      )}
+                    </div>
                   </label>
                 ))}
               </div>
+
+              {(checklist.nextStepsEn?.length > 0 || checklist.nextStepsHi?.length > 0) && (
+                <div className="detail-tile" style={{ marginTop: '1rem' }}>
+                  <h4>{isHi ? 'अगले कदम' : 'Recommended Next Steps'}</h4>
+                  <ol style={{ margin: 0, paddingLeft: '1.25rem', fontSize: '0.9rem' }}>
+                    {(isHi ? checklist.nextStepsHi : checklist.nextStepsEn).map((step, i) => (
+                      <li key={i}>{step}</li>
+                    ))}
+                  </ol>
+                </div>
+              )}
 
               <div className="approval-box">
                 <label className="approval-label">
                   <input
                     type="checkbox"
                     checked={checklistApproved}
-                    onChange={(e) => setChecklistApproved(e.target.checked)}
+                    onChange={(e) => handleApprovalToggle(e.target.checked)}
                   />
                   <span>{t('checker.approveChecklist')}</span>
                 </label>
+                {approvedAt && (
+                  <div style={{ fontSize: '0.82rem', color: 'var(--success)', marginTop: '0.35rem', fontWeight: 600 }}>
+                    ✓ {isHi ? 'अंतिम रूप से स्वीकृत:' : 'Finalized by user at:'} {approvedAt}
+                  </div>
+                )}
               </div>
 
               <div style={{ marginTop: '1rem', display: 'flex', alignItems: 'center', gap: '1rem', flexWrap: 'wrap' }}>

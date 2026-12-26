@@ -35,29 +35,40 @@ export async function runLiveSchemeCheck(savedScheme, deps = {}) {
 }
 
 /**
- * Runs Steps 7-10 of the Agent Flow in plain JavaScript:
- * Evaluates user answers against saved rules (and live rules too if changed),
+ * Runs deterministic JS evaluation against saved rules (and live rules too if changed),
  * computes minimal remaining questions, and builds personalised checklist.
  */
 export function evaluateSchemeWithAnswers(savedScheme, comparison, answers = {}) {
-  const savedEvaluation = evaluateEligibility(savedScheme.rules, answers);
+  const savedEvaluation = evaluateEligibility(savedScheme.rules, answers, savedScheme);
 
   let liveEvaluation = null;
   let combinedQuestions = savedEvaluation.nextQuestions;
 
   if (comparison?.hasChanges && Array.isArray(comparison.liveRulesForComparison)) {
-    liveEvaluation = evaluateEligibility(comparison.liveRulesForComparison, answers);
+    liveEvaluation = evaluateEligibility(
+      comparison.liveRulesForComparison,
+      answers,
+      savedScheme
+    );
 
-    // Ask union of unanswered questions across saved + live rules, never asking twice
     const combinedRules = [...savedScheme.rules, ...comparison.liveRulesForComparison];
-    const unionQuestions = getQuestionsForRules(combinedRules, answers);
+    const unionQuestions = getQuestionsForRules(combinedRules, answers).filter(
+      (q) =>
+        !savedEvaluation.unknownFields.includes(q.field) &&
+        !liveEvaluation.unknownFields.includes(q.field)
+    );
     combinedQuestions =
-      savedEvaluation.status === 'Not eligible' && liveEvaluation.status === 'Not eligible'
+      savedEvaluation.status === 'Not Eligible' && liveEvaluation.status === 'Not Eligible'
         ? []
         : unionQuestions;
   }
 
-  const checklist = buildPersonalisedChecklist(savedScheme, savedEvaluation, comparison);
+  const checklist = buildPersonalisedChecklist(
+    savedScheme,
+    savedEvaluation,
+    comparison,
+    answers
+  );
 
   return {
     savedEvaluation,

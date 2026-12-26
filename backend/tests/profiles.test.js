@@ -49,7 +49,7 @@ describe('Five Fictional Profiles Eligibility Evaluation', () => {
     };
 
     const result = evaluateEligibility(scheme.rules, answers);
-    expect(result.status).toBe('Not eligible');
+    expect(result.status).toBe('Not Eligible');
     expect(result.nextQuestions).toEqual([]);
     expect(result.reasonsEn[0]).toContain('girl student');
     expect(result.citedRules.find((r) => r.field === 'gender')?.outcome).toBe('fail');
@@ -63,7 +63,7 @@ describe('Five Fictional Profiles Eligibility Evaluation', () => {
     };
 
     const result = evaluateEligibility(scheme.rules, answers);
-    expect(result.status).toBe('Need more information');
+    expect(result.status).toBe('Cannot Determine');
     expect(result.missingFields).toEqual(['landHoldingHectares']);
     expect(result.nextQuestions.map((q) => q.field)).toEqual(['landHoldingHectares']);
   });

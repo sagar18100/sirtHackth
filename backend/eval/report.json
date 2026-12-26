@@ -1,0 +1,327 @@
+{
+  "generatedAt": "2026-12-26T20:54:26.490Z",
+  "mode": "deterministic_adaptive_eval",
+  "totalProfiles": 5,
+  "passedCount": 5,
+  "failedCount": 0,
+  "profiles": [
+    {
+      "id": "eval-1-student-eligible",
+      "name": "Ananya (Fictional Student)",
+      "category": "Students",
+      "schemeSlug": "nmmss-scholarship",
+      "schemeName": "National Means-cum-Merit Scholarship Scheme (NMMSS)",
+      "officialUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2330936",
+      "scenario": "Class IX SC student at a government school with 52% in Class VII and ₹2,40,000 family income (tests official 5% SC/ST relaxation exception).",
+      "expectedResult": "Eligible",
+      "actualResult": "Eligible",
+      "expectedNote": "Verify 5% SC/ST relaxation (50% threshold) and ₹3.50 lakh income cap on the official PIB/NSP source.",
+      "verifiedAgainstOfficial": false,
+      "pass": true,
+      "stoppedEarly": false,
+      "questionsAsked": [
+        {
+          "field": "currentClass",
+          "prompt": "Which class are you currently studying in? (e.g., 9)"
+        },
+        {
+          "field": "schoolType",
+          "prompt": "What type of school are you studying in?"
+        },
+        {
+          "field": "class7Percentage",
+          "prompt": "What percentage of marks did you score in Class VII?"
+        },
+        {
+          "field": "socialCategory",
+          "prompt": "Which social category do you belong to? (Used to check official relaxation rules like SC/ST)"
+        },
+        {
+          "field": "annualFamilyIncome",
+          "prompt": "What is your total annual family income (in ₹)?"
+        }
+      ],
+      "collectedAnswers": {
+        "currentClass": 9,
+        "schoolType": "government",
+        "class7Percentage": 52,
+        "socialCategory": "sc",
+        "annualFamilyIncome": 240000
+      },
+      "failedRules": [],
+      "missingInfo": [],
+      "citationsShown": [
+        {
+          "field": "currentClass",
+          "outcome": "pass",
+          "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2330936",
+          "supportingText": "The scheme provides one lakh fresh scholarships every year to eligible Class IX students who qualify in the selection examination conducted by the respective State/UT Governments.",
+          "lastCheckedDate": "2026-12-26",
+          "exceptionApplied": null
+        },
+        {
+          "field": "schoolType",
+          "outcome": "pass",
+          "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2330936",
+          "supportingText": "Eligible students studying in state government and government-aided schools and also schools managed by local self governments, receive ₹12,000 per annum",
+          "lastCheckedDate": "2026-12-26",
+          "exceptionApplied": null
+        },
+        {
+          "field": "class7Percentage",
+          "outcome": "pass",
+          "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2330936",
+          "supportingText": "For appearing in the selection test, students must have secured at least 55 per cent marks or equivalent grade in Class VII, with a 5-percentage point relaxation for SC/ST students.",
+          "lastCheckedDate": "2026-12-26",
+          "exceptionApplied": "5-percentage point relaxation for SC/ST students (minimum 50% instead of 55%)"
+        },
+        {
+          "field": "annualFamilyIncome",
+          "outcome": "pass",
+          "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2330936",
+          "supportingText": "The parental income of the applicant should not exceed ₹3.50 lakh per annum.",
+          "lastCheckedDate": "2026-12-26",
+          "exceptionApplied": null
+        }
+      ]
+    },
+    {
+      "id": "eval-2-farmer-eligible",
+      "name": "Suresh (Fictional Farmer)",
+      "category": "Farmers",
+      "schemeSlug": "pm-kisan",
+      "schemeName": "Pradhan Mantri Kisan Samman Nidhi (PM-KISAN)",
+      "officialUrl": "https://pib.gov.in/PressReleasePage.aspx?PRID=2242295",
+      "scenario": "Landholding farmer family; not an income tax payer and not a government/PSU employee.",
+      "expectedResult": "Eligible",
+      "actualResult": "Eligible",
+      "expectedNote": "Verify cultivable land and exclusion criteria (income tax payers / govt & PSU employees) on the official PIB source.",
+      "verifiedAgainstOfficial": false,
+      "pass": true,
+      "stoppedEarly": false,
+      "questionsAsked": [
+        {
+          "field": "hasCultivableLand",
+          "prompt": "Does your farmer family hold cultivable land?"
+        },
+        {
+          "field": "isIncomeTaxPayer",
+          "prompt": "Did any member of the farmer family pay income tax in the last assessment year?"
+        },
+        {
+          "field": "isGovtOrPsuEmployee",
+          "prompt": "Is any family member a government employee, PSU employee, or constitutional post holder?"
+        }
+      ],
+      "collectedAnswers": {
+        "hasCultivableLand": true,
+        "isIncomeTaxPayer": false,
+        "isGovtOrPsuEmployee": false
+      },
+      "failedRules": [],
+      "missingInfo": [],
+      "citationsShown": [
+        {
+          "field": "hasCultivableLand",
+          "outcome": "pass",
+          "sourceUrl": "https://pib.gov.in/PressReleasePage.aspx?PRID=2242295",
+          "supportingText": "The Pradhan Mantri Kisan Samman Nidhi (PM-KISAN) is a centrally sponsored scheme launched on 24 February 2019 to provide assured income support to landholding farmer families with cultivable land nationwide.",
+          "lastCheckedDate": "2026-12-26",
+          "exceptionApplied": null
+        },
+        {
+          "field": "isIncomeTaxPayer",
+          "outcome": "pass",
+          "sourceUrl": "https://pib.gov.in/PressReleasePage.aspx?PRID=2242295",
+          "supportingText": "Additionally, States and Union Territories are required to initiate recovery proceedings in cases where benefits have been disbursed to ineligible individuals, including income tax payers, government employees, public sector undertaking (PSU) personnel, and holders of constitutional posts.",
+          "lastCheckedDate": "2026-12-26",
+          "exceptionApplied": null
+        },
+        {
+          "field": "isGovtOrPsuEmployee",
+          "outcome": "pass",
+          "sourceUrl": "https://pib.gov.in/PressReleasePage.aspx?PRID=2242295",
+          "supportingText": "ineligible individuals, including income tax payers, government employees, public sector undertaking (PSU) personnel, and holders of constitutional posts.",
+          "lastCheckedDate": "2026-12-26",
+          "exceptionApplied": null
+        }
+      ]
+    },
+    {
+      "id": "eval-3-woman-eligible",
+      "name": "Sunita (Fictional Woman Entrepreneur)",
+      "category": "Women",
+      "schemeSlug": "stand-up-india-women",
+      "schemeName": "Stand-Up India Scheme",
+      "officialUrl": "https://www.standupmitra.in/Home/SUISchemes",
+      "scenario": "29-year-old woman entrepreneur starting a first-time greenfield enterprise with no bank default.",
+      "expectedResult": "Eligible",
+      "actualResult": "Eligible",
+      "expectedNote": "Verify age > 18, greenfield project, and non-defaulter requirements on standupmitra.in.",
+      "verifiedAgainstOfficial": false,
+      "pass": true,
+      "stoppedEarly": false,
+      "questionsAsked": [
+        {
+          "field": "entrepreneurCategory",
+          "prompt": "Which entrepreneur category does the applicant (or 51%+ controlling stake holder) belong to?"
+        },
+        {
+          "field": "age",
+          "prompt": "What is the applicant’s age (in years)?"
+        },
+        {
+          "field": "isGreenfieldProject",
+          "prompt": "Is this a first-time (greenfield) enterprise project?"
+        },
+        {
+          "field": "isBankDefaulter",
+          "prompt": "Is the borrower currently in default to any bank or financial institution?"
+        }
+      ],
+      "collectedAnswers": {
+        "entrepreneurCategory": "woman",
+        "age": 29,
+        "isGreenfieldProject": true,
+        "isBankDefaulter": false
+      },
+      "failedRules": [],
+      "missingInfo": [],
+      "citationsShown": [
+        {
+          "field": "entrepreneurCategory",
+          "outcome": "pass",
+          "sourceUrl": "https://www.standupmitra.in/Home/SUISchemes",
+          "supportingText": "SC/ST and/or woman entrepreneurs, above 18 years of age.",
+          "lastCheckedDate": "2026-12-26",
+          "exceptionApplied": null
+        },
+        {
+          "field": "age",
+          "outcome": "pass",
+          "sourceUrl": "https://www.standupmitra.in/Home/SUISchemes",
+          "supportingText": "SC/ST and/or woman entrepreneurs, above 18 years of age.",
+          "lastCheckedDate": "2026-12-26",
+          "exceptionApplied": null
+        },
+        {
+          "field": "isGreenfieldProject",
+          "outcome": "pass",
+          "sourceUrl": "https://www.standupmitra.in/Home/SUISchemes",
+          "supportingText": "Loans under the scheme is available for only green field project.",
+          "lastCheckedDate": "2026-12-26",
+          "exceptionApplied": null
+        },
+        {
+          "field": "isBankDefaulter",
+          "outcome": "pass",
+          "sourceUrl": "https://www.standupmitra.in/Home/SUISchemes",
+          "supportingText": "Borrower should not be in default to any bank/financial institution.",
+          "lastCheckedDate": "2026-12-26",
+          "exceptionApplied": null
+        }
+      ]
+    },
+    {
+      "id": "eval-4-student-ineligible",
+      "name": "Rohan (Fictional Student — Ineligible)",
+      "category": "Students",
+      "schemeSlug": "aicte-pragati-scholarship",
+      "schemeName": "AICTE Pragati Scholarship Scheme",
+      "officialUrl": "https://pib.gov.in/PressReleasePage.aspx?PRID=1779333",
+      "scenario": "Male student asking about AICTE Pragati (girl students only). Should stop early after the gender rule fails.",
+      "expectedResult": "Not Eligible",
+      "actualResult": "Not Eligible",
+      "expectedNote": "Verify AICTE Pragati is restricted to girl students on the official PIB source.",
+      "verifiedAgainstOfficial": false,
+      "pass": true,
+      "stoppedEarly": true,
+      "questionsAsked": [
+        {
+          "field": "gender",
+          "prompt": "What is the applicant’s gender?"
+        }
+      ],
+      "collectedAnswers": {
+        "gender": "male"
+      },
+      "failedRules": [
+        "Applicant must be a girl student"
+      ],
+      "missingInfo": [
+        "isAicteApprovedTechnicalCourse",
+        "girlChildRankInFamily",
+        "annualFamilyIncome"
+      ],
+      "citationsShown": [
+        {
+          "field": "gender",
+          "outcome": "fail",
+          "sourceUrl": "https://pib.gov.in/PressReleasePage.aspx?PRID=1779333",
+          "supportingText": "To encourage girl students to pursue Technical Education, the All India Council for Technical Education (AICTE) has been implementing scholarship scheme namely AICTE Pragati Scholarship Scheme since 2014-15.",
+          "lastCheckedDate": "2026-12-26",
+          "exceptionApplied": null
+        }
+      ]
+    },
+    {
+      "id": "eval-5-farmer-cannot-determine",
+      "name": "Ramesh (Fictional Farmer — Insufficient Info)",
+      "category": "Farmers",
+      "schemeSlug": "pm-kmy",
+      "schemeName": "Pradhan Mantri Kisan Maandhan Yojana (PM-KMY)",
+      "officialUrl": "https://pib.gov.in/PressReleasePage.aspx?PRID=2053142",
+      "scenario": "32-year-old farmer who answers \"I don't know\" for land holding size in hectares.",
+      "expectedResult": "Cannot Determine",
+      "actualResult": "Cannot Determine",
+      "expectedNote": "Verify 18-40 age range and up to 2 hectares land holding rule on the official PIB source.",
+      "verifiedAgainstOfficial": false,
+      "pass": true,
+      "stoppedEarly": true,
+      "questionsAsked": [
+        {
+          "field": "age",
+          "prompt": "What is the applicant’s age (in years)?"
+        },
+        {
+          "field": "landHoldingHectares",
+          "prompt": "How much cultivable land does the farmer own (in hectares)?"
+        }
+      ],
+      "collectedAnswers": {
+        "age": 32,
+        "landHoldingHectares": "I don't know"
+      },
+      "failedRules": [],
+      "missingInfo": [
+        "landHoldingHectares"
+      ],
+      "citationsShown": [
+        {
+          "field": "age",
+          "outcome": "pass",
+          "sourceUrl": "https://pib.gov.in/PressReleasePage.aspx?PRID=2053142",
+          "supportingText": "Farmers aged between 18 and 40 years need to contribute between Rs. 55 to Rs. 200 per month until they turn 60.",
+          "lastCheckedDate": "2026-12-26",
+          "exceptionApplied": null
+        },
+        {
+          "field": "age",
+          "outcome": "pass",
+          "sourceUrl": "https://pib.gov.in/PressReleasePage.aspx?PRID=2053142",
+          "supportingText": "Farmers aged between 18 and 40 years need to contribute between Rs. 55 to Rs. 200 per month until they turn 60.",
+          "lastCheckedDate": "2026-12-26",
+          "exceptionApplied": null
+        },
+        {
+          "field": "landHoldingHectares",
+          "outcome": "unknown",
+          "sourceUrl": "https://pib.gov.in/PressReleasePage.aspx?PRID=2053142",
+          "supportingText": "All farmers with cultivable land holdings of up to 2 hectares and listed in state/UT land records as of 1st August 2019 are eligible for benefits under the scheme.",
+          "lastCheckedDate": "2026-12-26",
+          "exceptionApplied": null
+        }
+      ]
+    }
+  ]
+}

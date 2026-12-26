@@ -14,7 +14,12 @@
         "value": "female",
         "quote": "The applicant must be a woman who has attained 18 years of age.",
         "labelEn": "Applicant must be a woman",
-        "labelHi": "आवेदक महिला होनी चाहिए"
+        "labelHi": "आवेदक महिला होनी चाहिए",
+        "condition": "Applicant must be a woman",
+        "sourceUrl": "https://www.pmuy.gov.in/ujjwala2.html",
+        "supportingText": "The applicant must be a woman who has attained 18 years of age.",
+        "lastCheckedDate": "2026-12-26",
+        "exceptions": []
       },
       {
         "field": "age",
@@ -22,7 +27,12 @@
         "value": 18,
         "quote": "The applicant must be a woman who has attained 18 years of age.",
         "labelEn": "Applicant must have attained 18 years of age",
-        "labelHi": "आवेदक की आयु कम से कम 18 वर्ष होनी चाहिए"
+        "labelHi": "आवेदक की आयु कम से कम 18 वर्ष होनी चाहिए",
+        "condition": "Applicant must have attained 18 years of age",
+        "sourceUrl": "https://www.pmuy.gov.in/ujjwala2.html",
+        "supportingText": "The applicant must be a woman who has attained 18 years of age.",
+        "lastCheckedDate": "2026-12-26",
+        "exceptions": []
       },
       {
         "field": "hasExistingLpgInHousehold",
@@ -30,7 +40,12 @@
         "value": false,
         "quote": "There should be no other LPG connection from any Oil Marketing Company (OMC) within the same household.",
         "labelEn": "No existing LPG connection from any OMC in the same household",
-        "labelHi": "उसी परिवार में किसी भी ओएमसी का कोई अन्य एलपीजी कनेक्शन नहीं होना चाहिए"
+        "labelHi": "उसी परिवार में किसी भी ओएमसी का कोई अन्य एलपीजी कनेक्शन नहीं होना चाहिए",
+        "condition": "No existing LPG connection from any OMC in the same household",
+        "sourceUrl": "https://www.pmuy.gov.in/ujjwala2.html",
+        "supportingText": "There should be no other LPG connection from any Oil Marketing Company (OMC) within the same household.",
+        "lastCheckedDate": "2026-12-26",
+        "exceptions": []
       },
       {
         "field": "isPoorHousehold",
@@ -38,7 +53,12 @@
         "value": true,
         "quote": "The adult woman must belong to a poor household based on submission of a deprivation declaration (as per prescribed format).",
         "labelEn": "Must belong to an eligible poor household (with deprivation declaration)",
-        "labelHi": "निर्धारित वंचन घोषणा के अनुसार गरीब परिवार से संबंधित होना चाहिए"
+        "labelHi": "निर्धारित वंचन घोषणा के अनुसार गरीब परिवार से संबंधित होना चाहिए",
+        "condition": "Must belong to an eligible poor household (with deprivation declaration)",
+        "sourceUrl": "https://www.pmuy.gov.in/ujjwala2.html",
+        "supportingText": "The adult woman must belong to a poor household based on submission of a deprivation declaration (as per prescribed format).",
+        "lastCheckedDate": "2026-12-26",
+        "exceptions": []
       }
     ],
     "benefits": "Deposit-free clean cooking LPG connection for adult women from poor households.",
@@ -63,7 +83,72 @@
     "lastDate": "No fixed last date",
     "lastVerified": null,
     "verified": false,
-    "machineTranslatedHi": true
+    "machineTranslatedHi": true,
+    "corpusStatus": {
+      "readable": true,
+      "lastFetchedAt": "2026-12-26T20:51:01.286Z",
+      "sourceUrl": "https://www.pmuy.gov.in/ujjwala2.html",
+      "contentType": "text/html",
+      "textLength": 1700,
+      "errorType": null,
+      "error": null
+    },
+    "documentItems": [
+      {
+        "name": "Know Your Customer (KYC) application form",
+        "nameHi": "केवाईसी आवेदन पत्र",
+        "sourceUrl": "https://www.pmuy.gov.in/ujjwala2.html",
+        "supportingText": "Know Your Customer",
+        "lastCheckedDate": "2026-12-26"
+      },
+      {
+        "name": "Proof of Identity (Aadhaar copy of Applicant)",
+        "nameHi": "पहचान प्रमाण (आवेदक के आधार की प्रति)",
+        "sourceUrl": "https://www.pmuy.gov.in/ujjwala2.html",
+        "supportingText": "Proof of Identity",
+        "lastCheckedDate": "2026-12-26"
+      },
+      {
+        "name": "Proof of Address (if address differs from Aadhaar; migrant self-declaration per Annexure I)",
+        "nameHi": "पता प्रमाण (यदि पता आधार से भिन्न हो; प्रवासी स्व-घोषणा अनुलग्नक-I)",
+        "requiredWhen": {
+          "field": "isMigrantOrDifferentAddress",
+          "operator": "boolean",
+          "value": true
+        },
+        "sourceUrl": "https://www.pmuy.gov.in/ujjwala2.html",
+        "supportingText": "Proof of Address",
+        "lastCheckedDate": "2026-12-26"
+      },
+      {
+        "name": "Ration Card / State Govt. document certifying family composition",
+        "nameHi": "राशन कार्ड / पारिवारिक विवरण प्रमाणित करने वाला राज्य सरकार का दस्तावेज़",
+        "sourceUrl": "Not found in official source",
+        "supportingText": "Not found in official source",
+        "lastCheckedDate": null
+      },
+      {
+        "name": "Bank Account details (Passbook copy / Cancelled cheque)",
+        "nameHi": "बैंक खाता विवरण (पासबुक प्रति / निरस्त चेक)",
+        "sourceUrl": "https://www.pmuy.gov.in/ujjwala2.html",
+        "supportingText": "Bank Account details",
+        "lastCheckedDate": "2026-12-26"
+      },
+      {
+        "name": "Deprivation Declaration",
+        "nameHi": "वंचन घोषणा पत्र",
+        "sourceUrl": "https://www.pmuy.gov.in/ujjwala2.html",
+        "supportingText": "Deprivation Declaration",
+        "lastCheckedDate": "2026-12-26"
+      }
+    ],
+    "deadlineInfo": {
+      "startDate": "Ongoing (open year-round)",
+      "lastDate": "No fixed last date",
+      "sourceUrl": "Not found in official source",
+      "supportingText": "Not found in official source",
+      "lastCheckedDate": null
+    }
   },
   {
     "slug": "stand-up-india-women",
@@ -77,10 +162,19 @@
       {
         "field": "entrepreneurCategory",
         "operator": "in",
-        "value": ["woman", "sc", "st"],
+        "value": [
+          "woman",
+          "sc",
+          "st"
+        ],
         "quote": "SC/ST and/or woman entrepreneurs, above 18 years of age.",
         "labelEn": "Must be a woman, SC, or ST entrepreneur",
-        "labelHi": "महिला, अनुसूचित जाति या अनुसूचित जनजाति उद्यमी होना चाहिए"
+        "labelHi": "महिला, अनुसूचित जाति या अनुसूचित जनजाति उद्यमी होना चाहिए",
+        "condition": "Must be a woman, SC, or ST entrepreneur",
+        "sourceUrl": "https://www.standupmitra.in/Home/SUISchemes",
+        "supportingText": "SC/ST and/or woman entrepreneurs, above 18 years of age.",
+        "lastCheckedDate": "2026-12-26",
+        "exceptions": []
       },
       {
         "field": "age",
@@ -88,7 +182,12 @@
         "value": 18,
         "quote": "SC/ST and/or woman entrepreneurs, above 18 years of age.",
         "labelEn": "Age must be above 18 years",
-        "labelHi": "आयु 18 वर्ष से अधिक होनी चाहिए"
+        "labelHi": "आयु 18 वर्ष से अधिक होनी चाहिए",
+        "condition": "Age must be above 18 years",
+        "sourceUrl": "https://www.standupmitra.in/Home/SUISchemes",
+        "supportingText": "SC/ST and/or woman entrepreneurs, above 18 years of age.",
+        "lastCheckedDate": "2026-12-26",
+        "exceptions": []
       },
       {
         "field": "isGreenfieldProject",
@@ -96,7 +195,12 @@
         "value": true,
         "quote": "Loans under the scheme is available for only green field project.",
         "labelEn": "Enterprise must be a first-time greenfield project",
-        "labelHi": "परियोजना केवल नई (ग्रीनफील्ड) होनी चाहिए"
+        "labelHi": "परियोजना केवल नई (ग्रीनफील्ड) होनी चाहिए",
+        "condition": "Enterprise must be a first-time greenfield project",
+        "sourceUrl": "https://www.standupmitra.in/Home/SUISchemes",
+        "supportingText": "Loans under the scheme is available for only green field project.",
+        "lastCheckedDate": "2026-12-26",
+        "exceptions": []
       },
       {
         "field": "isBankDefaulter",
@@ -104,7 +208,12 @@
         "value": false,
         "quote": "Borrower should not be in default to any bank/financial institution.",
         "labelEn": "Must not be in default to any bank or financial institution",
-        "labelHi": "किसी बैंक या वित्तीय संस्थान का चूककर्ता (डिफॉल्टर) नहीं होना चाहिए"
+        "labelHi": "किसी बैंक या वित्तीय संस्थान का चूककर्ता (डिफॉल्टर) नहीं होना चाहिए",
+        "condition": "Must not be in default to any bank or financial institution",
+        "sourceUrl": "https://www.standupmitra.in/Home/SUISchemes",
+        "supportingText": "Borrower should not be in default to any bank/financial institution.",
+        "lastCheckedDate": "2026-12-26",
+        "exceptions": []
       }
     ],
     "benefits": "Composite bank loans (term loan + working capital) between ₹10 lakh and ₹100 lakh covering up to 85% of project cost for manufacturing, services, agri-allied, or trading greenfield ventures.",
@@ -127,7 +236,68 @@
     "lastDate": "No fixed last date",
     "lastVerified": null,
     "verified": false,
-    "machineTranslatedHi": true
+    "machineTranslatedHi": true,
+    "corpusStatus": {
+      "readable": true,
+      "lastFetchedAt": "2026-12-26T20:51:01.605Z",
+      "sourceUrl": "https://www.standupmitra.in/Home/SUISchemes",
+      "contentType": "text/html; charset=utf-8",
+      "textLength": 6245,
+      "errorType": null,
+      "error": null
+    },
+    "documentItems": [
+      {
+        "name": "Identity proof (Voter ID, Passport, Driving License, or PAN)",
+        "nameHi": "पहचान प्रमाण (मतदाता पहचान पत्र, पासपोर्ट, ड्राइविंग लाइसेंस या पैन)",
+        "sourceUrl": "Not found in official source",
+        "supportingText": "Not found in official source",
+        "lastCheckedDate": null
+      },
+      {
+        "name": "Residence proof (utility bill, property tax receipt, Passport, or Voter ID)",
+        "nameHi": "निवास प्रमाण (बिजली/टेलीफोन बिल, संपत्ति कर रसीद, पासपोर्ट या वोटर आईडी)",
+        "sourceUrl": "Not found in official source",
+        "supportingText": "Not found in official source",
+        "lastCheckedDate": null
+      },
+      {
+        "name": "Category/Caste certificate (for SC/ST applicants)",
+        "nameHi": "श्रेणी/जाति प्रमाण पत्र (अनुसूचित जाति/जनजाति आवेदकों के लिए)",
+        "requiredWhen": {
+          "field": "entrepreneurCategory",
+          "operator": "in",
+          "value": [
+            "sc",
+            "st"
+          ]
+        },
+        "sourceUrl": "Not found in official source",
+        "supportingText": "Not found in official source",
+        "lastCheckedDate": null
+      },
+      {
+        "name": "Business registration, address proof, and Udyam/MSME registration",
+        "nameHi": "व्यवसाय पंजीकरण, पता प्रमाण एवं उद्यम/एमएसएमई पंजीकरण",
+        "sourceUrl": "Not found in official source",
+        "supportingText": "Not found in official source",
+        "lastCheckedDate": null
+      },
+      {
+        "name": "Project report, ITR (last 3 years if applicable), and 12-month bank statements",
+        "nameHi": "परियोजना रिपोर्ट, आईटीआर (लागू हो तो पिछले 3 वर्ष) एवं 12 माह का बैंक स्टेटमेंट",
+        "sourceUrl": "Not found in official source",
+        "supportingText": "Not found in official source",
+        "lastCheckedDate": null
+      }
+    ],
+    "deadlineInfo": {
+      "startDate": "Ongoing (open year-round)",
+      "lastDate": "No fixed last date",
+      "sourceUrl": "Not found in official source",
+      "supportingText": "Not found in official source",
+      "lastCheckedDate": null
+    }
   },
   {
     "slug": "sukanya-samriddhi-yojana",
@@ -144,7 +314,12 @@
         "value": 10,
         "quote": "The guardian can open the account immediately after the birth of the girl child till she attains the age of 10 years.",
         "labelEn": "Girl child must be 10 years old or younger at account opening",
-        "labelHi": "खाता खोलते समय बालिका की आयु 10 वर्ष या उससे कम होनी चाहिए"
+        "labelHi": "खाता खोलते समय बालिका की आयु 10 वर्ष या उससे कम होनी चाहिए",
+        "condition": "Girl child must be 10 years old or younger at account opening",
+        "sourceUrl": "https://pib.gov.in/PressReleasePage.aspx?PRID=2094807",
+        "supportingText": "The guardian can open the account immediately after the birth of the girl child till she attains the age of 10 years.",
+        "lastCheckedDate": "2026-12-26",
+        "exceptions": []
       },
       {
         "field": "isGirlChildResidentIndian",
@@ -152,7 +327,12 @@
         "value": true,
         "quote": "Any girl child who is a resident Indian from the time of opening the account till the time of maturity/closure is eligible for the scheme.",
         "labelEn": "Girl child must be a resident Indian",
-        "labelHi": "बालिका निवासी भारतीय होनी चाहिए"
+        "labelHi": "बालिका निवासी भारतीय होनी चाहिए",
+        "condition": "Girl child must be a resident Indian",
+        "sourceUrl": "https://pib.gov.in/PressReleasePage.aspx?PRID=2094807",
+        "supportingText": "Any girl child who is a resident Indian from the time of opening the account till the time of maturity/closure is eligible for the scheme.",
+        "lastCheckedDate": "2026-12-26",
+        "exceptions": []
       },
       {
         "field": "existingFamilySsyAccounts",
@@ -160,7 +340,24 @@
         "value": 2,
         "quote": "Only one account is allowed per child. Parents can open a maximum of two accounts for each of their children. However, there is an exception allowed for more accounts in case of twins or triplets.",
         "labelEn": "Fewer than 2 existing family SSY accounts (exceptions for twins/triplets)",
-        "labelHi": "परिवार में पहले से 2 से कम SSY खाते हों (जुड़वां/तिड़वां में अपवाद)"
+        "labelHi": "परिवार में पहले से 2 से कम SSY खाते हों (जुड़वां/तिड़वां में अपवाद)",
+        "condition": "Fewer than 2 existing family SSY accounts (exceptions for twins/triplets)",
+        "sourceUrl": "https://pib.gov.in/PressReleasePage.aspx?PRID=2094807",
+        "supportingText": "Only one account is allowed per child. Parents can open a maximum of two accounts for each of their children. However, there is an exception allowed for more accounts in case of twins or triplets.",
+        "lastCheckedDate": "2026-12-26",
+        "exceptions": [
+          {
+            "description": "More than 2 family accounts are allowed in case of twins or triplets",
+            "descriptionHi": "जुड़वां या तिड़वां बच्चों के मामले में 2 से अधिक खातों की अनुमति है",
+            "field": "hasTwinsOrTriplets",
+            "operator": "boolean",
+            "value": true,
+            "waivesRule": true,
+            "supportingText": "However, there is an exception allowed for more accounts in case of twins or triplets.",
+            "sourceUrl": "https://pib.gov.in/PressReleasePage.aspx?PRID=2094807",
+            "lastCheckedDate": "2026-12-26"
+          }
+        ]
       }
     ],
     "benefits": "Small savings account for girl child (minimum ₹250/year, max ₹1,50,000/year); matures at 21 years from opening, with up to 50% partial withdrawal permitted for higher education after age 18 or Class 10.",
@@ -181,7 +378,53 @@
     "lastDate": "Before girl child turns 10",
     "lastVerified": null,
     "verified": false,
-    "machineTranslatedHi": true
+    "machineTranslatedHi": true,
+    "corpusStatus": {
+      "readable": true,
+      "lastFetchedAt": "2026-12-26T20:51:02.360Z",
+      "sourceUrl": "https://pib.gov.in/PressReleasePage.aspx?PRID=2094807",
+      "contentType": "text/html; charset=utf-8",
+      "textLength": 14306,
+      "errorType": null,
+      "error": null
+    },
+    "documentItems": [
+      {
+        "name": "Sukanya Samriddhi Account Opening Form",
+        "nameHi": "सुकन्या समृद्धि खाता खोलने का फॉर्म",
+        "sourceUrl": "https://pib.gov.in/PressReleasePage.aspx?PRID=2094807",
+        "supportingText": "Sukanya Samriddhi Account Opening Form",
+        "lastCheckedDate": "2026-12-26"
+      },
+      {
+        "name": "Birth certificate of girl child",
+        "nameHi": "बालिका का जन्म प्रमाण पत्र",
+        "sourceUrl": "https://pib.gov.in/PressReleasePage.aspx?PRID=2094807",
+        "supportingText": "Birth certificate of girl child",
+        "lastCheckedDate": "2026-12-26"
+      },
+      {
+        "name": "Identity proof (as per RBI KYC guidelines)",
+        "nameHi": "पहचान प्रमाण (आरबीआई केवाईसी दिशानिर्देशों के अनुसार)",
+        "sourceUrl": "https://pib.gov.in/PressReleasePage.aspx?PRID=2094807",
+        "supportingText": "Identity proof",
+        "lastCheckedDate": "2026-12-26"
+      },
+      {
+        "name": "Residence proof (as per RBI KYC guidelines)",
+        "nameHi": "निवास प्रमाण (आरबीआई केवाईसी दिशानिर्देशों के अनुसार)",
+        "sourceUrl": "https://pib.gov.in/PressReleasePage.aspx?PRID=2094807",
+        "supportingText": "Residence proof",
+        "lastCheckedDate": "2026-12-26"
+      }
+    ],
+    "deadlineInfo": {
+      "startDate": "Ongoing (open year-round)",
+      "lastDate": "Before girl child turns 10",
+      "sourceUrl": "Not found in official source",
+      "supportingText": "Not found in official source",
+      "lastCheckedDate": null
+    }
   },
   {
     "slug": "pm-matru-vandana-yojana",
@@ -198,7 +441,12 @@
         "value": "female",
         "quote": "Under Pradhan Mantri Matru Vandana Yojana (PMMVY), maternity benefits are provided to eligible women aged between 18 years 7 months and 55 years.",
         "labelEn": "Applicant must be a woman",
-        "labelHi": "आवेदक महिला होनी चाहिए"
+        "labelHi": "आवेदक महिला होनी चाहिए",
+        "condition": "Applicant must be a woman",
+        "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2084399",
+        "supportingText": "Under Pradhan Mantri Matru Vandana Yojana (PMMVY), maternity benefits are provided to eligible women aged between 18 years 7 months and 55 years.",
+        "lastCheckedDate": "2026-12-26",
+        "exceptions": []
       },
       {
         "field": "age",
@@ -206,7 +454,12 @@
         "value": 18.6,
         "quote": "Under Pradhan Mantri Matru Vandana Yojana (PMMVY), maternity benefits are provided to eligible women aged between 18 years 7 months and 55 years.",
         "labelEn": "Age must be at least 18 years 7 months",
-        "labelHi": "आयु कम से कम 18 वर्ष 7 माह होनी चाहिए"
+        "labelHi": "आयु कम से कम 18 वर्ष 7 माह होनी चाहिए",
+        "condition": "Age must be at least 18 years 7 months",
+        "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2084399",
+        "supportingText": "Under Pradhan Mantri Matru Vandana Yojana (PMMVY), maternity benefits are provided to eligible women aged between 18 years 7 months and 55 years.",
+        "lastCheckedDate": "2026-12-26",
+        "exceptions": []
       },
       {
         "field": "age",
@@ -214,7 +467,12 @@
         "value": 55,
         "quote": "Under Pradhan Mantri Matru Vandana Yojana (PMMVY), maternity benefits are provided to eligible women aged between 18 years 7 months and 55 years.",
         "labelEn": "Age must not exceed 55 years",
-        "labelHi": "आयु 55 वर्ष से अधिक नहीं होनी चाहिए"
+        "labelHi": "आयु 55 वर्ष से अधिक नहीं होनी चाहिए",
+        "condition": "Age must not exceed 55 years",
+        "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2084399",
+        "supportingText": "Under Pradhan Mantri Matru Vandana Yojana (PMMVY), maternity benefits are provided to eligible women aged between 18 years 7 months and 55 years.",
+        "lastCheckedDate": "2026-12-26",
+        "exceptions": []
       },
       {
         "field": "isPregnantOrLactatingMother",
@@ -222,7 +480,12 @@
         "value": true,
         "quote": "Under Pradhan Mantri Matru Vandana Yojana (PMMVY), maternity benefits are provided to eligible women aged between 18 years 7 months and 55 years.",
         "labelEn": "Must be a pregnant woman or lactating mother eligible for maternity benefits",
-        "labelHi": "मातृत्व लाभ के लिए पात्र गर्भवती महिला या स्तनपान कराने वाली माता होनी चाहिए"
+        "labelHi": "मातृत्व लाभ के लिए पात्र गर्भवती महिला या स्तनपान कराने वाली माता होनी चाहिए",
+        "condition": "Must be a pregnant woman or lactating mother eligible for maternity benefits",
+        "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2084399",
+        "supportingText": "Under Pradhan Mantri Matru Vandana Yojana (PMMVY), maternity benefits are provided to eligible women aged between 18 years 7 months and 55 years.",
+        "lastCheckedDate": "2026-12-26",
+        "exceptions": []
       }
     ],
     "benefits": "Maternity benefits provided to eligible women under Umbrella Mission Shakti (husband's Aadhaar is not mandatory under PMMVYSoft).",
@@ -245,6 +508,59 @@
     "lastDate": "As per childbirth/ANC window",
     "lastVerified": null,
     "verified": false,
-    "machineTranslatedHi": true
+    "machineTranslatedHi": true,
+    "corpusStatus": {
+      "readable": true,
+      "lastFetchedAt": "2026-12-26T20:51:02.757Z",
+      "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2084399",
+      "contentType": "text/html; charset=utf-8",
+      "textLength": 2066,
+      "errorType": null,
+      "error": null
+    },
+    "documentItems": [
+      {
+        "name": "Aadhaar Card of beneficiary and Aadhaar-linked mobile number",
+        "nameHi": "लाभार्थी का आधार कार्ड एवं आधार-लिंक्ड मोबाइल नंबर",
+        "sourceUrl": "Not found in official source",
+        "supportingText": "Not found in official source",
+        "lastCheckedDate": null
+      },
+      {
+        "name": "Mother and Child Protection (MCP) / RCHI Card with LMP and ANC details",
+        "nameHi": "LMP और ANC विवरण सहित मातृ एवं शिशु सुरक्षा (MCP) / RCHI कार्ड",
+        "sourceUrl": "Not found in official source",
+        "supportingText": "Not found in official source",
+        "lastCheckedDate": null
+      },
+      {
+        "name": "Beneficiary's own Aadhaar-seeded bank or post office passbook",
+        "nameHi": "लाभार्थी की स्वयं की आधार-सीडेड बैंक या डाकघर पासबुक",
+        "sourceUrl": "Not found in official source",
+        "supportingText": "Not found in official source",
+        "lastCheckedDate": null
+      },
+      {
+        "name": "Category eligibility proof (e.g., MGNREGA, PM-KISAN, or income < ₹8 lakh if applicable)",
+        "nameHi": "पात्रता श्रेणी प्रमाण (जैसे मनरेगा, पीएम-किसान या आय ₹8 लाख से कम, यदि लागू हो)",
+        "sourceUrl": "Not found in official source",
+        "supportingText": "Not found in official source",
+        "lastCheckedDate": null
+      },
+      {
+        "name": "Child birth registration and immunization record (for subsequent/girl-child installments)",
+        "nameHi": "शिशु जन्म पंजीकरण एवं टीकाकरण रिकॉर्ड (आगामी/बालिका किस्तों हेतु)",
+        "sourceUrl": "Not found in official source",
+        "supportingText": "Not found in official source",
+        "lastCheckedDate": null
+      }
+    ],
+    "deadlineInfo": {
+      "startDate": "Ongoing (register during pregnancy)",
+      "lastDate": "As per childbirth/ANC window",
+      "sourceUrl": "Not found in official source",
+      "supportingText": "Not found in official source",
+      "lastCheckedDate": null
+    }
   }
 ]
