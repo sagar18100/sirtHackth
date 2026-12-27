@@ -390,6 +390,14 @@ export default function SchemeChecker({ scheme, allSchemes = [], onSelectScheme,
   const checkedCount = (checklist?.items || []).filter((it) => checkedItems[it.id]).length;
   const checklistProgressPct = Math.round((checkedCount / totalChecklistItems) * 100);
 
+  const showVerdict =
+    Boolean(evaluationData) &&
+    (adaptiveDone ||
+      (inputMode === 'form' &&
+        Object.keys(answers).length > 0 &&
+        (nextQuestions.length === 0 ||
+          evaluationData.savedEvaluation?.status === 'Not Eligible')));
+
   return (
     <section className="fade-in">
       <div style={{ marginBottom: '1rem' }}>
@@ -787,19 +795,36 @@ export default function SchemeChecker({ scheme, allSchemes = [], onSelectScheme,
             )}
           </div>
 
-          <EvaluationBlock
-            title={
-              evaluationData.liveEvaluation
-                ? t('checker.savedCheckLabel')
-                : t('checker.verdictHeading')
-            }
-            evaluation={evaluationData.savedEvaluation}
-            isHi={isHi}
-            t={t}
-            schemeOfficialUrl={scheme.officialUrl}
-          />
+          {!showVerdict && (
+            <div className="card fade-in" style={{ textAlign: 'center', color: 'var(--text-muted)' }}>
+              <strong>
+                {isHi
+                  ? '🔒 पात्रता परिणाम और नियम प्रश्नोत्तरी पूरी होने के बाद दिखाए जाएंगे'
+                  : '🔒 Verdict & Official Rule Citations Hidden Until Complete'}
+              </strong>
+              <p style={{ margin: '0.35rem 0 0', fontSize: '0.9rem' }}>
+                {isHi
+                  ? 'निष्पक्ष जांच के लिए कृपया ऊपर पूछे गए सभी प्रश्नों के उत्तर दें। पूर्ण होते ही परिणाम, उद्धरण और व्यक्तिगत चेकलिस्ट खुल जाएंगे।'
+                  : 'Answer the agent’s questions above to reveal your unbiased eligibility verdict, official rule citations, and personalized checklist.'}
+              </p>
+            </div>
+          )}
 
-          {evaluationData.liveEvaluation && (
+          {showVerdict && (
+            <EvaluationBlock
+              title={
+                evaluationData.liveEvaluation
+                  ? t('checker.savedCheckLabel')
+                  : t('checker.verdictHeading')
+              }
+              evaluation={evaluationData.savedEvaluation}
+              isHi={isHi}
+              t={t}
+              schemeOfficialUrl={scheme.officialUrl}
+            />
+          )}
+
+          {showVerdict && evaluationData.liveEvaluation && (
             <EvaluationBlock
               title={t('checker.liveCheckLabel')}
               evaluation={evaluationData.liveEvaluation}
@@ -809,7 +834,7 @@ export default function SchemeChecker({ scheme, allSchemes = [], onSelectScheme,
             />
           )}
 
-          {(alternatives.length > 0 || agentTrace.length > 0) && (
+          {showVerdict && (alternatives.length > 0 || agentTrace.length > 0) && (
             <div className="card fade-in">
               {alternatives.length > 0 && (
                 <>
@@ -868,7 +893,7 @@ export default function SchemeChecker({ scheme, allSchemes = [], onSelectScheme,
             </div>
           )}
 
-          {checklist && (
+          {showVerdict && checklist && (
             <div className="card">
               <div className="meta-row" style={{ justifyContent: 'space-between' }}>
                 <div className="meta-row">
