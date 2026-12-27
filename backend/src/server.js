@@ -8,6 +8,7 @@ import schemesRouter from './routes/schemes.js';
 import voiceRouter from './routes/voice.js';
 import evaluationRouter from './routes/evaluation.js';
 import agentRouter from './routes/agent.js';
+import { createRateLimiter } from './middleware/rateLimiter.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -15,6 +16,23 @@ dotenv.config({ path: path.resolve(__dirname, '..', '.env') });
 
 export function createApp() {
   const app = express();
+  app.set('trust proxy', 1);
+
+  const aiAgentLimiter = createRateLimiter({
+    windowMs: 60_000,
+    max: Number(process.env.RATE_LIMIT_AGENT_MAX) || 20,
+    message: 'Too many AI agent requests. Please wait a minute and try again.',
+  });
+  const voiceLimiter = createRateLimiter({
+    windowMs: 60_000,
+    max: Number(process.env.RATE_LIMIT_VOICE_MAX) || 25,
+    message: 'Too many voice requests. Please wait a minute and try again.',
+  });
+  const schemeAiLimiter = createRateLimiter({
+    windowMs: 60_000,
+    max: Number(process.env.RATE_LIMIT_CHECK_MAX) || 25,
+    message: 'Too many scheme check requests. Please wait a minute and try again.',
+  });
 
   const rawOrigins = process.env.CORS_ORIGIN || '*';
   const corsOrigin =
@@ -28,10 +46,12 @@ export function createApp() {
     res.json({ ok: true, service: 'scheme-discovery-agent-backend' });
   });
 
+  app.use('/api/schemes/:slug/check', schemeAiLimiter);
+  app.use('/api/schemes/:slug/adaptive-turn', schemeAiLimiter);
   app.use('/api/schemes', schemesRouter);
-  app.use('/api/voice-assistant', voiceRouter);
+  app.use('/api/voice-assistant', voiceLimiter, voiceRouter);
   app.use('/api/evaluation', evaluationRouter);
-  app.use('/api/agent', agentRouter);
+  app.use('/api/agent', aiAgentLimiter, agentRouter);
 
   app.use((err, _req, res, _next) => {
     console.error('Unhandled backend error:', err.message);
