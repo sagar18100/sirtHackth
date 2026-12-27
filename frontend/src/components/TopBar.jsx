@@ -7,6 +7,7 @@ export default function TopBar({
   onGoHome,
   onOpenEvaluation,
   onOpenMenu,
+  onOpenSignIn,
   user = null,
   backendStatus = 'checking',
   onRetryBackend,
@@ -39,17 +40,19 @@ export default function TopBar({
       <header className="top-bar">
         <div className="top-bar-inner">
           <div className="meta-row" style={{ gap: '0.6rem', flexWrap: 'nowrap' }}>
-            <button
-              type="button"
-              className="hamburger-btn"
-              onClick={onOpenMenu}
-              aria-label={user ? 'Open account menu (Signed In)' : 'Open account menu (Guest Mode)'}
-              title={user ? `Signed in: ${user.email}` : 'Guest Mode — Open Menu'}
-            >
-              <span />
-              <span />
-              <span />
-            </button>
+            {user && (
+              <button
+                type="button"
+                className="hamburger-btn"
+                onClick={onOpenMenu}
+                aria-label="Open account menu"
+                title={`Signed in: ${user.email}`}
+              >
+                <span />
+                <span />
+                <span />
+              </button>
+            )}
             <div
               className="brand"
               onClick={onGoHome}
@@ -79,6 +82,11 @@ export default function TopBar({
               <span className="status-dot" aria-hidden="true" />
               <span>{statusLabel}</span>
             </button>
+            {!user && onOpenSignIn && (
+              <button type="button" className="btn btn-primary" onClick={onOpenSignIn}>
+                Sign In
+              </button>
+            )}
             <button type="button" className="btn" onClick={onOpenEvaluation}>
               📊 {t('topBar.evalReport')}
             </button>

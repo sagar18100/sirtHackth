@@ -1701,6 +1701,33 @@ a {
   font-weight: 600;
 }
 
+.entry-gate-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(circle at 85% 15%, color-mix(in srgb, var(--primary) 16%, transparent), transparent 40%),
+    radial-gradient(circle at 12% 85%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 38%),
+    var(--bg);
+}
+
+.entry-gate-card {
+  width: min(440px, calc(100vw - 2rem));
+  margin: auto;
+  padding: 2rem 1.8rem;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow-hover);
+  text-align: center;
+}
+
+.entry-gate-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
 .category-cta {
   font-size: 0.84rem;
   font-weight: 700;
