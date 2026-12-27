@@ -1498,3 +1498,39 @@ select:focus-visible {
     bottom: 4.75rem;
   }
 }
+
+/* Clean print / Save as PDF styling for finalized checklists */
+@media print {
+  .civic-accent-strip,
+  .top-bar,
+  .breadcrumbs,
+  .checker-stepper,
+  .siri-launcher,
+  .siri-popup,
+  .footer-info-wrapper,
+  .adaptive-input-area,
+  .btn,
+  .chip-btn {
+    display: none !important;
+  }
+
+  body,
+  .app-shell,
+  .card,
+  .detail-tile,
+  .comparison-item {
+    background: #ffffff !important;
+    color: #000000 !important;
+    box-shadow: none !important;
+  }
+
+  .card {
+    border: 1px solid #cbd5e1 !important;
+    break-inside: avoid;
+  }
+
+  .main-content {
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+}

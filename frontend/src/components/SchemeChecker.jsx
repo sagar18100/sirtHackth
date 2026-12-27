@@ -338,25 +338,66 @@ export default function SchemeChecker({ scheme, allSchemes = [], onSelectScheme,
     setApprovedAt(checked ? new Date().toLocaleString() : null);
   };
 
-  const handleCopyChecklist = async (checklist) => {
-    if (!checklistApproved) return;
-    const lines = [
+  const buildChecklistExportText = (checklist) => {
+    const saved = evaluationData?.savedEvaluation;
+    const citedLines = (saved?.citedRules || []).map(
+      (cr, i) =>
+        `  ${i + 1}. [${cr.outcome}] ${isHi ? cr.labelHi || cr.labelEn : cr.condition || cr.labelEn || cr.field}\n` +
+        `     Quote: "${cr.supportingText || cr.quote || 'Not found in official source'}"\n` +
+        `     Source: ${cr.sourceUrl || scheme.officialUrl} | Checked: ${cr.lastCheckedDate || 'Not found in official source'}`
+    );
+    const nextSteps = (isHi ? checklist.nextStepsHi : checklist.nextStepsEn) || [];
+
+    return [
       `${isHi ? scheme.nameHi : scheme.name}`,
-      `Verdict: ${evaluationData?.savedEvaluation?.status || 'Cannot Determine'}`,
+      `Verdict: ${saved?.status || 'Cannot Determine'}`,
       `Approved & Finalized at: ${approvedAt || 'Confirmed'}`,
       `${t('checker.startDateLabel')}: ${startDate} | ${t('checker.lastDateLabel')}: ${lastDate}`,
+      `Official Source: ${scheme.officialUrl}`,
+      `Application Portal: ${checklist.portalUrl}`,
       '',
-      ...checklist.items.map((it, i) => `${i + 1}. ${isHi ? it.textHi : it.textEn}`),
+      'CHECKLIST ITEMS:',
+      ...checklist.items.map(
+        (it, i) => `${i + 1}. [${checkedItems[it.id] ? 'x' : ' '}] ${isHi ? it.textHi : it.textEn}`
+      ),
+      ...(nextSteps.length
+        ? ['', 'NEXT STEPS:', ...nextSteps.map((s, i) => `${i + 1}. ${s}`)]
+        : []),
+      ...(citedLines.length ? ['', 'CITED RULES:', ...citedLines] : []),
       '',
-      `${t('schemeCard.officialSource')}: ${scheme.officialUrl}`,
-    ];
+      'Notice: This app never collects Aadhaar, PAN, or bank numbers and never submits applications automatically.',
+    ].join('\n');
+  };
+
+  const handleCopyChecklist = async (checklist) => {
+    if (!checklistApproved) return;
     try {
-      await navigator.clipboard.writeText(lines.join('\n'));
+      await navigator.clipboard.writeText(buildChecklistExportText(checklist));
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
       // Clipboard unavailable
     }
+  };
+
+  const handleDownloadChecklist = (checklist) => {
+    if (!checklistApproved) return;
+    const blob = new Blob([buildChecklistExportText(checklist)], {
+      type: 'text/plain;charset=utf-8',
+    });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${scheme.slug}-checklist.txt`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  };
+
+  const handlePrintChecklist = () => {
+    if (!checklistApproved) return;
+    window.print();
   };
 
   const displayName = isHi ? scheme.nameHi : scheme.name;
@@ -923,6 +964,24 @@ export default function SchemeChecker({ scheme, allSchemes = [], onSelectScheme,
                     title={!checklistApproved ? t('checker.portalLockedHint') : ''}
                   >
                     📋 {copied ? t('checker.copiedChecklist') : t('checker.copyChecklist')}
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn-sm"
+                    disabled={!checklistApproved}
+                    onClick={() => handleDownloadChecklist(checklist)}
+                    title={!checklistApproved ? t('checker.portalLockedHint') : ''}
+                  >
+                    ⬇️ {isHi ? 'डाउनलोड (.txt)' : 'Download .txt'}
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn-sm"
+                    disabled={!checklistApproved}
+                    onClick={handlePrintChecklist}
+                    title={!checklistApproved ? t('checker.portalLockedHint') : ''}
+                  >
+                    🖨️ {isHi ? 'प्रिंट / PDF' : 'Print / PDF'}
                   </button>
                 </div>
               </div>
