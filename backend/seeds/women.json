@@ -18,7 +18,7 @@
         "condition": "Applicant must be a woman",
         "sourceUrl": "https://www.pmuy.gov.in/ujjwala2.html",
         "supportingText": "The applicant must be a woman who has attained 18 years of age.",
-        "lastCheckedDate": "2026-12-26",
+        "lastCheckedDate": "2026-12-27",
         "exceptions": []
       },
       {
@@ -31,7 +31,7 @@
         "condition": "Applicant must have attained 18 years of age",
         "sourceUrl": "https://www.pmuy.gov.in/ujjwala2.html",
         "supportingText": "The applicant must be a woman who has attained 18 years of age.",
-        "lastCheckedDate": "2026-12-26",
+        "lastCheckedDate": "2026-12-27",
         "exceptions": []
       },
       {
@@ -44,7 +44,7 @@
         "condition": "No existing LPG connection from any OMC in the same household",
         "sourceUrl": "https://www.pmuy.gov.in/ujjwala2.html",
         "supportingText": "There should be no other LPG connection from any Oil Marketing Company (OMC) within the same household.",
-        "lastCheckedDate": "2026-12-26",
+        "lastCheckedDate": "2026-12-27",
         "exceptions": []
       },
       {
@@ -57,7 +57,7 @@
         "condition": "Must belong to an eligible poor household (with deprivation declaration)",
         "sourceUrl": "https://www.pmuy.gov.in/ujjwala2.html",
         "supportingText": "The adult woman must belong to a poor household based on submission of a deprivation declaration (as per prescribed format).",
-        "lastCheckedDate": "2026-12-26",
+        "lastCheckedDate": "2026-12-27",
         "exceptions": []
       }
     ],
@@ -98,15 +98,15 @@
         "name": "Know Your Customer (KYC) application form",
         "nameHi": "केवाईसी आवेदन पत्र",
         "sourceUrl": "https://www.pmuy.gov.in/ujjwala2.html",
-        "supportingText": "Know Your Customer",
-        "lastCheckedDate": "2026-12-26"
+        "supportingText": "Documents required Know Your Customer (KYC) application form.",
+        "lastCheckedDate": "2026-12-27"
       },
       {
         "name": "Proof of Identity (Aadhaar copy of Applicant)",
         "nameHi": "पहचान प्रमाण (आवेदक के आधार की प्रति)",
         "sourceUrl": "https://www.pmuy.gov.in/ujjwala2.html",
-        "supportingText": "Proof of Identity",
-        "lastCheckedDate": "2026-12-26"
+        "supportingText": "Proof of Identity (Aadhaar copy of Applicant) Proof of Address (only in case Address in Aadhaar is different from currently residing address) (Self Declaration as per Annexure I for migrant applicants) Ration Card issued by the State from which application is being made / other State Govt.",
+        "lastCheckedDate": "2026-12-27"
       },
       {
         "name": "Proof of Address (if address differs from Aadhaar; migrant self-declaration per Annexure I)",
@@ -117,29 +117,29 @@
           "value": true
         },
         "sourceUrl": "https://www.pmuy.gov.in/ujjwala2.html",
-        "supportingText": "Proof of Address",
-        "lastCheckedDate": "2026-12-26"
+        "supportingText": "Proof of Identity (Aadhaar copy of Applicant) Proof of Address (only in case Address in Aadhaar is different from currently residing address) (Self Declaration as per Annexure I for migrant applicants) Ration Card issued by the State from which application is being made / other State Govt.",
+        "lastCheckedDate": "2026-12-27"
       },
       {
         "name": "Ration Card / State Govt. document certifying family composition",
         "nameHi": "राशन कार्ड / पारिवारिक विवरण प्रमाणित करने वाला राज्य सरकार का दस्तावेज़",
-        "sourceUrl": "Not found in official source",
-        "supportingText": "Not found in official source",
-        "lastCheckedDate": null
+        "sourceUrl": "https://www.pmuy.gov.in/ujjwala2.html",
+        "supportingText": "Proof of Identity (Aadhaar copy of Applicant) Proof of Address (only in case Address in Aadhaar is different from currently residing address) (Self Declaration as per Annexure I for migrant applicants) Ration Card issued by the State from which application is being made / other State Govt.",
+        "lastCheckedDate": "2026-12-27"
       },
       {
         "name": "Bank Account details (Passbook copy / Cancelled cheque)",
         "nameHi": "बैंक खाता विवरण (पासबुक प्रति / निरस्त चेक)",
         "sourceUrl": "https://www.pmuy.gov.in/ujjwala2.html",
-        "supportingText": "Bank Account details",
-        "lastCheckedDate": "2026-12-26"
+        "supportingText": "4 Bank Account details (Passbook copy/Cancelled cheque) Deprivation Declaration Applicants may apply to any distributor of her choice either by submitting application at the distributor or by submitting a request through Online Portal.",
+        "lastCheckedDate": "2026-12-27"
       },
       {
         "name": "Deprivation Declaration",
         "nameHi": "वंचन घोषणा पत्र",
         "sourceUrl": "https://www.pmuy.gov.in/ujjwala2.html",
-        "supportingText": "Deprivation Declaration",
-        "lastCheckedDate": "2026-12-26"
+        "supportingText": "The adult woman must belong to a poor household based on submission of a deprivation declaration (as per prescribed format).",
+        "lastCheckedDate": "2026-12-27"
       }
     ],
     "deadlineInfo": {
@@ -173,7 +173,7 @@
         "condition": "Must be a woman, SC, or ST entrepreneur",
         "sourceUrl": "https://www.standupmitra.in/Home/SUISchemes",
         "supportingText": "SC/ST and/or woman entrepreneurs, above 18 years of age.",
-        "lastCheckedDate": "2026-12-26",
+        "lastCheckedDate": "2026-12-27",
         "exceptions": []
       },
       {
@@ -186,7 +186,7 @@
         "condition": "Age must be above 18 years",
         "sourceUrl": "https://www.standupmitra.in/Home/SUISchemes",
         "supportingText": "SC/ST and/or woman entrepreneurs, above 18 years of age.",
-        "lastCheckedDate": "2026-12-26",
+        "lastCheckedDate": "2026-12-27",
         "exceptions": []
       },
       {
@@ -199,7 +199,7 @@
         "condition": "Enterprise must be a first-time greenfield project",
         "sourceUrl": "https://www.standupmitra.in/Home/SUISchemes",
         "supportingText": "Loans under the scheme is available for only green field project.",
-        "lastCheckedDate": "2026-12-26",
+        "lastCheckedDate": "2026-12-27",
         "exceptions": []
       },
       {
@@ -212,7 +212,7 @@
         "condition": "Must not be in default to any bank or financial institution",
         "sourceUrl": "https://www.standupmitra.in/Home/SUISchemes",
         "supportingText": "Borrower should not be in default to any bank/financial institution.",
-        "lastCheckedDate": "2026-12-26",
+        "lastCheckedDate": "2026-12-27",
         "exceptions": []
       }
     ],
@@ -272,9 +272,9 @@
             "st"
           ]
         },
-        "sourceUrl": "Not found in official source",
-        "supportingText": "Not found in official source",
-        "lastCheckedDate": null
+        "sourceUrl": "https://www.standupmitra.in/Home/SUISchemes",
+        "supportingText": "Up India Scheme for financing SC/ST and/or Women Entrepreneurs. अनुसूचित जाति / अनुसूचित जनजाति",
+        "lastCheckedDate": "2026-12-27"
       },
       {
         "name": "Business registration, address proof, and Udyam/MSME registration",
@@ -318,7 +318,7 @@
         "condition": "Girl child must be 10 years old or younger at account opening",
         "sourceUrl": "https://pib.gov.in/PressReleasePage.aspx?PRID=2094807",
         "supportingText": "The guardian can open the account immediately after the birth of the girl child till she attains the age of 10 years.",
-        "lastCheckedDate": "2026-12-26",
+        "lastCheckedDate": "2026-12-27",
         "exceptions": []
       },
       {
@@ -331,7 +331,7 @@
         "condition": "Girl child must be a resident Indian",
         "sourceUrl": "https://pib.gov.in/PressReleasePage.aspx?PRID=2094807",
         "supportingText": "Any girl child who is a resident Indian from the time of opening the account till the time of maturity/closure is eligible for the scheme.",
-        "lastCheckedDate": "2026-12-26",
+        "lastCheckedDate": "2026-12-27",
         "exceptions": []
       },
       {
@@ -344,7 +344,7 @@
         "condition": "Fewer than 2 existing family SSY accounts (exceptions for twins/triplets)",
         "sourceUrl": "https://pib.gov.in/PressReleasePage.aspx?PRID=2094807",
         "supportingText": "Only one account is allowed per child. Parents can open a maximum of two accounts for each of their children. However, there is an exception allowed for more accounts in case of twins or triplets.",
-        "lastCheckedDate": "2026-12-26",
+        "lastCheckedDate": "2026-12-27",
         "exceptions": [
           {
             "description": "More than 2 family accounts are allowed in case of twins or triplets",
@@ -355,7 +355,7 @@
             "waivesRule": true,
             "supportingText": "However, there is an exception allowed for more accounts in case of twins or triplets.",
             "sourceUrl": "https://pib.gov.in/PressReleasePage.aspx?PRID=2094807",
-            "lastCheckedDate": "2026-12-26"
+            "lastCheckedDate": "2026-12-27"
           }
         ]
       }
@@ -393,37 +393,37 @@
         "name": "Sukanya Samriddhi Account Opening Form",
         "nameHi": "सुकन्या समृद्धि खाता खोलने का फॉर्म",
         "sourceUrl": "https://pib.gov.in/PressReleasePage.aspx?PRID=2094807",
-        "supportingText": "Sukanya Samriddhi Account Opening Form",
-        "lastCheckedDate": "2026-12-26"
+        "supportingText": "uired for opening an account: Sukanya Samriddhi Account Opening Form Birth certificate of girl child Identity proof (as per RBI",
+        "lastCheckedDate": "2026-12-27"
       },
       {
         "name": "Birth certificate of girl child",
         "nameHi": "बालिका का जन्म प्रमाण पत्र",
         "sourceUrl": "https://pib.gov.in/PressReleasePage.aspx?PRID=2094807",
-        "supportingText": "Birth certificate of girl child",
-        "lastCheckedDate": "2026-12-26"
+        "supportingText": "amriddhi Account Opening Form Birth certificate of girl child Identity proof (as per RBI KYC guidelines) Residence proof",
+        "lastCheckedDate": "2026-12-27"
       },
       {
         "name": "Identity proof (as per RBI KYC guidelines)",
         "nameHi": "पहचान प्रमाण (आरबीआई केवाईसी दिशानिर्देशों के अनुसार)",
         "sourceUrl": "https://pib.gov.in/PressReleasePage.aspx?PRID=2094807",
-        "supportingText": "Identity proof",
-        "lastCheckedDate": "2026-12-26"
+        "supportingText": "rth certificate of girl child Identity proof (as per RBI KYC guidelines) Residence proof (as per RBI KYC",
+        "lastCheckedDate": "2026-12-27"
       },
       {
         "name": "Residence proof (as per RBI KYC guidelines)",
         "nameHi": "निवास प्रमाण (आरबीआई केवाईसी दिशानिर्देशों के अनुसार)",
         "sourceUrl": "https://pib.gov.in/PressReleasePage.aspx?PRID=2094807",
-        "supportingText": "Residence proof",
-        "lastCheckedDate": "2026-12-26"
+        "supportingText": "f (as per RBI KYC guidelines) Residence proof (as per RBI KYC guidelines) Deposit required This scheme al",
+        "lastCheckedDate": "2026-12-27"
       }
     ],
     "deadlineInfo": {
       "startDate": "Ongoing (open year-round)",
       "lastDate": "Before girl child turns 10",
-      "sourceUrl": "Not found in official source",
-      "supportingText": "Not found in official source",
-      "lastCheckedDate": null
+      "sourceUrl": "https://pib.gov.in/PressReleasePage.aspx?PRID=2094807",
+      "supportingText": "Opening the account The guardian can open the account immediately after the birth of the girl child till she attains the age of 10 years.",
+      "lastCheckedDate": "2026-12-27"
     }
   },
   {
@@ -445,7 +445,7 @@
         "condition": "Applicant must be a woman",
         "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2084399",
         "supportingText": "Under Pradhan Mantri Matru Vandana Yojana (PMMVY), maternity benefits are provided to eligible women aged between 18 years 7 months and 55 years.",
-        "lastCheckedDate": "2026-12-26",
+        "lastCheckedDate": "2026-12-27",
         "exceptions": []
       },
       {
@@ -458,7 +458,7 @@
         "condition": "Age must be at least 18 years 7 months",
         "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2084399",
         "supportingText": "Under Pradhan Mantri Matru Vandana Yojana (PMMVY), maternity benefits are provided to eligible women aged between 18 years 7 months and 55 years.",
-        "lastCheckedDate": "2026-12-26",
+        "lastCheckedDate": "2026-12-27",
         "exceptions": []
       },
       {
@@ -471,7 +471,7 @@
         "condition": "Age must not exceed 55 years",
         "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2084399",
         "supportingText": "Under Pradhan Mantri Matru Vandana Yojana (PMMVY), maternity benefits are provided to eligible women aged between 18 years 7 months and 55 years.",
-        "lastCheckedDate": "2026-12-26",
+        "lastCheckedDate": "2026-12-27",
         "exceptions": []
       },
       {
@@ -484,7 +484,7 @@
         "condition": "Must be a pregnant woman or lactating mother eligible for maternity benefits",
         "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2084399",
         "supportingText": "Under Pradhan Mantri Matru Vandana Yojana (PMMVY), maternity benefits are provided to eligible women aged between 18 years 7 months and 55 years.",
-        "lastCheckedDate": "2026-12-26",
+        "lastCheckedDate": "2026-12-27",
         "exceptions": []
       }
     ],
@@ -522,9 +522,9 @@
       {
         "name": "Aadhaar Card of beneficiary and Aadhaar-linked mobile number",
         "nameHi": "लाभार्थी का आधार कार्ड एवं आधार-लिंक्ड मोबाइल नंबर",
-        "sourceUrl": "Not found in official source",
-        "supportingText": "Not found in official source",
-        "lastCheckedDate": null
+        "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2084399",
+        "supportingText": "lla Mission Shakti, husband’s Aadhaar is not mandatory for receiving maternity benefits under PMM",
+        "lastCheckedDate": "2026-12-27"
       },
       {
         "name": "Mother and Child Protection (MCP) / RCHI Card with LMP and ANC details",
@@ -536,9 +536,9 @@
       {
         "name": "Beneficiary's own Aadhaar-seeded bank or post office passbook",
         "nameHi": "लाभार्थी की स्वयं की आधार-सीडेड बैंक या डाकघर पासबुक",
-        "sourceUrl": "Not found in official source",
-        "supportingText": "Not found in official source",
-        "lastCheckedDate": null
+        "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2084399",
+        "supportingText": "lla Mission Shakti, husband’s Aadhaar is not mandatory for receiving maternity benefits under PMM",
+        "lastCheckedDate": "2026-12-27"
       },
       {
         "name": "Category eligibility proof (e.g., MGNREGA, PM-KISAN, or income < ₹8 lakh if applicable)",

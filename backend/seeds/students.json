@@ -18,7 +18,7 @@
         "condition": "Must be studying in Class IX (for fresh scholarship)",
         "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2330936",
         "supportingText": "The scheme provides one lakh fresh scholarships every year to eligible Class IX students who qualify in the selection examination conducted by the respective State/UT Governments.",
-        "lastCheckedDate": "2026-12-26",
+        "lastCheckedDate": "2026-12-27",
         "exceptions": []
       },
       {
@@ -35,7 +35,7 @@
         "condition": "Must study in a State Government, Government-aided, or local body school",
         "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2330936",
         "supportingText": "Eligible students studying in state government and government-aided schools and also schools managed by local self governments, receive ₹12,000 per annum",
-        "lastCheckedDate": "2026-12-26",
+        "lastCheckedDate": "2026-12-27",
         "exceptions": []
       },
       {
@@ -48,7 +48,7 @@
         "condition": "Minimum 55% marks in Class VII (50% for SC/ST)",
         "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2330936",
         "supportingText": "For appearing in the selection test, students must have secured at least 55 per cent marks or equivalent grade in Class VII, with a 5-percentage point relaxation for SC/ST students.",
-        "lastCheckedDate": "2026-12-26",
+        "lastCheckedDate": "2026-12-27",
         "exceptions": [
           {
             "description": "5-percentage point relaxation for SC/ST students (minimum 50% instead of 55%)",
@@ -62,7 +62,7 @@
             "overrideValue": 50,
             "supportingText": "For appearing in the selection test, students must have secured at least 55 per cent marks or equivalent grade in Class VII, with a 5-percentage point relaxation for SC/ST students.",
             "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2330936",
-            "lastCheckedDate": "2026-12-26"
+            "lastCheckedDate": "2026-12-27"
           }
         ]
       },
@@ -76,7 +76,7 @@
         "condition": "Annual parental income must not exceed ₹3,50,000",
         "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2330936",
         "supportingText": "The parental income of the applicant should not exceed ₹3.50 lakh per annum.",
-        "lastCheckedDate": "2026-12-26",
+        "lastCheckedDate": "2026-12-27",
         "exceptions": []
       }
     ],
@@ -114,37 +114,34 @@
       {
         "name": "Aadhaar Card / Aadhaar Enrollment ID (with linked mobile number)",
         "nameHi": "आधार कार्ड / आधार नामांकन आईडी (लिंक्ड मोबाइल नंबर सहित)",
-        "sourceUrl": "Not found in official source",
-        "supportingText": "Not found in official source",
-        "lastCheckedDate": null
+        "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2330936",
+        "supportingText": "Students are required to complete their One-Time Registration (OTR) on the portal before applying for the Scholarship.",
+        "lastCheckedDate": "2026-12-27"
       },
       {
         "name": "Bank passbook details (Aadhaar-seeded for DBT)",
         "nameHi": "बैंक पासबुक विवरण (DBT के लिए आधार-सीडेड)",
-        "sourceUrl": "Not found in official source",
-        "supportingText": "Not found in official source",
-        "lastCheckedDate": null
+        "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2330936",
+        "supportingText": "Eligible students studying in state government and government-aided schools and also schools managed by local self governments, receive ₹12,000 per annum, which is transferred directly to their bank accounts through DBT.",
+        "lastCheckedDate": "2026-12-27"
       },
       {
         "name": "Income Certificate issued by competent authority (annual income <= ₹3.50 lakh)",
         "nameHi": "सक्षम प्राधिकारी द्वारा जारी आय प्रमाण पत्र (वार्षिक आय <= ₹3.50 लाख)",
-        "sourceUrl": "Not found in official source",
-        "supportingText": "Not found in official source",
-        "lastCheckedDate": null
+        "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2330936",
+        "supportingText": "The parental income of the applicant should not exceed ₹3.50 lakh per annum.",
+        "lastCheckedDate": "2026-12-27"
       },
       {
         "name": "Class VII marksheet and NMMSS selection test qualification record",
         "nameHi": "कक्षा 7 की अंकतालिका और NMMSS चयन परीक्षा उत्तीर्ण प्रमाण",
-        "sourceUrl": "Not found in official source",
-        "supportingText": "Not found in official source",
-        "lastCheckedDate": null
+        "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2330936",
+        "supportingText": "NMMSS is aimed at supporting meritorious students from economically weaker sections and encouraging them to continue their education beyond Class VIII up to Class XII.",
+        "lastCheckedDate": "2026-12-27"
       },
       {
         "name": "School Bonafide / enrollment certificate (and caste certificate if applicable)",
         "nameHi": "विद्यालय बोनाफाइड / नामांकन प्रमाण पत्र (और लागू हो तो जाति प्रमाण पत्र)",
-        "sourceUrl": "Not found in official source",
-        "supportingText": "Not found in official source",
-        "lastCheckedDate": null,
         "requiredWhen": {
           "field": "socialCategory",
           "operator": "in",
@@ -153,15 +150,18 @@
             "st",
             "obc"
           ]
-        }
+        },
+        "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2330936",
+        "supportingText": "For appearing in the selection test, students must have secured at least 55 per cent marks or equivalent grade in Class VII, with a 5-percentage point relaxation for SC/ST students.",
+        "lastCheckedDate": "2026-12-27"
       }
     ],
     "deadlineInfo": {
       "startDate": "June 1, 2026",
       "lastDate": "November 15, 2026",
       "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2330936",
-      "supportingText": "The National Scholarship Portal (NSP) has been open for student applications since June 1, 2026.",
-      "lastCheckedDate": "2026-12-26"
+      "supportingText": "The revised schedule is as follows: Process Last Date Submission of Application November 15, 2026 Institute Nodal Officer (L1) Verification November 30, 2026 District Nodal Officer (L2) Verification December 15, 2026 The National Scholarship Portal (NSP) has been open for student applications since June 1, 2026.",
+      "lastCheckedDate": "2026-12-27"
     }
   },
   {
@@ -183,7 +183,7 @@
         "condition": "Applicant must be a girl student",
         "sourceUrl": "https://pib.gov.in/PressReleasePage.aspx?PRID=1779333",
         "supportingText": "To encourage girl students to pursue Technical Education, the All India Council for Technical Education (AICTE) has been implementing scholarship scheme namely AICTE Pragati Scholarship Scheme since 2014-15.",
-        "lastCheckedDate": "2026-12-26",
+        "lastCheckedDate": "2026-12-27",
         "exceptions": []
       },
       {
@@ -196,7 +196,7 @@
         "condition": "Admitted to 1st year (or 2nd year lateral entry) of Degree/Diploma in an AICTE-approved institution",
         "sourceUrl": "https://pib.gov.in/PressReleasePage.aspx?PRID=1779333",
         "supportingText": "Students admitted in AICTE approved institutions in 1st year of Degree/ Diploma level course or 2nd year of Degree/ Diploma level course through lateral entry.",
-        "lastCheckedDate": "2026-12-26",
+        "lastCheckedDate": "2026-12-27",
         "exceptions": []
       },
       {
@@ -209,7 +209,7 @@
         "condition": "Maximum two girls per family can avail the scholarship",
         "sourceUrl": "https://pib.gov.in/PressReleasePage.aspx?PRID=1779333",
         "supportingText": "Maximum two girls per family.",
-        "lastCheckedDate": "2026-12-26",
+        "lastCheckedDate": "2026-12-27",
         "exceptions": []
       },
       {
@@ -222,7 +222,7 @@
         "condition": "Total annual family income must be less than ₹8,00,000",
         "sourceUrl": "https://pib.gov.in/PressReleasePage.aspx?PRID=1779333",
         "supportingText": "Total income of the family less than Rs. 8 lakh per annum.",
-        "lastCheckedDate": "2026-12-26",
+        "lastCheckedDate": "2026-12-27",
         "exceptions": []
       }
     ],
@@ -281,9 +281,9 @@
       {
         "name": "Student Aadhaar Card and Aadhaar-seeded bank passbook (DBT-enabled)",
         "nameHi": "छात्रा का आधार कार्ड और आधार-सीडेड बैंक पासबुक (DBT सक्रिय)",
-        "sourceUrl": "Not found in official source",
-        "supportingText": "Not found in official source",
-        "lastCheckedDate": null
+        "sourceUrl": "https://scholarships.gov.in",
+        "supportingText": "How to seed Aadhaar with the Bank Account Institute Institutes How to fill Registration Form Registra",
+        "lastCheckedDate": "2026-12-27"
       },
       {
         "name": "Passport-size photo, signature, and family girl-child declaration (max 2 girls)",
@@ -296,9 +296,9 @@
     "deadlineInfo": {
       "startDate": "June 1, 2026",
       "lastDate": "December 31, 2026",
-      "sourceUrl": "Not found in official source",
-      "supportingText": "Not found in official source",
-      "lastCheckedDate": null
+      "sourceUrl": "https://scholarships.gov.in",
+      "supportingText": "Last date to submit applications by student is 31-12-2026.",
+      "lastCheckedDate": "2026-12-27"
     }
   },
   {
@@ -320,7 +320,7 @@
         "condition": "Applicant must be a differently abled student",
         "sourceUrl": "https://pib.gov.in/PressReleasePage.aspx?PRID=1525220",
         "supportingText": "Saksham Scholarship Scheme was launched in 2014-15, with the objective of encouraging economically weaker differently abled students to pursue technical education at Diploma and Degree levels.",
-        "lastCheckedDate": "2026-12-26",
+        "lastCheckedDate": "2026-12-27",
         "exceptions": []
       },
       {
@@ -333,7 +333,7 @@
         "condition": "Admitted to an AICTE-approved institution at Diploma or Degree level",
         "sourceUrl": "https://pib.gov.in/PressReleasePage.aspx?PRID=1525220",
         "supportingText": "making differently abled students, who were directly admitted to All India Council for Technical Education approved institutions, also eligible to apply for the scholarship.",
-        "lastCheckedDate": "2026-12-26",
+        "lastCheckedDate": "2026-12-27",
         "exceptions": []
       }
     ],
@@ -390,9 +390,9 @@
           "operator": "boolean",
           "value": true
         },
-        "sourceUrl": "Not found in official source",
-        "supportingText": "Not found in official source",
-        "lastCheckedDate": null
+        "sourceUrl": "https://pib.gov.in/PressReleasePage.aspx?PRID=1525220",
+        "supportingText": "cheme for economically weaker differently abled students to pursue technical education Posted On: 19 MAR 20",
+        "lastCheckedDate": "2026-12-27"
       },
       {
         "name": "Family Income Certificate (issued by competent authority)",
@@ -404,17 +404,17 @@
       {
         "name": "Student Aadhaar Card, Aadhaar-seeded bank passbook, photo, and signature",
         "nameHi": "छात्र का आधार कार्ड, आधार-सीडेड बैंक पासबुक, फोटो एवं हस्ताक्षर",
-        "sourceUrl": "Not found in official source",
-        "supportingText": "Not found in official source",
-        "lastCheckedDate": null
+        "sourceUrl": "https://scholarships.gov.in",
+        "supportingText": "How to seed Aadhaar with the Bank Account Institute Institutes How to fill Registration Form Registra",
+        "lastCheckedDate": "2026-12-27"
       }
     ],
     "deadlineInfo": {
       "startDate": "June 1, 2026",
       "lastDate": "December 31, 2026",
-      "sourceUrl": "Not found in official source",
-      "supportingText": "Not found in official source",
-      "lastCheckedDate": null
+      "sourceUrl": "https://scholarships.gov.in",
+      "supportingText": "Last date to submit applications by student is 31-12-2026.",
+      "lastCheckedDate": "2026-12-27"
     }
   },
   {
@@ -436,7 +436,7 @@
         "condition": "Annual family income must be up to ₹8,00,000 (for 3% interest subvention)",
         "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2071232",
         "supportingText": "Shri Pradhan mentioned that students having annual family income of up to ₹8 lakh shall be eligible to get 3% interest subvention on education loans up to ₹10 lakh and loans up to ₹7.5 lakhs shall be eligible for 75% credit guarantee.",
-        "lastCheckedDate": "2026-12-26",
+        "lastCheckedDate": "2026-12-27",
         "exceptions": []
       },
       {
@@ -449,7 +449,7 @@
         "condition": "Must secure admission in one of the top 860 NIRF-ranked Higher Education Institutions (HEIs)",
         "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2071232",
         "supportingText": "He said that education loans under PM Vidyalaxmi will be facilitated to students securing admissions in the top 860 HEIs of the country based on NIRF.",
-        "lastCheckedDate": "2026-12-26",
+        "lastCheckedDate": "2026-12-27",
         "exceptions": []
       }
     ],

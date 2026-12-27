@@ -18,7 +18,7 @@
         "condition": "Must be a landholding farmer family with cultivable land",
         "sourceUrl": "https://pib.gov.in/PressReleasePage.aspx?PRID=2242295",
         "supportingText": "The Pradhan Mantri Kisan Samman Nidhi (PM-KISAN) is a centrally sponsored scheme launched on 24 February 2019 to provide assured income support to landholding farmer families with cultivable land nationwide.",
-        "lastCheckedDate": "2026-12-26",
+        "lastCheckedDate": "2026-12-27",
         "exceptions": []
       },
       {
@@ -31,7 +31,7 @@
         "condition": "Must not be an income tax payer",
         "sourceUrl": "https://pib.gov.in/PressReleasePage.aspx?PRID=2242295",
         "supportingText": "Additionally, States and Union Territories are required to initiate recovery proceedings in cases where benefits have been disbursed to ineligible individuals, including income tax payers, government employees, public sector undertaking (PSU) personnel, and holders of constitutional posts.",
-        "lastCheckedDate": "2026-12-26",
+        "lastCheckedDate": "2026-12-27",
         "exceptions": []
       },
       {
@@ -44,7 +44,7 @@
         "condition": "Must not be a government employee, PSU personnel, or constitutional post holder",
         "sourceUrl": "https://pib.gov.in/PressReleasePage.aspx?PRID=2242295",
         "supportingText": "ineligible individuals, including income tax payers, government employees, public sector undertaking (PSU) personnel, and holders of constitutional posts.",
-        "lastCheckedDate": "2026-12-26",
+        "lastCheckedDate": "2026-12-27",
         "exceptions": []
       }
     ],
@@ -78,23 +78,23 @@
       {
         "name": "Digitised land ownership records (seeded on PM-KISAN portal)",
         "nameHi": "डिजिटल भूमि स्वामित्व अभिलेख (पीएम-किसान पोर्टल पर सीडेड)",
-        "sourceUrl": "Not found in official source",
-        "supportingText": "Not found in official source",
-        "lastCheckedDate": null
+        "sourceUrl": "https://pib.gov.in/PressReleasePage.aspx?PRID=2242295",
+        "supportingText": "The scheme is implemented through Aadhaar-based authentication and digitised land records, ensuring transparent and efficient direct benefit transfer to verified beneficiaries.",
+        "lastCheckedDate": "2026-12-27"
       },
       {
         "name": "Bank account details linked with Aadhaar",
         "nameHi": "आधार से जुड़ा बैंक खाता विवरण",
-        "sourceUrl": "Not found in official source",
-        "supportingText": "Not found in official source",
-        "lastCheckedDate": null
+        "sourceUrl": "https://pib.gov.in/PressReleasePage.aspx?PRID=2242295",
+        "supportingText": "Under the scheme, each eligible farmer family receives annual financial assistance of ₹6,000, disbursed in three equal instalments of ₹2,000 through the Direct Benefit Transfer (DBT) mechanism into Aadhaar-seeded bank accounts.",
+        "lastCheckedDate": "2026-12-27"
       },
       {
         "name": "Aadhaar-based e-KYC verification",
         "nameHi": "आधार आधारित ई-केवाईसी सत्यापन",
-        "sourceUrl": "Not found in official source",
-        "supportingText": "Not found in official source",
-        "lastCheckedDate": null
+        "sourceUrl": "https://pib.gov.in/PressReleasePage.aspx?PRID=2242295",
+        "supportingText": "The benefits of the scheme are provided to farmers upon seeding of land records in the PM-KISAN portal, linking bank accounts with Aadhaar, and completing e-KYC verification.",
+        "lastCheckedDate": "2026-12-27"
       }
     ],
     "deadlineInfo": {
@@ -124,7 +124,7 @@
         "condition": "Entry age must be at least 18 years",
         "sourceUrl": "https://pib.gov.in/PressReleasePage.aspx?PRID=2053142",
         "supportingText": "Farmers aged between 18 and 40 years need to contribute between Rs. 55 to Rs. 200 per month until they turn 60.",
-        "lastCheckedDate": "2026-12-26",
+        "lastCheckedDate": "2026-12-27",
         "exceptions": []
       },
       {
@@ -137,7 +137,7 @@
         "condition": "Entry age must not exceed 40 years",
         "sourceUrl": "https://pib.gov.in/PressReleasePage.aspx?PRID=2053142",
         "supportingText": "Farmers aged between 18 and 40 years need to contribute between Rs. 55 to Rs. 200 per month until they turn 60.",
-        "lastCheckedDate": "2026-12-26",
+        "lastCheckedDate": "2026-12-27",
         "exceptions": []
       },
       {
@@ -150,7 +150,7 @@
         "condition": "Cultivable land holding must be up to 2 hectares (Small and Marginal Farmer)",
         "sourceUrl": "https://pib.gov.in/PressReleasePage.aspx?PRID=2053142",
         "supportingText": "All farmers with cultivable land holdings of up to 2 hectares and listed in state/UT land records as of 1st August 2019 are eligible for benefits under the scheme.",
-        "lastCheckedDate": "2026-12-26",
+        "lastCheckedDate": "2026-12-27",
         "exceptions": []
       }
     ],
@@ -193,23 +193,23 @@
       {
         "name": "Bank account details with IFSC / MICR code",
         "nameHi": "IFSC / MICR कोड सहित बैंक खाता विवरण",
-        "sourceUrl": "Not found in official source",
-        "supportingText": "Not found in official source",
-        "lastCheckedDate": null
+        "sourceUrl": "https://pib.gov.in/PressReleasePage.aspx?PRID=2053142",
+        "supportingText": "This will authorize automatic debit of their contributions from the bank account where their PM-KISAN benefits are credited.",
+        "lastCheckedDate": "2026-12-27"
       },
       {
         "name": "Active mobile number",
         "nameHi": "सक्रिय मोबाइल नंबर",
-        "sourceUrl": "Not found in official source",
-        "supportingText": "Not found in official source",
-        "lastCheckedDate": null
+        "sourceUrl": "https://pib.gov.in/PressReleasePage.aspx?PRID=2053142",
+        "supportingText": "nt number ● IFSC/ MICR Code ● Mobile Number ● Aadhaar Number Leaving the Pension Scheme Conclusion Over",
+        "lastCheckedDate": "2026-12-27"
       },
       {
         "name": "Aadhaar verification (at CSC or portal)",
         "nameHi": "आधार सत्यापन (सीएससी या पोर्टल पर)",
-        "sourceUrl": "Not found in official source",
-        "supportingText": "Not found in official source",
-        "lastCheckedDate": null
+        "sourceUrl": "https://pib.gov.in/PressReleasePage.aspx?PRID=2053142",
+        "supportingText": "/ MICR Code ● Mobile Number ● Aadhaar Number Leaving the Pension Scheme Conclusion Over five year",
+        "lastCheckedDate": "2026-12-27"
       }
     ],
     "deadlineInfo": {
@@ -239,7 +239,7 @@
         "condition": "Must be an eligible farmer/FPO/SHG/JLG/Cooperative/agricultural entity",
         "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2222807",
         "supportingText": "The loan component can be converged where groups of farmers organized as Self Help Groups (SHGs), Joint Liability Groups (JLGs), Water User Associations, Cooperatives, or similar entities create such facilities eligible under AIF.",
-        "lastCheckedDate": "2026-12-26",
+        "lastCheckedDate": "2026-12-27",
         "exceptions": []
       },
       {
@@ -252,7 +252,7 @@
         "condition": "Project must be for post-harvest management infrastructure, community farming assets, or solar pump convergence",
         "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2222807",
         "supportingText": "The Agriculture Infrastructure Fund (AIF) is a Central Sector Scheme to mobilize medium and long-term debt financing for the development of post-harvest management infrastructure and community farming assets.",
-        "lastCheckedDate": "2026-12-26",
+        "lastCheckedDate": "2026-12-27",
         "exceptions": []
       }
     ],
@@ -350,7 +350,7 @@
         "condition": "Applicant must be a farmer",
         "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1828698",
         "supportingText": "Ministry of New and Renewable Energy (MNRE) is implementing the Pradhan Mantri Kisan Urja Suraksha evam Utthaan Mahabhiyaan (PM-KUSUM) Scheme, under which subsidy is provided for setting up of standalone solar pumps and for the solarization of agricultural pumps. Farmers can also install grid-connected solar power plants up to 2 MW.",
-        "lastCheckedDate": "2026-12-26",
+        "lastCheckedDate": "2026-12-27",
         "exceptions": []
       },
       {
@@ -363,7 +363,7 @@
         "condition": "Applying for standalone solar pump, agricultural pump solarization, or grid-connected solar plant (up to 2 MW)",
         "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1828698",
         "supportingText": "under which subsidy is provided for setting up of standalone solar pumps and for the solarization of agricultural pumps. Farmers can also install grid-connected solar power plants up to 2 MW.",
-        "lastCheckedDate": "2026-12-26",
+        "lastCheckedDate": "2026-12-27",
         "exceptions": []
       }
     ],
