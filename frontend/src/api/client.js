@@ -57,6 +57,13 @@ export function runAgentOrchestrator(payload = {}) {
   });
 }
 
+export function verifyDocumentOcr(payload = {}) {
+  return requestJson('/api/ocr/verify-document', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  });
+}
+
 export function askYourSiriVoice(
   transcript,
   preferredLanguage = 'en',

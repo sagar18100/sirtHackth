@@ -739,6 +739,15 @@ a {
   color: var(--primary);
 }
 
+.ocr-panel-card {
+  margin: 0.5rem 0 0.9rem 1.75rem;
+  padding: 0.95rem 1.05rem;
+  border-radius: 12px;
+  border: 1px dashed var(--primary);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
 .meta-row {
   display: flex;
   flex-wrap: wrap;

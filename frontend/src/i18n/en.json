@@ -261,5 +261,22 @@
     "lastChecked": "Last checked:",
     "officialSource": "Official Source ↗",
     "liveTitle": "Live Tool-Calling Orchestrator Run"
+  },
+  "ocr": {
+    "buttonLabel": "Verify Doc (OCR) — Optional",
+    "optionalBadge": "Optional • In-Memory Only • Never Stored",
+    "title": "Document Pre-Check (OCR)",
+    "close": "Close",
+    "privacyNotice": "100% optional. Files (JPG/PNG/WEBP/PDF, max 4 MB) are checked in memory only and never saved. Do NOT upload Aadhaar, PAN, or bank passbook documents—sensitive IDs are automatically blocked.",
+    "selectFile": "Choose document image or PDF",
+    "verifyBtn": "Run Optional Pre-Check",
+    "checking": "Reading document...",
+    "fileTooLarge": "File is too large. Maximum allowed size is 4 MB.",
+    "failed": "Could not verify document right now.",
+    "readabilityLabel": "Readability",
+    "detectedLabel": "Detected Document",
+    "safeFactsLabel": "Safe Extracted Facts",
+    "ruleCheckLabel": "Rule Cross-Check (Deterministic JS)",
+    "markChecked": "Mark document checked"
   }
 }

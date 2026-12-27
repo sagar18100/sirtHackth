@@ -7,6 +7,10 @@ import {
   runAgentOrchestrator,
 } from '../api/client.js';
 import AgentToolTrace from './AgentToolTrace.jsx';
+import DocumentOcrPanel from './DocumentOcrPanel.jsx';
+
+const SENSITIVE_DOC_REGEX =
+  /\b(aadhaar|aadhar|pan\s*card|pan\s*number|bank\s*account|passbook|cancelled\s*cheque|account\s*number|ifsc)\b|(आधार|पैन|बैंक\s*खाता|पासबुक)/i;
 
 function formatRuleText(rule, isHi) {
   if (!rule) return '—';
@@ -140,6 +144,7 @@ export default function SchemeChecker({ scheme, allSchemes = [], onSelectScheme,
   const [agentTrace, setAgentTrace] = useState([]);
   const [agentMode, setAgentMode] = useState('deterministic_tool_chain');
   const [alternatives, setAlternatives] = useState([]);
+  const [activeOcrItem, setActiveOcrItem] = useState(null);
 
   useEffect(() => {
     try {
@@ -169,6 +174,7 @@ export default function SchemeChecker({ scheme, allSchemes = [], onSelectScheme,
     setCopied(false);
     setAgentTrace([]);
     setAlternatives([]);
+    setActiveOcrItem(null);
 
     checkSchemeLive(scheme.slug, {})
       .then((res) => {
@@ -994,43 +1000,74 @@ export default function SchemeChecker({ scheme, allSchemes = [], onSelectScheme,
               </div>
 
               <div>
-                {checklist.items.map((item) => (
-                  <label
-                    key={item.id}
-                    className={`checklist-item ${checkedItems[item.id] ? 'checked' : ''}`}
-                  >
-                    <input
-                      type="checkbox"
-                      checked={Boolean(checkedItems[item.id])}
-                      onChange={(e) =>
-                        setCheckedItems((prev) => ({
-                          ...prev,
-                          [item.id]: e.target.checked,
-                        }))
-                      }
-                    />
-                    <div style={{ flex: 1 }}>
-                      <span>{isHi ? item.textHi : item.textEn}</span>
-                      {item.sourceUrl && (
-                        <div className="citation-meta-row" style={{ marginTop: '0.2rem' }}>
-                          {/^https?:\/\//.test(item.sourceUrl) ? (
-                            <a href={item.sourceUrl} target="_blank" rel="noopener noreferrer">
-                              {isHi ? 'स्रोत देखें' : 'Source'} ↗
-                            </a>
-                          ) : (
-                            <span>{item.sourceUrl}</span>
-                          )}
-                          {item.lastCheckedDate && (
-                            <>
-                              <span>•</span>
-                              <span>{item.lastCheckedDate}</span>
-                            </>
-                          )}
+                {checklist.items.map((item) => {
+                  const canOfferOcr =
+                    item.category === 'documents' &&
+                    !SENSITIVE_DOC_REGEX.test(`${item.textEn} ${item.textHi}`);
+                  const docDisplayName = isHi ? item.textHi : item.textEn;
+                  return (
+                    <div key={item.id}>
+                      <label
+                        className={`checklist-item ${checkedItems[item.id] ? 'checked' : ''}`}
+                      >
+                        <input
+                          type="checkbox"
+                          checked={Boolean(checkedItems[item.id])}
+                          onChange={(e) =>
+                            setCheckedItems((prev) => ({
+                              ...prev,
+                              [item.id]: e.target.checked,
+                            }))
+                          }
+                        />
+                        <div style={{ flex: 1 }}>
+                          <span>{docDisplayName}</span>
+                          <div className="citation-meta-row" style={{ marginTop: '0.2rem', justifyContent: 'space-between' }}>
+                            <div className="meta-row" style={{ gap: '0.35rem' }}>
+                              {item.sourceUrl && (/^https?:\/\//.test(item.sourceUrl) ? (
+                                <a href={item.sourceUrl} target="_blank" rel="noopener noreferrer">
+                                  {isHi ? 'स्रोत देखें' : 'Source'} ↗
+                                </a>
+                              ) : (
+                                <span>{item.sourceUrl}</span>
+                              ))}
+                              {item.lastCheckedDate && (
+                                <>
+                                  <span>•</span>
+                                  <span>{item.lastCheckedDate}</span>
+                                </>
+                              )}
+                            </div>
+                            {canOfferOcr && (
+                              <button
+                                type="button"
+                                className="btn btn-sm"
+                                onClick={(e) => {
+                                  e.preventDefault();
+                                  setActiveOcrItem((prev) => (prev?.id === item.id ? null : item));
+                                }}
+                              >
+                                📄 {t('ocr.buttonLabel')}
+                              </button>
+                            )}
+                          </div>
                         </div>
+                      </label>
+
+                      {activeOcrItem?.id === item.id && (
+                        <DocumentOcrPanel
+                          schemeSlug={scheme.slug}
+                          expectedDocument={item.textEn.replace(/^Keep ready for official portal submission:\s*/i, '')}
+                          onConfirmChecked={() => {
+                            setCheckedItems((prev) => ({ ...prev, [item.id]: true }));
+                            setActiveOcrItem(null);
+                          }}
+                          onClose={() => setActiveOcrItem(null)}
+                        />
                       )}
                     </div>
-                  </label>
-                ))}
+                  );
+                })}
               </div>
 
               {(checklist.nextStepsEn?.length > 0 || checklist.nextStepsHi?.length > 0) && (
