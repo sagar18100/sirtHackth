@@ -28,12 +28,12 @@ export const AGENT_TOOL_DECLARATIONS = [
   {
     name: 'search_matching_schemes',
     description:
-      'Search and rank government schemes across Students, Farmers, and Women based on the user query and any extracted facts.',
+      'Search and rank government schemes across Students, Farmers, Women, and PwD based on the user query and any extracted facts.',
     parameters: {
       type: 'OBJECT',
       properties: {
         query: { type: 'STRING', description: 'User situation description or keywords' },
-        category: { type: 'STRING', description: 'Optional category: Students, Farmers, or Women' },
+        category: { type: 'STRING', description: 'Optional category: Students, Farmers, Women, or PwD' },
       },
       required: ['query'],
     },
@@ -99,7 +99,7 @@ function executeTool(name, args, ctx) {
   switch (name) {
     case 'search_matching_schemes': {
       const q = String(args?.query || ctx.query || '');
-      const cat = ['Students', 'Farmers', 'Women'].includes(args?.category)
+      const cat = ['Students', 'Farmers', 'Women', 'PwD'].includes(args?.category)
         ? args.category
         : undefined;
       const res = matchSchemesForUser(ctx.allSchemes, q, ctx.answers, {

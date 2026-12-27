@@ -1,0 +1,365 @@
+[
+  {
+    "slug": "niramaya-health-insurance",
+    "name": "Niramaya Health Insurance Scheme",
+    "nameHi": "निरामया स्वास्थ्य बीमा योजना",
+    "category": "PwD",
+    "officialUrl": "https://nationaltrust.nic.in/niramaya/",
+    "portalUrl": "https://nationaltrust.nic.in/niramaya/",
+    "sourceLanguage": "en",
+    "rules": [
+      {
+        "field": "isNationalTrustActDisability",
+        "condition": "Covered under the National Trust Act (Autism, Cerebral Palsy, Intellectual Disability, or Multiple Disabilities)",
+        "operator": "boolean",
+        "value": true,
+        "exceptions": [],
+        "quote": "All persons with disabilities under the National Trust Act with valid disability certificate having UDID Card or UDID enrolment .number(with pwd certificate) will be eligible and included.",
+        "supportingText": "All persons with disabilities under the National Trust Act with valid disability certificate having UDID Card or UDID enrolment .number(with pwd certificate) will be eligible and included.",
+        "sourceUrl": "https://nationaltrust.nic.in/niramaya/",
+        "lastCheckedDate": "2026-12-27",
+        "labelEn": "Must be a person with a disability covered under the National Trust Act (Autism, Cerebral Palsy, Intellectual Disability, or Multiple Disabilities)",
+        "labelHi": "राष्ट्रीय न्यास अधिनियम के अंतर्गत दिव्यांगजन (ऑटिज्म, सेरेब्रल पाल्सी, बौद्धिक दिव्यांगता या बहु-दिव्यांगता) होना चाहिए"
+      },
+      {
+        "field": "hasValidDisabilityCertificateOrUdid",
+        "condition": "Must hold a valid disability certificate with UDID Card or UDID enrolment number",
+        "operator": "boolean",
+        "value": true,
+        "exceptions": [],
+        "quote": "All persons with disabilities under the National Trust Act with valid disability certificate having UDID Card or UDID enrolment .number(with pwd certificate) will be eligible and included.",
+        "supportingText": "All persons with disabilities under the National Trust Act with valid disability certificate having UDID Card or UDID enrolment .number(with pwd certificate) will be eligible and included.",
+        "sourceUrl": "https://nationaltrust.nic.in/niramaya/",
+        "lastCheckedDate": "2026-12-27",
+        "labelEn": "Must hold a valid disability certificate with UDID Card or UDID enrolment number",
+        "labelHi": "वैध दिव्यांगता प्रमाण पत्र एवं UDID कार्ड या UDID नामांकन संख्या होनी चाहिए"
+      }
+    ],
+    "benefits": "Affordable health insurance cover up to ₹1.0 lakh (reimbursement basis) covering OPD, hospitalization, medicines, corrective surgeries, therapies, dental care, and transportation—with no pre-insurance medical tests.",
+    "benefitsHi": "₹1.0 लाख तक का किफायती स्वास्थ्य बीमा कवर (प्रतिपूर्ति आधार पर), जिसमें ओपीडी, अस्पताल में भर्ती, दवाएं, सुधारात्मक सर्जरी, थेरेपी, दंत चिकित्सा और परिवहन शामिल हैं—बिना किसी पूर्व मेडिकल जांच के।",
+    "documents": [
+      "Valid Disability Certificate",
+      "UDID Card or UDID Enrolment Number",
+      "Signed Niramaya application challan"
+    ],
+    "documentsHi": [
+      "वैध दिव्यांगता प्रमाण पत्र",
+      "UDID कार्ड या UDID नामांकन संख्या",
+      "हस्ताक्षरित निरामया आवेदन चालान"
+    ],
+    "documentItems": [
+      {
+        "name": "Valid Disability Certificate",
+        "nameHi": "वैध दिव्यांगता प्रमाण पत्र",
+        "sourceUrl": "https://nationaltrust.nic.in/niramaya/",
+        "supportingText": "valid disability certificate having UDID Card or UDID enrolment .number(with pwd certificate)",
+        "lastCheckedDate": "2026-12-27"
+      },
+      {
+        "name": "UDID Card or UDID Enrolment Number",
+        "nameHi": "UDID कार्ड या UDID नामांकन संख्या",
+        "sourceUrl": "https://nationaltrust.nic.in/niramaya/",
+        "supportingText": "having UDID Card or UDID enrolment .number(with pwd certificate)",
+        "lastCheckedDate": "2026-12-27"
+      },
+      {
+        "name": "Signed Niramaya application challan",
+        "nameHi": "हस्ताक्षरित निरामया आवेदन चालान",
+        "sourceUrl": "https://nationaltrust.nic.in/niramaya/",
+        "supportingText": "Upload Signed Challan (Individual)",
+        "lastCheckedDate": "2026-12-27"
+      }
+    ],
+    "startDate": "Ongoing (open year-round)",
+    "lastDate": "Annual policy renewal window",
+    "deadlineInfo": {
+      "startDate": "Ongoing (open year-round)",
+      "lastDate": "Annual policy renewal window",
+      "sourceUrl": "Not found in official source",
+      "supportingText": "Not found in official source",
+      "lastCheckedDate": null
+    },
+    "corpusStatus": {
+      "readable": true,
+      "lastFetchedAt": "2026-12-27T11:45:00.000Z",
+      "sourceUrl": "https://nationaltrust.nic.in/niramaya/",
+      "contentType": "text/html",
+      "textLength": 4880,
+      "errorType": null,
+      "error": null
+    },
+    "lastVerified": null,
+    "verified": false,
+    "machineTranslatedHi": true
+  },
+  {
+    "slug": "adip-scheme",
+    "name": "ADIP Scheme (Aids & Assistive Devices)",
+    "nameHi": "एडीआईपी योजना (सहायक उपकरण एवं यंत्र)",
+    "category": "PwD",
+    "officialUrl": "https://depwd.gov.in/en/adip/",
+    "portalUrl": "https://depwd.gov.in/en/adip/",
+    "sourceLanguage": "en",
+    "rules": [
+      {
+        "field": "isPersonWithDisability",
+        "condition": "Applicant must be a Person with Disability (PwD)",
+        "operator": "boolean",
+        "value": true,
+        "exceptions": [],
+        "quote": "The ADIP Scheme is in operation since 1981 with the main objective to assist the needy persons with disabilities in procuring durable, sophisticated and scientifically manufactured, modern, standard aids and appliances",
+        "supportingText": "The ADIP Scheme is in operation since 1981 with the main objective to assist the needy persons with disabilities in procuring durable, sophisticated and scientifically manufactured, modern, standard aids and appliances",
+        "sourceUrl": "https://depwd.gov.in/en/adip/",
+        "lastCheckedDate": "2026-12-27",
+        "labelEn": "Applicant must be a Person with Disability (PwD)",
+        "labelHi": "आवेदक दिव्यांगजन (PwD) होना चाहिए"
+      },
+      {
+        "field": "needsAssistiveDevice",
+        "condition": "Needs certified modern aids or assistive devices to improve independent functioning",
+        "operator": "boolean",
+        "value": true,
+        "exceptions": [],
+        "quote": "Assistive devices are given to PwDs with an aim to improve their independent functioning and to arrest the extent of disability and occurrence of secondary disability.",
+        "supportingText": "Assistive devices are given to PwDs with an aim to improve their independent functioning and to arrest the extent of disability and occurrence of secondary disability.",
+        "sourceUrl": "https://depwd.gov.in/en/adip/",
+        "lastCheckedDate": "2026-12-27",
+        "labelEn": "Must require certified aids or assistive devices (e.g., wheelchair, hearing aid, prostheses)",
+        "labelHi": "प्रमाणित सहायक उपकरण (जैसे व्हीलचेयर, श्रवण यंत्र, कृत्रिम अंग) की आवश्यकता होनी चाहिए"
+      }
+    ],
+    "benefits": "Financial assistance for durable, scientifically manufactured, certified aids and assistive devices—plus corrective surgeries where required—through ALIMCO, National Institutes, DDRCs, and NGOs.",
+    "benefitsHi": "ALIMCO, राष्ट्रीय संस्थानों, DDRCs और NGO के माध्यम से टिकाऊ, प्रमाणित सहायक उपकरणों और यंत्रों (तथा आवश्यक होने पर सुधारात्मक सर्जरी) के लिए वित्तीय सहायता।",
+    "documents": [
+      "Disability Certificate / UDID Card",
+      "Income Certificate (confirm on official portal/ARJUN)",
+      "Identity proof (confirm requirement on depwd.gov.in)"
+    ],
+    "documentsHi": [
+      "दिव्यांगता प्रमाण पत्र / UDID कार्ड",
+      "आय प्रमाण पत्र (आधिकारिक पोर्टल/ARJUN पर पुष्टि करें)",
+      "पहचान प्रमाण (depwd.gov.in पर पुष्टि करें)"
+    ],
+    "documentItems": [
+      {
+        "name": "Disability Certificate / UDID Card",
+        "nameHi": "दिव्यांगता प्रमाण पत्र / UDID कार्ड",
+        "sourceUrl": "Not found in official source",
+        "supportingText": "Not found in official source",
+        "lastCheckedDate": null
+      },
+      {
+        "name": "Income Certificate (confirm on official portal/ARJUN)",
+        "nameHi": "आय प्रमाण पत्र (आधिकारिक पोर्टल/ARJUN पर पुष्टि करें)",
+        "sourceUrl": "Not found in official source",
+        "supportingText": "Not found in official source",
+        "lastCheckedDate": null
+      },
+      {
+        "name": "Identity proof (confirm requirement on depwd.gov.in)",
+        "nameHi": "पहचान प्रमाण (depwd.gov.in पर पुष्टि करें)",
+        "sourceUrl": "Not found in official source",
+        "supportingText": "Not found in official source",
+        "lastCheckedDate": null
+      }
+    ],
+    "startDate": "Ongoing (revised w.e.f. 26 Sep 2024)",
+    "lastDate": "Confirm active window on depwd.gov.in",
+    "deadlineInfo": {
+      "startDate": "Ongoing (revised w.e.f. 26 Sep 2024)",
+      "lastDate": "Confirm active window on depwd.gov.in",
+      "sourceUrl": "https://depwd.gov.in/en/adip/",
+      "supportingText": "The Scheme was last revised w.e.f. 26.09.24 and further modified and approved for continuation during the remaining period of the 15th Finance Commission i.e., up to 31.3.2026.",
+      "lastCheckedDate": "2026-12-27"
+    },
+    "corpusStatus": {
+      "readable": true,
+      "lastFetchedAt": "2026-12-27T11:45:00.000Z",
+      "sourceUrl": "https://depwd.gov.in/en/adip/",
+      "contentType": "text/html",
+      "textLength": 4536,
+      "errorType": null,
+      "error": null
+    },
+    "lastVerified": null,
+    "verified": false,
+    "machineTranslatedHi": true
+  },
+  {
+    "slug": "gharaunda-scheme",
+    "name": "Gharaunda Scheme (Lifelong Group Home)",
+    "nameHi": "घरौंदा योजना (आजीवन समूह आवास)",
+    "category": "PwD",
+    "officialUrl": "https://nationaltrust.nic.in/gharaunda/",
+    "portalUrl": "https://nationaltrust.nic.in/gharaunda/",
+    "sourceLanguage": "en",
+    "rules": [
+      {
+        "field": "isNationalTrustActDisability",
+        "condition": "Covered under the National Trust Act",
+        "operator": "boolean",
+        "value": true,
+        "exceptions": [],
+        "quote": "RO should provide lifelong group home facility for all Adult PwDs covered under the National Trust Act with adequate and quality care service with acceptable living standards including provision of basic medical care from professional doctors.",
+        "supportingText": "RO should provide lifelong group home facility for all Adult PwDs covered under the National Trust Act with adequate and quality care service with acceptable living standards including provision of basic medical care from professional doctors.",
+        "sourceUrl": "https://nationaltrust.nic.in/gharaunda/",
+        "lastCheckedDate": "2026-12-27",
+        "labelEn": "Must be a Person with Disability covered under the National Trust Act",
+        "labelHi": "राष्ट्रीय न्यास अधिनियम के अंतर्गत आने वाले दिव्यांगजन होना चाहिए"
+      },
+      {
+        "field": "age",
+        "condition": "Must be an adult (age 18 or older)",
+        "operator": "gte",
+        "value": 18,
+        "exceptions": [],
+        "quote": "RO should provide lifelong group home facility for all Adult PwDs covered under the National Trust Act with adequate and quality care service with acceptable living standards including provision of basic medical care from professional doctors.",
+        "supportingText": "RO should provide lifelong group home facility for all Adult PwDs covered under the National Trust Act with adequate and quality care service with acceptable living standards including provision of basic medical care from professional doctors.",
+        "sourceUrl": "https://nationaltrust.nic.in/gharaunda/",
+        "lastCheckedDate": "2026-12-27",
+        "labelEn": "Applicant must be an adult (18 years or older)",
+        "labelHi": "आवेदक वयस्क (18 वर्ष या अधिक) होना चाहिए"
+      }
+    ],
+    "benefits": "Lifelong shelter and quality group-home care with basic medical care from doctors, vocational/pre-vocational activities, and training support (batch size 20 PwDs, 1:1 ratio for LIG/BPL and above LIG).",
+    "benefitsHi": "राष्ट्रीय न्यास अधिनियम के अंतर्गत वयस्क दिव्यांगजन के लिए आजीवन समूह आवास, बुनियादी चिकित्सा देखभाल, और व्यावसायिक/पूर्व-व्यावसायिक प्रशिक्षण सहायता।",
+    "documents": [
+      "Valid Disability Certificate (National Trust Act category)",
+      "Age proof (confirming adult 18+ status)",
+      "Income/BPL/LIG status proof (if applying under LIG/BPL quota)"
+    ],
+    "documentsHi": [
+      "वैध दिव्यांगता प्रमाण पत्र (राष्ट्रीय न्यास अधिनियम श्रेणी)",
+      "आयु प्रमाण (18+ वयस्क स्थिति)",
+      "आय / BPL / LIG प्रमाण (यदि LIG/BPL कोटे के लिए आवेदन हो)"
+    ],
+    "documentItems": [
+      {
+        "name": "Valid Disability Certificate (National Trust Act category)",
+        "nameHi": "वैध दिव्यांगता प्रमाण पत्र (राष्ट्रीय न्यास अधिनियम श्रेणी)",
+        "sourceUrl": "Not found in official source",
+        "supportingText": "Not found in official source",
+        "lastCheckedDate": null
+      },
+      {
+        "name": "Age proof (confirming adult 18+ status)",
+        "nameHi": "आयु प्रमाण (18+ वयस्क स्थिति)",
+        "sourceUrl": "Not found in official source",
+        "supportingText": "Not found in official source",
+        "lastCheckedDate": null
+      },
+      {
+        "name": "Income/BPL/LIG status proof (if applying under LIG/BPL quota)",
+        "nameHi": "आय / BPL / LIG प्रमाण (यदि LIG/BPL कोटे के लिए आवेदन हो)",
+        "sourceUrl": "Not found in official source",
+        "supportingText": "Not found in official source",
+        "lastCheckedDate": null
+      }
+    ],
+    "startDate": "Ongoing (open year-round)",
+    "lastDate": "Subject to Gharaunda centre capacity",
+    "deadlineInfo": {
+      "startDate": "Ongoing (open year-round)",
+      "lastDate": "Subject to Gharaunda centre capacity",
+      "sourceUrl": "Not found in official source",
+      "supportingText": "Not found in official source",
+      "lastCheckedDate": null
+    },
+    "corpusStatus": {
+      "readable": true,
+      "lastFetchedAt": "2026-12-27T11:45:00.000Z",
+      "sourceUrl": "https://nationaltrust.nic.in/gharaunda/",
+      "contentType": "text/html",
+      "textLength": 3782,
+      "errorType": null,
+      "error": null
+    },
+    "lastVerified": null,
+    "verified": false,
+    "machineTranslatedHi": true
+  },
+  {
+    "slug": "samarth-scheme",
+    "name": "Samarth Scheme (Respite & Group Home Care)",
+    "nameHi": "समर्थ योजना (राहत एवं समूह आवास देखभाल)",
+    "category": "PwD",
+    "officialUrl": "https://nationaltrust.nic.in/samarth/",
+    "portalUrl": "https://nationaltrust.nic.in/samarth/",
+    "sourceLanguage": "en",
+    "rules": [
+      {
+        "field": "isPersonWithDisability",
+        "condition": "Applicant must be a Person with Disability (PwD)",
+        "operator": "boolean",
+        "value": true,
+        "exceptions": [],
+        "quote": "Respite home for orphans or abandoned, families in crisis and also for Persons with Disabilities (PwD) from BPL & LIG families including destitute",
+        "supportingText": "Respite home for orphans or abandoned, families in crisis and also for Persons with Disabilities (PwD) from BPL & LIG families including destitute",
+        "sourceUrl": "https://nationaltrust.nic.in/samarth/",
+        "lastCheckedDate": "2026-12-27",
+        "labelEn": "Must be a Person with Disability (PwD)",
+        "labelHi": "आवेदक दिव्यांगजन (PwD) होना चाहिए"
+      },
+      {
+        "field": "needsRespiteOrResidentialCare",
+        "condition": "Requires respite or residential group-home care (orphans, families in crisis, BPL/LIG or destitute PwD)",
+        "operator": "boolean",
+        "value": true,
+        "exceptions": [],
+        "quote": "This scheme aims at setting up Samarth Centres for providing respite and residential care of the specified categories of Persons with Disability (PwD).",
+        "supportingText": "This scheme aims at setting up Samarth Centres for providing respite and residential care of the specified categories of Persons with Disability (PwD).",
+        "sourceUrl": "https://nationaltrust.nic.in/samarth/",
+        "lastCheckedDate": "2026-12-27",
+        "labelEn": "Must need respite or residential group-home care at a Samarth Centre",
+        "labelHi": "समर्थ केंद्र में राहत या आवासीय समूह आवास देखभाल की आवश्यकता होनी चाहिए"
+      }
+    ],
+    "benefits": "Respite and residential group-home care for PwDs of all age groups with adequate living standards and basic medical care from doctors (batch size 30 PwDs; covers BPL/LIG and non-LIG paid seats).",
+    "benefitsHi": "सभी आयु वर्ग के दिव्यांगजन के लिए राहत एवं आवासीय समूह आवास देखभाल और डॉक्टरों द्वारा बुनियादी चिकित्सा सुविधा।",
+    "documents": [
+      "Valid Disability Certificate / UDID Card",
+      "BPL / LIG or family income proof (if applying under subsidized seats)"
+    ],
+    "documentsHi": [
+      "वैध दिव्यांगता प्रमाण पत्र / UDID कार्ड",
+      "BPL / LIG या पारिवारिक आय प्रमाण (सब्सिडी सीटों के लिए)"
+    ],
+    "documentItems": [
+      {
+        "name": "Valid Disability Certificate / UDID Card",
+        "nameHi": "वैध दिव्यांगता प्रमाण पत्र / UDID कार्ड",
+        "sourceUrl": "Not found in official source",
+        "supportingText": "Not found in official source",
+        "lastCheckedDate": null
+      },
+      {
+        "name": "BPL / LIG or family income proof (if applying under subsidized seats)",
+        "nameHi": "BPL / LIG या पारिवारिक आय प्रमाण (सब्सिडी सीटों के लिए)",
+        "sourceUrl": "Not found in official source",
+        "supportingText": "Not found in official source",
+        "lastCheckedDate": null
+      }
+    ],
+    "startDate": "Ongoing (open year-round)",
+    "lastDate": "Subject to Samarth centre capacity",
+    "deadlineInfo": {
+      "startDate": "Ongoing (open year-round)",
+      "lastDate": "Subject to Samarth centre capacity",
+      "sourceUrl": "Not found in official source",
+      "supportingText": "Not found in official source",
+      "lastCheckedDate": null
+    },
+    "corpusStatus": {
+      "readable": true,
+      "lastFetchedAt": "2026-12-27T11:45:00.000Z",
+      "sourceUrl": "https://nationaltrust.nic.in/samarth/",
+      "contentType": "text/html",
+      "textLength": 4123,
+      "errorType": null,
+      "error": null
+    },
+    "lastVerified": null,
+    "verified": false,
+    "machineTranslatedHi": true
+  }
+]

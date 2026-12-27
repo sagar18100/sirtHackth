@@ -4,12 +4,14 @@ const KEYWORD_SYNONYMS = {
   student: ['scholarship', 'class', 'school', 'college', 'degree', 'diploma', 'aicte', 'education', 'loan', 'nirf', 'nmmss', 'pragati', 'saksham', 'vidyalaxmi'],
   farmer: ['farmer', 'farming', 'crop', 'land', 'hectare', 'kisan', 'agriculture', 'solar', 'pump', 'pension', 'pm-kisan', 'pm-kmy', 'kusum', 'aif'],
   women: ['woman', 'women', 'female', 'girl', 'mother', 'pregnant', 'lactating', 'lpg', 'ujjwala', 'sukanya', 'maternity', 'entrepreneur', 'pmmvy', 'stand-up'],
+  pwd: ['disability', 'disabled', 'pwd', 'divyang', 'divyangjan', 'wheelchair', 'hearing', 'assistive', 'adip', 'niramaya', 'gharaunda', 'samarth', 'autism', 'cerebral'],
 };
 
 const CATEGORY_HINTS = [
   { category: 'Students', terms: ['student', 'scholarship', 'class', 'school', 'college', 'degree', 'diploma', 'study', 'studying', 'education', 'छात्र', 'छात्रवृत्ति', 'स्कूल', 'कक्षा'] },
   { category: 'Farmers', terms: ['farmer', 'farming', 'kisan', 'crop', 'land', 'hectare', 'agriculture', 'solar', 'pump', 'किसान', 'खेती', 'भूमि', 'फसल', 'सौर'] },
   { category: 'Women', terms: ['woman', 'women', 'girl', 'female', 'daughter', 'mother', 'pregnant', 'lpg', 'gas', 'maternity', 'business', 'entrepreneur', 'महिला', 'बालिका', 'गर्भवती', 'उज्ज्वला', 'मातृत्व'] },
+  { category: 'PwD', terms: ['pwd', 'disability', 'disabled', 'divyang', 'divyangjan', 'wheelchair', 'adip', 'niramaya', 'gharaunda', 'samarth', 'autism', 'cerebral', 'दिव्यांग', 'व्हीलचेयर', 'निरामया'] },
 ];
 
 /**
@@ -54,7 +56,10 @@ export function extractDiscoveryHints(query = '') {
   }
   if (/\b(solar|pump|सौर)\b/i.test(low)) hints.wantsSolarPumpOrGridSolarPlant = true;
   if (/\b(pregnant|lactating|maternity|गर्भवती)\b/i.test(low)) hints.isPregnantOrLactatingMother = true;
-  if (/\b(disabled|differently abled|divyang|दिव्यांग)\b/i.test(low)) hints.isDifferentlyAbled = true;
+  if (/\b(disabled|differently abled|divyang|pwd|दिव्यांग)\b/i.test(low)) {
+    hints.isDifferentlyAbled = true;
+    hints.isPersonWithDisability = true;
+  }
   if (/\b(lpg|gas|cylinder|ujjwala|उज्ज्वला)\b/i.test(low)) hints.hasExistingLpgInHousehold = false;
 
   return hints;

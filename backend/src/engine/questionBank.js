@@ -256,6 +256,36 @@ export const QUESTION_BANK = {
     promptEn: 'Is your current residing address different from the address on your Aadhaar?',
     promptHi: 'क्या आपका वर्तमान निवास पता आपके आधार कार्ड के पते से भिन्न है?',
   },
+  isNationalTrustActDisability: {
+    field: 'isNationalTrustActDisability',
+    type: 'boolean',
+    promptEn: 'Is the applicant covered under the National Trust Act (Autism, Cerebral Palsy, Intellectual Disability, or Multiple Disabilities)?',
+    promptHi: 'क्या आवेदक राष्ट्रीय न्यास अधिनियम (ऑटिज्म, सेरेब्रल पाल्सी, बौद्धिक दिव्यांगता या बहु-दिव्यांगता) के अंतर्गत आता है?',
+  },
+  hasValidDisabilityCertificateOrUdid: {
+    field: 'hasValidDisabilityCertificateOrUdid',
+    type: 'boolean',
+    promptEn: 'Does the applicant hold a valid disability certificate with a UDID Card or UDID enrolment number?',
+    promptHi: 'क्या आवेदक के पास वैध दिव्यांगता प्रमाण पत्र और UDID कार्ड या UDID नामांकन संख्या है?',
+  },
+  isPersonWithDisability: {
+    field: 'isPersonWithDisability',
+    type: 'boolean',
+    promptEn: 'Is the applicant a Person with Disability (PwD)?',
+    promptHi: 'क्या आवेदक दिव्यांगजन (PwD) हैं?',
+  },
+  needsAssistiveDevice: {
+    field: 'needsAssistiveDevice',
+    type: 'boolean',
+    promptEn: 'Does the applicant require certified aids or assistive devices (e.g., wheelchair, hearing aid, prostheses)?',
+    promptHi: 'क्या आवेदक को प्रमाणित सहायक उपकरण (जैसे व्हीलचेयर, श्रवण यंत्र, कृत्रिम अंग) की आवश्यकता है?',
+  },
+  needsRespiteOrResidentialCare: {
+    field: 'needsRespiteOrResidentialCare',
+    type: 'boolean',
+    promptEn: 'Does the applicant need respite or residential group-home care at a Samarth Centre?',
+    promptHi: 'क्या आवेदक को समर्थ केंद्र में राहत या आवासीय समूह आवास देखभाल की आवश्यकता है?',
+  },
 };
 
 function buildFallbackQuestion(rule) {

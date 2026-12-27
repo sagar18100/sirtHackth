@@ -11,7 +11,7 @@ const seedsDir = path.join(backendRoot, 'seeds');
 const corpusDir = path.join(backendRoot, 'corpus');
 const snapshotsDir = path.join(corpusDir, 'snapshots');
 
-const SEED_FILES = ['students.json', 'farmers.json', 'women.json'];
+const SEED_FILES = ['students.json', 'farmers.json', 'women.json', 'pwd.json'];
 
 function normForMatch(text) {
   return normalizeWhitespace(text)

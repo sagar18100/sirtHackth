@@ -12,7 +12,7 @@ const backendRoot = path.resolve(__dirname, '..');
 
 dotenv.config({ path: path.join(backendRoot, '.env') });
 
-const SEED_FILES = ['students.json', 'farmers.json', 'women.json'];
+const SEED_FILES = ['students.json', 'farmers.json', 'women.json', 'pwd.json'];
 
 async function runSeed() {
   const allSchemes = [];

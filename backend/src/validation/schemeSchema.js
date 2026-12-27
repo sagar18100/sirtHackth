@@ -2,7 +2,7 @@ import { z } from 'zod';
 
 export const NOT_FOUND_OFFICIAL = 'Not found in official source';
 
-export const ALLOWED_CATEGORIES = ['Students', 'Farmers', 'Women'];
+export const ALLOWED_CATEGORIES = ['Students', 'Farmers', 'Women', 'PwD'];
 
 export const ALLOWED_OPERATORS = [
   'eq',

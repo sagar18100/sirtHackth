@@ -13,6 +13,7 @@ const SEED_FILES = [
   { file: 'students.json', category: 'Students' },
   { file: 'farmers.json', category: 'Farmers' },
   { file: 'women.json', category: 'Women' },
+  { file: 'pwd.json', category: 'PwD' },
 ];
 
 describe('Seed JSON files & Safety Constraints', () => {

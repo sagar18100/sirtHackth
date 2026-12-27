@@ -162,7 +162,7 @@ async function main() {
     'stand-up-india-women': [{ url: 'https://www.standupmitra.in', text: standupText }],
   };
 
-  const SEED_FILES = ['students.json', 'farmers.json', 'women.json'];
+  const SEED_FILES = ['students.json', 'farmers.json', 'women.json', 'pwd.json'];
   let totalDocs = 0;
   let citedDocs = 0;
   let citedDeadlines = 0;

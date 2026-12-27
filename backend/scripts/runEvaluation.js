@@ -15,7 +15,7 @@ dotenv.config({ path: path.join(backendRoot, '.env') });
 
 const isLiveMode = process.argv.includes('--live');
 
-const allSchemes = ['students.json', 'farmers.json', 'women.json'].flatMap((f) =>
+const allSchemes = ['students.json', 'farmers.json', 'women.json', 'pwd.json'].flatMap((f) =>
   JSON.parse(fs.readFileSync(path.join(seedsDir, f), 'utf-8'))
 );
 
