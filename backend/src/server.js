@@ -8,6 +8,7 @@ import schemesRouter from './routes/schemes.js';
 import voiceRouter from './routes/voice.js';
 import evaluationRouter from './routes/evaluation.js';
 import agentRouter from './routes/agent.js';
+import ocrRouter from './routes/ocr.js';
 import { createRateLimiter } from './middleware/rateLimiter.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -33,6 +34,11 @@ export function createApp() {
     max: Number(process.env.RATE_LIMIT_CHECK_MAX) || 25,
     message: 'Too many scheme check requests. Please wait a minute and try again.',
   });
+  const ocrLimiter = createRateLimiter({
+    windowMs: 60_000,
+    max: Number(process.env.RATE_LIMIT_OCR_MAX) || 10,
+    message: 'Too many document OCR requests. Please wait a minute and try again.',
+  });
 
   const rawOrigins = process.env.CORS_ORIGIN || '*';
   const corsOrigin =
@@ -52,6 +58,7 @@ export function createApp() {
   app.use('/api/voice-assistant', voiceLimiter, voiceRouter);
   app.use('/api/evaluation', evaluationRouter);
   app.use('/api/agent', aiAgentLimiter, agentRouter);
+  app.use('/api/ocr', ocrLimiter, ocrRouter);
 
   app.use((err, _req, res, _next) => {
     console.error('Unhandled backend error:', err.message);
