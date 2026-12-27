@@ -1,97 +1,123 @@
 # Scheme Discovery and Application Planning Agent
 
-> **Problem Statement:** `TODO: Add official Problem Statement ID & Title, or "Open Innovation – Scheme Discovery and Application Planning Agent"`  
-> **Event:** HyperLearningTech Winter Hackathon '26 (26–27 December 2026)
+> **Problem Statement:** `Open Innovation – Scheme Discovery and Application Planning Agent` *(replace with exact Problem Statement ID & Title if submitted under one of the 55 listed statements)*  
+> **Event:** HyperLearningTech Winter Hackathon '26 (26–27 December 2026)  
+> **Live App (Vercel):** https://sirt-hackth.vercel.app  
+> **Backend API Health (Render):** https://sirthackth.onrender.com/api/health
+
+---
 
 ## 1. Problem Statement
 
-Citizens frequently miss out on government benefits or waste hours on incorrect portals because:
+Citizens frequently miss out on government welfare benefits or waste hours on incorrect portals because:
 
-- Eligibility criteria, required documents, and deadlines are scattered across multiple government websites and PDFs.
+- Eligibility criteria, required documents, exceptions, and deadlines are scattered across multiple government websites and PDFs.
 - Generic AI chatbots often hallucinate rules or give outdated eligibility advice.
 - Language barriers and complex forms make it difficult for everyday users to understand what applies to them.
 
 ## 2. Proposed Solution
 
-We are building the **Scheme Discovery and Application Planning Agent** — a bounded, verifiable AI Agent that separates AI perception/extraction from deterministic decision-making. Instead of letting an LLM guess eligibility from memory, the agent orchestrates live web/PDF reading, verbatim quote verification, minimal user questioning, and deterministic JavaScript rule evaluation — without ever collecting sensitive IDs or auto-submitting applications.
+We built the **Scheme Discovery and Application Planning Agent** — a bounded, citation-backed AI Agent that combines **Gemini 3.5 tool-calling orchestration** with **verified official rule evaluation** and **privacy-first guardrails**. Instead of letting an LLM guess eligibility from memory, the agent fetches official `.gov.in` / `.nic.in` sources, verifies supporting quotes verbatim, asks adaptive free-text questions one at a time, checks official exceptions before ruling anyone out, and produces a printable/downloadable checklist that requires human approval — **without collecting Aadhaar, PAN, or bank numbers, and without ever auto-submitting applications**.
 
 ## 3. Agent Orchestration: How the AI Agent Works
 
-Unlike a traditional website or an unconstrained chatbot, the system runs a 7-step guarded agent loop for every user request:
-
 ```text
-[1. Intent / Trigger]
-   User picks a scheme OR speaks in EN/HI via "AI Voice Chat"
+[1. Entry / Trigger]
+   Sign In / Sign Up / Continue as Guest
+   User discovers schemes via AI Agent prompt, 4 category grids, OR EN/HI "AI Voice Chat"
          │
          ▼
-[2. Perception — Live Official Portal Fetch (<= 10s)]
-   Agent fetches live .gov.in HTML/PDF (fetch + cheerio / pdf-parse)
-   Gate check: Fails if timeout >10s OR missing scheme name / eligibility section
-         │
-    ┌────┴────────────────────────────────────────┐
-    │ (Fetch OK)                                  │ (Fetch / Gate Failed)
-    ▼                                             ▼
-[3. AI Reasoning & Extraction]             [Safe Fallback Path]
-   Gemini (@google/genai) extracts rules     Uses saved MongoDB record & warns:
-   + exact verbatim quotes from page text    "Live check failed. Based on <date|Unverified>"
-   (Page text treated strictly as data)
+[2. Perception — Live Official Source Fetch (<= 10s)]
+   Fetches live .gov.in / .nic.in HTML or PDF (fetch + cheerio / pdf-parse)
+   Gate check: falls back cleanly with timestamp warning if unreadable or timed out
          │
          ▼
-[4. Grounding & Rule-Diff Guardrail]
-   • Code verifies every quote exists verbatim on the fetched page
-   • Ungrounded rules rejected -> marked "Could not check"
-   • Live rules compared with MongoDB record -> shows both if changed (never guesses)
+[3. Gemini 3.5 Tool-Calling Orchestrator (max 6 bounded steps)]
+   Safe read-only tools with live Agent Tool Trace shown in UI:
+     • search_matching_schemes       • get_scheme_corpus
+     • evaluate_eligibility_rules    • suggest_alternative_schemes
+     • build_personalized_checklist
          │
          ▼
-[5. Targeted Information Gathering]
-   Agent asks ONLY missing questions needed by this scheme's rules
-   (Never asks twice; strictly blocks Aadhaar, PAN, or bank numbers)
+[4. Adaptive Free-Text Interview & Exception Guardrail]
+   • Extracts structured facts from typed answers (handles "I don't know" safely)
+   • Never repeats already-given facts; checks official exceptions (e.g., SC/ST relaxation, twins/triplets)
+   • Stops early when definitively Not Eligible and recommends alternative schemes
+   • Hides verdict & rule thresholds until the interview completes (unbiased intake)
          │
          ▼
-[6. Deterministic Decision Engine (No AI)]
-   Plain JavaScript evaluates user answers against rules:
-   -> Eligible / Not eligible / Need more information
+[5. Three Grounded Outcomes + Verbatim Citations]
+   Eligible  |  Not Eligible (failed rule)  |  Cannot Determine (exact missing info)
+   Every rule displays clickable Official URL, exact quote, and last-checked date
          │
          ▼
-[7. Planning & Human-in-the-Loop Handoff]
-   Generates cited personalised checklist + dates + official source link
-   User reviews & approves checklist -> unlocks Official Portal button (never auto-submits)
+[6. Optional Privacy-First OCR Pre-Check & Human-Approved Checklist]
+   • Optional in-memory OCR (JPG/PNG/WEBP/PDF <= 4 MB, blocks Aadhaar/PAN/bank docs)
+   • Real-time field matching: Document vs. Your Answer vs. Official Rule
+   • Completion progress bar, status badges, Download .txt & Print / Save as PDF
+   • Locked portal button until user explicitly checks Approve & Finalize (never auto-submits)
 ```
 
 ## 4. Implemented Features
 
-- **Bilingual UI (English & Hindi):** Powered by `i18next` / `react-i18next` (`frontend/src/i18n/en.json`, `hi.json`) with light/dark mode support.
-- **Category-based Scheme Discovery:** Curated schemes across **Farmers**, **Students**, and **Women** (`backend/seeds/`).
-- **Live Portal Fetching & Extraction:** Fetches official `.gov.in` HTML/PDF pages (`cheerio`, `pdf-parse`) and extracts structured rules with verbatim quotes via Gemini (`@google/genai`).
-- **Grounding & Rule Comparison Guardrail:** Verifies extracted quotes exist verbatim on the source page and compares live rules against the saved MongoDB record.
-- **Deterministic Eligibility Evaluator:** Pure JavaScript rule evaluation (`backend/src/engine/`) with targeted follow-up questioning and PII blocking (no Aadhaar, PAN, or bank numbers).
-- **Voice Assistant ("AI Voice Chat"):** Accepts English/Hindi text or audio input via `/api/voice-assistant` and reads live official pages (with snapshot/catalog fallback).
-- **Personalised Checklist & Safe Handoff:** Produces a cited checklist with official source links for human review before opening the official portal.
-- **Automated Unit Tests:** Vitest test suite covering profiles, rule comparison, seed data validation, live fetching, AI extraction, and voice assistant logic.
+- **Entry Gate, Auth & Guest Mode:**
+  - First-visit choice between **Sign In**, **Sign Up**, and **Continue as Guest**.
+  - **Guest Mode:** Full scheme discovery, eligibility checks, and in-memory OCR work locally with no account required (hamburger menu stays hidden).
+  - **Signed-In Accounts:** Top-left slide-out menu (`☰`) unlocks cloud-backed **Saved Checklists** and **Past Eval Reports** (stored in MongoDB Atlas), plus **Forgot Password / Reset Password** email flow (Gmail SMTP over TLS + Resend HTTPS support).
+- **4 Active Categories — 16 Official Schemes:**
+  - **Students (4):** NMMSS Scholarship, AICTE Pragati Scholarship, Saksham Scholarship, PM Vidyalaxmi
+  - **Farmers (4):** PM-KISAN, PM-KMY, Agriculture Infrastructure Fund (AIF), PM-KUSUM
+  - **Women (4):** PM Ujjwala Yojana (PMUY), Stand-Up India, Sukanya Samriddhi Yojana (SSY), PM Matru Vandana Yojana (PMMVY)
+  - **Persons with Disabilities — PwD (4):** Niramaya Health Insurance, ADIP Scheme, Gharaunda Scheme, Samarth Scheme
+- **Cross-Scheme AI Agent Discovery:** Describe your situation once in English or Hindi; Gemini calls bounded read-only tools and displays the live **Agent Tool Trace**.
+- **Adaptive Eligibility Interview:** Free-text Q&A (plus quick chips & `"I don't know"` option), optional Quick Form toggle, exception checking, early stop on `Not Eligible`, and automatic alternative scheme suggestions.
+- **Unbiased Intake:** Verdict, missing fields, decision reasons, and citations stay hidden until the interview finishes so users cannot tailor answers.
+- **Optional Privacy-First Document OCR:** In-memory Gemini Vision pre-check (`<= 4 MB`, zero disk/DB storage) with sensitive ID blocking and **Real-Time Field Matching Feedback** (`Matched` / `Mismatch` / `Missing in Doc`).
+- **AI Voice Chat (EN/HI):** Two-way hands-free voice assistant reading **live official pages** (with saved official snapshot and catalog fallback) and showing a source-mode badge.
+- **Personalized Checklist & Exports:** Per-item status badges (`Verified (OCR)`, `Done`, `Pending`), completion progress bar, category tags, conditional document filtering, **Copy**, **Download `.txt`**, **Print / Save as PDF**, and mandatory **Approve & Finalize** gate.
+- **Privacy-Safe Persistence:** `localStorage` caches non-PII eligibility facts and checklist progress across refreshes (strictly blocking Aadhaar, PAN, bank, phone, address, name, email).
+- **5-Profile Judge Evaluation Report:** Built-in **Eval Report** page displaying deterministic + **live Gemini 3.5 tool-calling** runs across 5 fictional profiles.
+- **Bilingual UI, Theme & Visual Polish:** Complete English / Hindi (`i18next`) localization, light/dark mode, myScheme.gov.in-inspired civic emerald theme, and 4 bespoke beneficiary cover photos (`Students`, `Farmers`, `Women`, `PwD`).
+- **Abuse Protection:** Per-IP rate limiting on `/api/agent`, `/api/voice-assistant`, `/api/ocr`, `/api/auth`, `/api/schemes/:slug/check`, and `/api/schemes/:slug/adaptive-turn`.
 
-## 5. Project Structure
+## 5. Verified Quality Metrics
+
+| Check | Result |
+|---|---|
+| Backend unit tests (`npm test`, Vitest) | **12/12 test files, 56/56 tests passed** |
+| Deterministic 5-profile eval (`node scripts/runEvaluation.js`) | **5/5 passed** (3 Eligible, 1 Not Eligible early stop, 1 Cannot Determine) |
+| Live Gemini 3.5 tool-calling eval (`node scripts/runEvaluation.js --live`) | **5/5 passed** (5/5 used live Gemini, 3 tools each, avg ~5.7s) |
+| Live OCR synthetic PDF check (Valid / Over-limit / Aadhaar block) | **3/3 passed** (`Ready`, `Needs Attention`, `Blocked (Sensitive ID)`) |
+| Official corpus snapshots (initial 12 schemes + secondary portals) | **12/12 primary URLs readable**, **37/37 rule quotes verbatim**; **27/57 doc citations** & **4/12 deadline citations** verbatim (gaps honestly marked `"Not found in official source"`) |
+| Frontend production build (`npm run build`, Vite) | **Passed cleanly** (deployed live on Vercel) |
+
+## 6. Project Structure
 
 ```text
 winterhackathon/
 ├── backend/
-│   ├── scripts/        # Seed and manual verification scripts
-│   ├── seeds/          # Seed JSON datasets (farmers, students, women)
+│   ├── corpus/         # Official page snapshots & readability report
+│   ├── eval/           # 5 fictional eval profiles, deterministic & live reports
+│   ├── scripts/        # fetchCorpus, enrichCorpusCitations, seed, markVerified, runEvaluation
+│   ├── seeds/          # students.json, farmers.json, women.json, pwd.json (16 schemes)
 │   ├── src/
 │   │   ├── config/     # MongoDB connection
-│   │   ├── engine/     # Deterministic evaluator, question bank, comparator, checklist builder
-│   │   ├── models/     # Mongoose Scheme model
-│   │   ├── routes/     # Express API routes (schemes, voice)
-│   │   ├── services/   # Live fetcher, AI extractor, scheme check, voice assistant
-│   │   ├── validation/ # Zod schemas and PII field guards
+│   │   ├── engine/     # Evaluator (exceptions + Cannot Determine), questionBank, ruleComparator, checklistBuilder, schemeMatcher
+│   │   ├── middleware/ # Auth (scrypt + HMAC-SHA256) & per-IP rateLimiter
+│   │   ├── models/     # Scheme, User, SavedChecklist, SavedEvalReport
+│   │   ├── routes/     # schemes, voice, agent, ocr, evaluation, auth, userData
+│   │   ├── services/   # liveFetcher, aiExtractor, schemeCheckService, adaptiveAgent, agentOrchestrator, voiceAssistant, documentOcr, mailer
+│   │   ├── validation/ # Zod schemas & PII field guards
 │   │   └── server.js   # Express entry point
-│   └── tests/          # Vitest unit tests
+│   └── tests/          # 12 Vitest test files (56 tests)
 ├── frontend/
-│   ├── scripts/        # Single-file HTML merge & offline bridge utilities
+│   ├── public/images/  # Beneficiary photos (students, farmers, women, pwd)
 │   ├── src/
-│   │   ├── api/        # Backend API client
-│   │   ├── components/ # React UI components
-│   │   ├── i18n/       # English and Hindi translations
-│   │   ├── styles/     # Application styles
+│   │   ├── api/        # REST client with bearer-token support
+│   │   ├── components/ # CategoryGrid, SchemeList, SchemeChecker, AgentDiscoveryBox, AgentToolTrace, DocumentOcrPanel, YourSiriPopup, EvaluationReport, AccountDrawer, AuthModal, TopBar, FooterInfoBox
+│   │   ├── i18n/       # Complete English (en.json) & Hindi (hi.json) translations
+│   │   ├── styles/     # Responsive light/dark & print CSS (app.css)
+│   │   ├── utils/      # beneficiaryImages.js, userProfileStorage.js
 │   │   ├── App.jsx
 │   │   └── main.jsx
 │   ├── index.html
@@ -100,35 +126,31 @@ winterhackathon/
 └── README.md
 ```
 
-## 6. Setup & Run Instructions
+## 7. Local Setup & Run Instructions
 
 ### Prerequisites
 - Node.js 18+
-- MongoDB Atlas (or local MongoDB instance)
-- Gemini API key (optional for running unit tests; required for live AI extraction and audio/voice features)
+- MongoDB Atlas (or local MongoDB)
+- Gemini API key (for live AI extraction, tool-calling, OCR, and voice)
 
 ### Backend Setup
 
 ```bash
 cd backend
 npm install
-cp .env.example .env   # Fill in MONGODB_URI and GEMINI_API_KEY (default PORT=5001)
-npm run seed           # Seed scheme records into MongoDB (records start unverified)
-npm run dev            # Starts API at http://localhost:5001
+cp .env.example .env   # Fill MONGODB_URI, GEMINI_API_KEY, AUTH_JWT_SECRET, optional SMTP/RESEND keys
+npm run seed           # Seed all 16 schemes across Students, Farmers, Women, PwD
+npm start              # Runs API at http://localhost:5001
 ```
 
-To run backend unit tests:
-
+Useful scripts:
 ```bash
-cd backend
-npm test
-```
-
-To manually mark a reviewed scheme as verified in MongoDB:
-
-```bash
-cd backend
-npm run mark-verified -- <scheme-slug>
+npm test                                 # Run all 12 test files (56 tests)
+node scripts/fetchCorpus.js              # Re-fetch official URLs & update corpus report
+node scripts/enrichCorpusCitations.js    # Match verbatim doc/deadline quotes
+node scripts/runEvaluation.js            # Run deterministic 5-profile eval
+node scripts/runEvaluation.js --live     # Run live Gemini 3.5 tool-calling eval
+npm run mark-verified -- <scheme-slug>   # Mark manually reviewed scheme as verified
 ```
 
 ### Frontend Setup
@@ -136,33 +158,31 @@ npm run mark-verified -- <scheme-slug>
 ```bash
 cd frontend
 npm install
-npm run dev            # Starts Vite dev server at http://localhost:5173 (proxies /api -> :5001)
+npm run dev            # Runs Vite dev server at http://localhost:5173 (proxies /api -> :5001)
+npm run build          # Production build to dist/
 ```
 
-For production builds:
+## 8. Deployment Summary (Vercel + Render)
 
-```bash
-cd frontend
-npm run build
-```
+- **Backend (Render Web Service):** Root `backend`, Build `npm install`, Start `npm start`, Health Check `/api/health`. Environment vars: `MONGODB_URI`, `GEMINI_API_KEY`, `GEMINI_MODEL`, `AUTH_JWT_SECRET`, `CORS_ORIGIN=https://sirt-hackth.vercel.app`, `APP_URL=https://sirt-hackth.vercel.app`, and email keys (`RESEND_API_KEY` + `EMAIL_FROM` recommended on Render Free tier, or `SMTP_*`).
+- **Frontend (Vercel Vite Project):** Root `frontend`, Build `npm run build`, Output `dist`. Environment var: `VITE_API_BASE_URL=https://sirthackth.onrender.com`.
 
-Set `VITE_API_BASE_URL` in `frontend/.env` when deploying the frontend separately from the backend.
+## 9. Seed Data, Simulated Data & Verification Notice
 
-## 7. Seed Data & Verification Note
+- Scheme seed files reference real `.gov.in` / `.nic.in` sources and start with `verified: false` and `lastVerified: null` until manually reviewed.
+- All 5 evaluation profiles in `backend/eval/profiles.json` are **fictional test profiles** with zero real personal data and remain flagged `verifiedAgainstOfficial: false` for owner review.
+- Any document or deadline detail not found verbatim in the fetched official snapshots is explicitly labeled **`"Not found in official source"`**.
 
-- Seed datasets in `backend/seeds/` (`farmers.json`, `students.json`, `women.json`) store baseline scheme metadata, rules, quotes, and official portal URLs referencing public government sources (e.g., `gov.in` / `pib.gov.in`).
-- `npm run seed` intentionally enforces `verified: false` and `lastVerified: null` until a record is manually reviewed (`npm run mark-verified -- <slug>`).
-- When a live portal fetch fails or times out, the app falls back to the stored MongoDB record and clearly flags the result as unverified or based on the last verified date.
+## 10. AI & External Contributions Disclosure (Rule 10)
 
-## 8. AI & External Contributions Disclosure
+- **Runtime AI API:** Google Gemini (`@google/genai`, `gemini-3.5-flash-lite`) is used for structured rule/quote extraction, adaptive free-text intake, tool-calling orchestration, live-page voice Q&A, and optional in-memory OCR pre-checks. Final eligibility verdicts are evaluated strictly by rule-checking code (`evaluator.js`).
+- **Development AI Assistance:** Built with assistance from AI coding tools (Antigravity / Gemini) for architecture upgrades, debugging, test authoring, corpus citation verification, UI polish, and bespoke royalty-free beneficiary photo generation.
+- **Open-Source Packages:** Express, Mongoose, Zod, Cheerio, `pdf-parse`, `dotenv`, `cors`, `@google/genai`, Vitest, React 19, Vite, `i18next`, `react-i18next`.
 
-- **Runtime AI API:** Uses Google Gemini via `@google/genai` solely for structured rule/quote extraction from fetched portal text and for voice assistant query understanding. Final eligibility decisions are made deterministically in JavaScript.
-- **Development AI Assistance:** `TODO: List the AI coding tools used during development (e.g., ChatGPT, Gemini, Copilot, Antigravity) and briefly describe how they assisted.`
-- **Open-Source Packages:** Express, Mongoose, Zod, Cheerio, `pdf-parse`, `@google/genai`, Vitest, React, Vite, `i18next`, `react-i18next`.
+## 11. Known Limitations
 
-## 9. Known Limitations
-
-- Some `.gov.in` portals block automated server requests, require JavaScript rendering, or time out beyond the 10-second live-check limit, triggering the saved-record fallback warning.
-- Live AI rule extraction depends on `GEMINI_API_KEY` availability and quota.
-- Seeded scheme records start unverified until checked against live official sources; eligibility rules and deadlines can change and should always be confirmed on the official portal.
-- The application never collects sensitive IDs (Aadhaar, PAN, bank account numbers) and never auto-submits applications—users must complete submission directly on the official portal.
+- Some `.gov.in` portals (e.g., `pmkisan.gov.in`, `pmkmy.gov.in`, `pmkusum.mnre.gov.in`) block automated requests or render via JavaScript; the app falls back transparently to saved records with a warning rather than guessing.
+- Not all primary PIB press releases include full document lists or fixed deadlines; missing citations remain honestly labeled `"Not found in official source"`.
+- Render Free tier sleeps after ~15 minutes of inactivity and may restrict outbound SMTP ports (`465`/`587`) — `RESEND_API_KEY` (HTTPS port `443`) is supported as a cloud-friendly email fallback.
+- The OCR feature is strictly an optional AI-assisted pre-check (in-memory only); official document verification happens on the government portal.
+- The app never collects Aadhaar, PAN, or bank account numbers and never submits applications automatically.
