@@ -5,6 +5,7 @@
     "languageToggle": "हिन्दी",
     "lightMode": "Light",
     "darkMode": "Dark",
+    "evalReport": "Eval Report",
     "backendOnline": "Agent Online",
     "backendOffline": "Backend Offline",
     "backendChecking": "Connecting..."
@@ -211,5 +212,53 @@
     "noSpeech": "Did not hear speech. Speak naturally or tap End Voice Call.",
     "fileProtocolHint": "Note: Browsers block microphone access on file:// or inside VS Code preview. For live voice, open http://localhost:5174/ in Google Chrome or Edge.",
     "machineTranslated": "Machine-translated Hindi voice reply — confirm on official source"
+  },
+  "agentDiscovery": {
+    "badge": "AI Orchestrator • Tool Calling",
+    "title": "Ask the AI Agent to Find Schemes for You",
+    "clear": "Clear",
+    "subtitle": "Describe your situation once. The agent calls read-only tools to match schemes, evaluate official rules, and show its live reasoning trace.",
+    "placeholder": "e.g., I am a class 9 SC student with 2 lakh annual family income...",
+    "running": "Running Agent...",
+    "runBtn": "Run Agent",
+    "summaryLabel": "Agent Summary:",
+    "rulesMet": "{{passed}}/{{total}} rules met",
+    "checkBtn": "Check Eligibility & Plan →",
+    "samples": [
+      "I am a class 9 SC student at a govt school with 2 lakh family income",
+      "I am a farmer with 1.5 hectare land looking for pension or support",
+      "Woman entrepreneur starting a new greenfield business loan"
+    ]
+  },
+  "agentTrace": {
+    "title": "Agent Tool Trace",
+    "geminiMode": "Gemini Tool-Calling",
+    "fallbackMode": "Deterministic Tool Chain (fallback)",
+    "hide": "Hide",
+    "show": "Show"
+  },
+  "evalReport": {
+    "back": "Back to Schemes",
+    "badge": "Judge Evaluation Report • Fictional Test Profiles",
+    "title": "5-Profile Adaptive Eligibility Evaluation",
+    "subtitle": "Automated evaluation using 5 fictional profiles (no real personal data): 3 Eligible (Women, Students, Farmers), 1 Not Eligible (early-stop verification), and 1 Cannot Determine (\"I don't know\" handling). Expected verdicts remain flagged for owner verification against the linked official government pages.",
+    "loading": "Loading evaluation report...",
+    "totalProfiles": "Total Profiles",
+    "passed": "Passed",
+    "failed": "Failed",
+    "corpusReadable": "Official Corpus Readable",
+    "stoppedEarly": "Stopped early",
+    "verifiedOfficial": "Verified against official source",
+    "pendingVerification": "Pending owner verification",
+    "verifyLink": "Verify Official Page ↗",
+    "expectedResult": "Expected Result",
+    "actualResult": "Actual Result",
+    "failedRule": "Failed rule:",
+    "missingInfo": "Missing/unknown:",
+    "questionsAsked": "Questions Asked ({{count}})",
+    "citationsShown": "Citations Shown ({{count}})",
+    "exceptionApplied": "Exception applied:",
+    "lastChecked": "Last checked:",
+    "officialSource": "Official Source ↗"
   }
 }

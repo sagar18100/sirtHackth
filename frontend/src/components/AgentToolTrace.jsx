@@ -1,21 +1,23 @@
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
-export default function AgentToolTrace({ trace = [], mode = 'deterministic_tool_chain', isHi = false }) {
+export default function AgentToolTrace({ trace = [], mode = 'deterministic_tool_chain' }) {
+  const { t } = useTranslation();
   const [open, setOpen] = useState(true);
 
   if (!Array.isArray(trace) || trace.length === 0) return null;
 
   const modeLabel =
     mode === 'gemini_tool_calling'
-      ? 'Gemini Tool-Calling'
-      : 'Deterministic Tool Chain (fallback)';
+      ? t('agentTrace.geminiMode')
+      : t('agentTrace.fallbackMode');
 
   return (
     <div className="agent-trace-box">
       <div className="meta-row" style={{ justifyContent: 'space-between' }}>
         <div className="meta-row">
           <strong style={{ fontSize: '0.86rem' }}>
-            {isHi ? 'एजेंट टूल ट्रेस' : 'Agent Tool Trace'} ({trace.length})
+            {t('agentTrace.title')} ({trace.length})
           </strong>
           <span className={`badge ${mode === 'gemini_tool_calling' ? 'badge-primary' : 'badge-muted'}`}>
             {modeLabel}
@@ -26,7 +28,7 @@ export default function AgentToolTrace({ trace = [], mode = 'deterministic_tool_
           className="btn btn-sm"
           onClick={() => setOpen((v) => !v)}
         >
-          {open ? (isHi ? 'छुपाएं' : 'Hide') : isHi ? 'दिखाएं' : 'Show'}
+          {open ? t('agentTrace.hide') : t('agentTrace.show')}
         </button>
       </div>
 

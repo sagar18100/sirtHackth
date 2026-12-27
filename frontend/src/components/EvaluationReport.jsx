@@ -1,7 +1,9 @@
 import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { fetchEvaluationReport } from '../api/client.js';
 
 export default function EvaluationReport({ onBack }) {
+  const { t } = useTranslation();
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -31,25 +33,20 @@ export default function EvaluationReport({ onBack }) {
     <section className="fade-in">
       <div style={{ marginBottom: '1rem' }}>
         <button type="button" className="btn" onClick={onBack}>
-          ← Back to Schemes
+          ← {t('evalReport.back')}
         </button>
       </div>
 
       <div className="hero-panel">
-        <span className="badge badge-primary">Judge Evaluation Report • Fictional Test Profiles</span>
-        <h2>5-Profile Adaptive Eligibility Evaluation</h2>
-        <p style={{ marginBottom: 0 }}>
-          Automated evaluation using 5 fictional profiles (no real personal data): 3 Eligible
-          (Women, Students, Farmers), 1 Not Eligible (early-stop verification), and 1 Cannot
-          Determine (&ldquo;I don&apos;t know&rdquo; handling). Expected verdicts remain flagged for
-          owner verification against the linked official government pages.
-        </p>
+        <span className="badge badge-primary">{t('evalReport.badge')}</span>
+        <h2>{t('evalReport.title')}</h2>
+        <p style={{ marginBottom: 0 }}>{t('evalReport.subtitle')}</p>
       </div>
 
       {loading && (
         <div className="card loader">
           <div className="spinner" aria-hidden="true" />
-          <span>Loading evaluation report...</span>
+          <span>{t('evalReport.loading')}</span>
         </div>
       )}
 
@@ -61,23 +58,23 @@ export default function EvaluationReport({ onBack }) {
         <>
           <div className="eval-summary-grid">
             <div className="eval-kpi-card">
-              <div className="scheme-meta-label">Total Profiles</div>
+              <div className="scheme-meta-label">{t('evalReport.totalProfiles')}</div>
               <div className="eval-kpi-value">{evaluation.totalProfiles}</div>
             </div>
             <div className="eval-kpi-card">
-              <div className="scheme-meta-label">Passed</div>
+              <div className="scheme-meta-label">{t('evalReport.passed')}</div>
               <div className="eval-kpi-value" style={{ color: 'var(--success)' }}>
                 {evaluation.passedCount}
               </div>
             </div>
             <div className="eval-kpi-card">
-              <div className="scheme-meta-label">Failed</div>
+              <div className="scheme-meta-label">{t('evalReport.failed')}</div>
               <div className="eval-kpi-value" style={{ color: evaluation.failedCount ? 'var(--danger)' : 'var(--text)' }}>
                 {evaluation.failedCount}
               </div>
             </div>
             <div className="eval-kpi-card">
-              <div className="scheme-meta-label">Official Corpus Readable</div>
+              <div className="scheme-meta-label">{t('evalReport.corpusReadable')}</div>
               <div className="eval-kpi-value">
                 {corpus ? `${corpus.readableCount}/${corpus.totalSchemes}` : '—'}
               </div>
@@ -91,18 +88,20 @@ export default function EvaluationReport({ onBack }) {
                   <span className={`badge ${p.pass ? 'badge-success' : 'badge-danger'}`}>
                     {p.pass ? 'PASS' : 'FAIL'}
                   </span>
-                  <span className="badge badge-primary">{p.category}</span>
+                  <span className="badge badge-primary">
+                    {t(`categories.${p.category}.title`)}
+                  </span>
                   {p.stoppedEarly && (
-                    <span className="badge badge-muted">Stopped early</span>
+                    <span className="badge badge-muted">{t('evalReport.stoppedEarly')}</span>
                   )}
                   <span className="badge badge-warning">
                     {p.verifiedAgainstOfficial
-                      ? 'Verified against official source'
-                      : 'Pending owner verification'}
+                      ? t('evalReport.verifiedOfficial')
+                      : t('evalReport.pendingVerification')}
                   </span>
                 </div>
                 <a href={p.officialUrl} target="_blank" rel="noopener noreferrer">
-                  Verify Official Page ↗
+                  {t('evalReport.verifyLink')}
                 </a>
               </div>
 
@@ -113,30 +112,30 @@ export default function EvaluationReport({ onBack }) {
 
               <div className="details-grid" style={{ marginBottom: '0.85rem' }}>
                 <div className="detail-tile">
-                  <h4>Expected Result</h4>
+                  <h4>{t('evalReport.expectedResult')}</h4>
                   <strong>{p.expectedResult}</strong>
                   <p style={{ margin: '0.3rem 0 0', fontSize: '0.82rem', color: 'var(--text-muted)' }}>
                     {p.expectedNote}
                   </p>
                 </div>
                 <div className="detail-tile">
-                  <h4>Actual Result</h4>
+                  <h4>{t('evalReport.actualResult')}</h4>
                   <strong>{p.actualResult}</strong>
                   {p.failedRules?.length > 0 && (
                     <p style={{ margin: '0.3rem 0 0', fontSize: '0.82rem', color: 'var(--danger)' }}>
-                      Failed rule: {p.failedRules.join('; ')}
+                      {t('evalReport.failedRule')} {p.failedRules.join('; ')}
                     </p>
                   )}
                   {p.missingInfo?.length > 0 && (
                     <p style={{ margin: '0.3rem 0 0', fontSize: '0.82rem', color: 'var(--warning)' }}>
-                      Missing/unknown: {p.missingInfo.join(', ')}
+                      {t('evalReport.missingInfo')} {p.missingInfo.join(', ')}
                     </p>
                   )}
                 </div>
               </div>
 
               <div className="detail-tile" style={{ marginBottom: '0.75rem' }}>
-                <h4>Questions Asked ({p.questionsAsked?.length || 0})</h4>
+                <h4>{t('evalReport.questionsAsked', { count: p.questionsAsked?.length || 0 })}</h4>
                 <ol style={{ margin: 0, paddingLeft: '1.2rem', fontSize: '0.88rem' }}>
                   {(p.questionsAsked || []).map((q, idx) => (
                     <li key={idx}>
@@ -147,7 +146,7 @@ export default function EvaluationReport({ onBack }) {
               </div>
 
               <div className="detail-tile">
-                <h4>Citations Shown ({p.citationsShown?.length || 0})</h4>
+                <h4>{t('evalReport.citationsShown', { count: p.citationsShown?.length || 0 })}</h4>
                 {(p.citationsShown || []).map((c, idx) => (
                   <div key={idx} className="comparison-item" style={{ marginBottom: '0.5rem' }}>
                     <div className="meta-row" style={{ justifyContent: 'space-between' }}>
@@ -156,16 +155,19 @@ export default function EvaluationReport({ onBack }) {
                     </div>
                     {c.exceptionApplied && (
                       <div style={{ fontSize: '0.8rem', color: 'var(--primary)', marginTop: '0.2rem' }}>
-                        Exception applied: {c.exceptionApplied}
+                        {t('evalReport.exceptionApplied')} {c.exceptionApplied}
                       </div>
                     )}
                     <div className="quote-block">“{c.supportingText}”</div>
                     <div className="citation-meta-row">
                       <a href={c.sourceUrl} target="_blank" rel="noopener noreferrer">
-                        Official Source ↗
+                        {t('evalReport.officialSource')}
                       </a>
                       <span>•</span>
-                      <span>Last checked: {c.lastCheckedDate || 'Not found in official source'}</span>
+                      <span>
+                        {t('evalReport.lastChecked')}{' '}
+                        {c.lastCheckedDate || 'Not found in official source'}
+                      </span>
                     </div>
                   </div>
                 ))}

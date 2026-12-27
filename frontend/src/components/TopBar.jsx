@@ -65,7 +65,7 @@ export default function TopBar({
               <span>{statusLabel}</span>
             </button>
             <button type="button" className="btn" onClick={onOpenEvaluation}>
-              📊 Eval Report
+              📊 {t('topBar.evalReport')}
             </button>
             <button type="button" className="btn" onClick={toggleLanguage}>
               🌐 {t('topBar.languageToggle')}
