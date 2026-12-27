@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { getBeneficiaryImage } from '../utils/beneficiaryImages.js';
 
 const CATEGORY_CARDS = [
   { id: 'Students', key: 'Students', icon: '🎓', working: true },
@@ -190,40 +191,54 @@ export default function CategoryGrid({
             </div>
           ) : (
             <div className="scheme-list">
-              {matchingSchemes.map((scheme) => (
-                <article key={scheme.slug} className="card scheme-card">
-                  <div>
-                    <div className="meta-row" style={{ marginBottom: '0.5rem' }}>
-                      <span className="badge badge-primary">
-                        {t(`categories.${scheme.category}.title`)}
-                      </span>
-                      <span className={`badge ${scheme.verified ? 'badge-success' : 'badge-warning'}`}>
-                        {scheme.verified && scheme.lastVerified
-                          ? t('schemeCard.verifiedOn', {
-                              date: String(scheme.lastVerified).slice(0, 10),
-                            })
-                          : t('schemeCard.unverified')}
-                      </span>
+              {matchingSchemes.map((scheme) => {
+                const img = getBeneficiaryImage(scheme.category);
+                return (
+                <article key={scheme.slug} className="card scheme-card scheme-card-with-media">
+                  {img && (
+                    <div className="scheme-card-media">
+                      <img
+                        src={img.src}
+                        alt={isHi ? img.altHi : img.altEn}
+                        loading="lazy"
+                      />
                     </div>
-                    <h3>{isHi ? scheme.nameHi : scheme.name}</h3>
-                    <p style={{ fontSize: '0.9rem', color: 'var(--text-muted)', marginTop: '0.4rem' }}>
-                      {isHi ? scheme.benefitsHi : scheme.benefits}
-                    </p>
-                  </div>
-                  <div className="meta-row" style={{ justifyContent: 'space-between' }}>
-                    <a href={scheme.officialUrl} target="_blank" rel="noopener noreferrer">
-                      {t('schemeCard.officialSource')} ↗
-                    </a>
-                    <button
-                      type="button"
-                      className="btn btn-primary"
-                      onClick={() => onSelectScheme(scheme)}
-                    >
-                      {t('schemeCard.checkEligibility')}
-                    </button>
+                  )}
+                  <div className="scheme-card-body">
+                    <div>
+                      <div className="meta-row" style={{ marginBottom: '0.5rem' }}>
+                        <span className="badge badge-primary">
+                          {t(`categories.${scheme.category}.title`)}
+                        </span>
+                        <span className={`badge ${scheme.verified ? 'badge-success' : 'badge-warning'}`}>
+                          {scheme.verified && scheme.lastVerified
+                            ? t('schemeCard.verifiedOn', {
+                                date: String(scheme.lastVerified).slice(0, 10),
+                              })
+                            : t('schemeCard.unverified')}
+                        </span>
+                      </div>
+                      <h3>{isHi ? scheme.nameHi : scheme.name}</h3>
+                      <p style={{ fontSize: '0.9rem', color: 'var(--text-muted)', marginTop: '0.4rem' }}>
+                        {isHi ? scheme.benefitsHi : scheme.benefits}
+                      </p>
+                    </div>
+                    <div className="meta-row" style={{ justifyContent: 'space-between', marginTop: '0.85rem' }}>
+                      <a href={scheme.officialUrl} target="_blank" rel="noopener noreferrer">
+                        {t('schemeCard.officialSource')} ↗
+                      </a>
+                      <button
+                        type="button"
+                        className="btn btn-primary"
+                        onClick={() => onSelectScheme(scheme)}
+                      >
+                        {t('schemeCard.checkEligibility')}
+                      </button>
+                    </div>
                   </div>
                 </article>
-              ))}
+                );
+              })}
             </div>
           )}
         </div>
@@ -232,6 +247,7 @@ export default function CategoryGrid({
           {CATEGORY_CARDS.map((cat) => {
             const count = countsByCategory[cat.id] || 0;
             const catTitle = t(`categories.${cat.key}.title`);
+            const catImg = cat.working ? getBeneficiaryImage(cat.id) : null;
             return (
               <div
                 key={cat.id}
@@ -258,14 +274,25 @@ export default function CategoryGrid({
                   }
                 }}
               >
-                <div>
+                <div style={{ width: '100%' }}>
+                  {catImg && (
+                    <div className="category-card-thumb">
+                      <img
+                        src={catImg.src}
+                        alt={isHi ? catImg.altHi : catImg.altEn}
+                        loading="lazy"
+                      />
+                    </div>
+                  )}
                   <div className="category-card-top">
-                    <span className="category-icon" aria-hidden="true">
-                      {cat.icon}
-                    </span>
+                    {!catImg && (
+                      <span className="category-icon" aria-hidden="true">
+                        {cat.icon}
+                      </span>
+                    )}
                     {cat.working ? (
                       <span className="badge badge-primary">
-                        {t('benefitsPage.schemesCount', { count })}
+                        {cat.icon} {t('benefitsPage.schemesCount', { count })}
                       </span>
                     ) : (
                       <span className="badge badge-muted">{t('benefitsPage.comingSoon')}</span>

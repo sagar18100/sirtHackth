@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { getBeneficiaryImage } from '../utils/beneficiaryImages.js';
 
 export default function SchemeList({ category, schemes, onBack, onSelectScheme }) {
   const { t, i18n } = useTranslation();
@@ -27,6 +28,8 @@ export default function SchemeList({ category, schemes, onBack, onSelectScheme }
     return list;
   }, [schemes, filterText, sortMode]);
 
+  const categoryImg = getBeneficiaryImage(category);
+
   return (
     <section className="fade-in">
       <div style={{ marginBottom: '1rem' }}>
@@ -35,45 +38,56 @@ export default function SchemeList({ category, schemes, onBack, onSelectScheme }
         </button>
       </div>
 
-      <div className="hero-panel" style={{ padding: '1.15rem 1.35rem' }}>
-        <h2 style={{ marginTop: 0 }}>{t(`categories.${category}.title`)}</h2>
-        <p style={{ marginBottom: '0.85rem' }}>{t(`categories.${category}.desc`)}</p>
-        <div className="search-bar">
-          <input
-            type="search"
-            className="search-input"
-            placeholder={t('benefitsPage.searchPlaceholder')}
-            value={filterText}
-            onChange={(e) => setFilterText(e.target.value)}
-          />
+      <div className="hero-panel hero-with-media" style={{ padding: '1.15rem 1.35rem' }}>
+        <div className="hero-media-copy">
+          <h2 style={{ marginTop: 0 }}>{t(`categories.${category}.title`)}</h2>
+          <p style={{ marginBottom: '0.85rem' }}>{t(`categories.${category}.desc`)}</p>
+          <div className="search-bar">
+            <input
+              type="search"
+              className="search-input"
+              placeholder={t('benefitsPage.searchPlaceholder')}
+              value={filterText}
+              onChange={(e) => setFilterText(e.target.value)}
+            />
+          </div>
+          <div className="quick-chips-row">
+            <button
+              type="button"
+              className={`chip-btn ${sortMode === 'all' ? 'selected' : ''}`}
+              onClick={() => setSortMode('all')}
+            >
+              {t('benefitsPage.sortAll', { count: schemes.length })}
+            </button>
+            <button
+              type="button"
+              className={`chip-btn ${sortMode === 'deadlines' ? 'selected' : ''}`}
+              onClick={() => setSortMode('deadlines')}
+            >
+              {t('benefitsPage.sortDeadlines')}
+            </button>
+            <button
+              type="button"
+              className={`chip-btn ${sortMode === 'quick' ? 'selected' : ''}`}
+              onClick={() => setSortMode('quick')}
+            >
+              {t('benefitsPage.sortQuick')}
+            </button>
+          </div>
         </div>
-        <div className="quick-chips-row">
-          <button
-            type="button"
-            className={`chip-btn ${sortMode === 'all' ? 'selected' : ''}`}
-            onClick={() => setSortMode('all')}
-          >
-            {t('benefitsPage.sortAll', { count: schemes.length })}
-          </button>
-          <button
-            type="button"
-            className={`chip-btn ${sortMode === 'deadlines' ? 'selected' : ''}`}
-            onClick={() => setSortMode('deadlines')}
-          >
-            {t('benefitsPage.sortDeadlines')}
-          </button>
-          <button
-            type="button"
-            className={`chip-btn ${sortMode === 'quick' ? 'selected' : ''}`}
-            onClick={() => setSortMode('quick')}
-          >
-            {t('benefitsPage.sortQuick')}
-          </button>
-        </div>
+        {categoryImg && (
+          <div className="hero-media-frame">
+            <img
+              src={categoryImg.src}
+              alt={isHi ? categoryImg.altHi : categoryImg.altEn}
+            />
+          </div>
+        )}
       </div>
 
       <div className="scheme-list">
         {visibleSchemes.map((scheme) => {
+          const schemeImg = getBeneficiaryImage(scheme.category);
           const displayName = isHi ? scheme.nameHi : scheme.name;
           const displayBenefits = isHi ? scheme.benefitsHi : scheme.benefits;
           const rawDocs = isHi ? scheme.documentsHi : scheme.documents;
@@ -96,7 +110,17 @@ export default function SchemeList({ category, schemes, onBack, onSelectScheme }
               : t('schemeCard.unverified');
 
           return (
-            <article key={scheme.slug} className="card scheme-card">
+            <article key={scheme.slug} className="card scheme-card scheme-card-with-media">
+              {schemeImg && (
+                <div className="scheme-card-media">
+                  <img
+                    src={schemeImg.src}
+                    alt={isHi ? schemeImg.altHi : schemeImg.altEn}
+                    loading="lazy"
+                  />
+                </div>
+              )}
+              <div className="scheme-card-body">
               <div>
                 <div className="meta-row" style={{ marginBottom: '0.5rem' }}>
                   <span
@@ -165,6 +189,7 @@ export default function SchemeList({ category, schemes, onBack, onSelectScheme }
                 >
                   {t('schemeCard.checkEligibility')}
                 </button>
+              </div>
               </div>
             </article>
           );

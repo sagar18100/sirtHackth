@@ -8,6 +8,7 @@ import {
 } from '../api/client.js';
 import AgentToolTrace from './AgentToolTrace.jsx';
 import DocumentOcrPanel from './DocumentOcrPanel.jsx';
+import { getBeneficiaryImage } from '../utils/beneficiaryImages.js';
 
 const SENSITIVE_DOC_REGEX =
   /\b(aadhaar|aadhar|pan\s*card|pan\s*number|bank\s*account|passbook|cancelled\s*cheque|account\s*number|ifsc)\b|(आधार|पैन|बैंक\s*खाता|पासबुक)/i;
@@ -453,26 +454,40 @@ export default function SchemeChecker({ scheme, allSchemes = [], onSelectScheme,
         </button>
       </div>
 
-      <div className="card">
-        <div className="meta-row" style={{ marginBottom: '0.5rem' }}>
-          <span className={`badge ${scheme.verified ? 'badge-success' : 'badge-warning'}`}>
-            {scheme.verified && scheme.lastVerified
-              ? t('schemeCard.verifiedOn', { date: String(scheme.lastVerified).slice(0, 10) })
-              : t('schemeCard.unverified')}
-          </span>
-          {scheme.corpusStatus?.readable && (
-            <span className="badge badge-success">
-              {isHi ? 'आधिकारिक स्रोत पठनीय' : 'Official Corpus Verified'}
+      <div className="card scheme-header-with-media">
+        <div className="scheme-header-copy">
+          <div className="meta-row" style={{ marginBottom: '0.5rem' }}>
+            <span className={`badge ${scheme.verified ? 'badge-success' : 'badge-warning'}`}>
+              {scheme.verified && scheme.lastVerified
+                ? t('schemeCard.verifiedOn', { date: String(scheme.lastVerified).slice(0, 10) })
+                : t('schemeCard.unverified')}
             </span>
-          )}
-          {isHi && scheme.machineTranslatedHi && (
-            <span className="badge badge-muted">{t('schemeCard.machineTranslated')}</span>
-          )}
+            {scheme.corpusStatus?.readable && (
+              <span className="badge badge-success">
+                {isHi ? 'आधिकारिक स्रोत पठनीय' : 'Official Corpus Verified'}
+              </span>
+            )}
+            {isHi && scheme.machineTranslatedHi && (
+              <span className="badge badge-muted">{t('schemeCard.machineTranslated')}</span>
+            )}
+          </div>
+          <h2 style={{ margin: '0 0 0.4rem' }}>{displayName}</h2>
+          <a href={scheme.officialUrl} target="_blank" rel="noopener noreferrer">
+            {t('schemeCard.officialSource')}: {scheme.officialUrl} ↗
+          </a>
         </div>
-        <h2 style={{ margin: '0 0 0.4rem' }}>{displayName}</h2>
-        <a href={scheme.officialUrl} target="_blank" rel="noopener noreferrer">
-          {t('schemeCard.officialSource')}: {scheme.officialUrl} ↗
-        </a>
+        {getBeneficiaryImage(scheme.category) && (
+          <div className="scheme-header-media">
+            <img
+              src={getBeneficiaryImage(scheme.category).src}
+              alt={
+                isHi
+                  ? getBeneficiaryImage(scheme.category).altHi
+                  : getBeneficiaryImage(scheme.category).altEn
+              }
+            />
+          </div>
+        )}
       </div>
 
       <div className="card">

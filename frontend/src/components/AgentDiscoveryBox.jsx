@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { runAgentOrchestrator } from '../api/client.js';
 import AgentToolTrace from './AgentToolTrace.jsx';
+import { getBeneficiaryImage } from '../utils/beneficiaryImages.js';
 
 export default function AgentDiscoveryBox({ schemes = [], onSelectScheme }) {
   const { t, i18n } = useTranslation();
@@ -107,8 +108,20 @@ export default function AgentDiscoveryBox({ schemes = [], onSelectScheme }) {
 
           {result.matches?.length > 0 && (
             <div className="scheme-list" style={{ marginTop: '0.9rem' }}>
-              {result.matches.map((m) => (
-                <article key={m.slug} className="card scheme-card">
+              {result.matches.map((m) => {
+                const matchImg = getBeneficiaryImage(m.category);
+                return (
+                <article key={m.slug} className="card scheme-card scheme-card-with-media">
+                  {matchImg && (
+                    <div className="scheme-card-media">
+                      <img
+                        src={matchImg.src}
+                        alt={isHi ? matchImg.altHi : matchImg.altEn}
+                        loading="lazy"
+                      />
+                    </div>
+                  )}
+                  <div className="scheme-card-body">
                   <div>
                     <div className="meta-row" style={{ marginBottom: '0.4rem' }}>
                       <span className="badge badge-primary">
@@ -137,7 +150,7 @@ export default function AgentDiscoveryBox({ schemes = [], onSelectScheme }) {
                       {isHi ? m.benefitsHi : m.benefits}
                     </p>
                   </div>
-                  <div className="meta-row" style={{ justifyContent: 'space-between' }}>
+                  <div className="meta-row" style={{ justifyContent: 'space-between', marginTop: '0.75rem' }}>
                     <a href={m.officialUrl} target="_blank" rel="noopener noreferrer">
                       {t('evalReport.officialSource')}
                     </a>
@@ -149,8 +162,10 @@ export default function AgentDiscoveryBox({ schemes = [], onSelectScheme }) {
                       {t('agentDiscovery.checkBtn')}
                     </button>
                   </div>
+                  </div>
                 </article>
-              ))}
+                );
+              })}
             </div>
           )}
         </div>
