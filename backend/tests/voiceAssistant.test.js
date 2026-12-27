@@ -23,12 +23,13 @@ function makeMockClient(responseObj) {
   };
 }
 
-describe('Your Siri Voice Assistant Service', () => {
+describe('AI Voice Chat Service', () => {
   it('answers English voice query using grounded catalog and attaches officialUrl', async () => {
     const res = await handleVoiceAssistantQuery(
       { transcript: 'Tell me about NMMSS scholarship benefits', preferredLanguage: 'en' },
       students,
       {
+        skipLiveFetch: true,
         client: makeMockClient({
           replyText:
             'The National Means-cum-Merit Scholarship Scheme provides 12,000 rupees per year via direct bank transfer for eligible Class 9 students.',
@@ -51,6 +52,7 @@ describe('Your Siri Voice Assistant Service', () => {
       { transcript: 'प्रगति छात्रवृत्ति के बारे में बताएं', preferredLanguage: 'hi' },
       students,
       {
+        skipLiveFetch: true,
         client: makeMockClient({
           replyText:
             'एआईसीटीई प्रगति छात्रवृत्ति योजना के तहत तकनीकी डिग्री या डिप्लोमा करने वाली छात्राओं को प्रति वर्ष 50,000 रुपये की सहायता मिलती है।',
@@ -72,6 +74,7 @@ describe('Your Siri Voice Assistant Service', () => {
       { transcript: 'Tell me about fake scheme', preferredLanguage: 'en' },
       students,
       {
+        skipLiveFetch: true,
         client: makeMockClient({
           replyText: 'I could not find that scheme in the verified catalog.',
           replyLang: 'en',
@@ -116,6 +119,7 @@ describe('Your Siri Voice Assistant Service', () => {
       },
       students,
       {
+        skipLiveFetch: true,
         client: makeMockClient({
           heardTranscript: 'प्रगति छात्रवृत्ति की पात्रता क्या है',
           replyText: 'एआईसीटीई प्रगति छात्रवृत्ति योजना छात्राओं के लिए है जिनकी पारिवारिक आय आठ लाख रुपये से कम है।',
@@ -131,5 +135,59 @@ describe('Your Siri Voice Assistant Service', () => {
     expect(res.replyLang).toBe('hi');
     expect(res.matchedSchemeSlug).toBe('aicte-pragati-scholarship');
     expect(res.machineTranslated).toBe(true);
+  });
+
+  it('fetches live official page text and passes it into Gemini prompt', async () => {
+    let seenPrompt = '';
+    const client = {
+      models: {
+        generateContent: async ({ contents }) => {
+          seenPrompt = String(contents || '');
+          return {
+            text: JSON.stringify({
+              replyText: 'The live official page states NMMSS gives 12,000 rupees per year.',
+              replyLang: 'en',
+              matchedSchemeSlug: 'nmmss-scholarship',
+              machineTranslated: false,
+            }),
+          };
+        },
+      },
+    };
+
+    const res = await handleVoiceAssistantQuery(
+      { transcript: 'What does NMMSS say live?', preferredLanguage: 'en' },
+      students,
+      {
+        client,
+        fetchSchemeLive: async () => ({
+          ok: true,
+          text: 'LIVE NMMSS TEST TEXT: Rs. 12,000 per annum scholarship for Class IX students.',
+          fetchedAt: '2026-12-27T05:30:00.000Z',
+        }),
+      }
+    );
+
+    expect(res.sourceMode).toBe('live_page');
+    expect(seenPrompt).toContain('<LIVE_OFFICIAL_PAGE');
+    expect(seenPrompt).toContain('LIVE NMMSS TEST TEXT');
+  });
+
+  it('falls back to saved official corpus snapshot when live fetch fails', async () => {
+    const res = await handleVoiceAssistantQuery(
+      { transcript: 'Tell me about NMMSS', preferredLanguage: 'en' },
+      students,
+      {
+        client: makeMockClient({
+          replyText: 'Using the saved official snapshot for NMMSS.',
+          replyLang: 'en',
+          matchedSchemeSlug: 'nmmss-scholarship',
+          machineTranslated: false,
+        }),
+        fetchSchemeLive: async () => ({ ok: false, reason: 'timeout' }),
+      }
+    );
+
+    expect(res.sourceMode).toBe('corpus_snapshot');
   });
 });
