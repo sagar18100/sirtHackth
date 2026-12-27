@@ -1,6 +1,6 @@
 {
   "appTitle": "Scheme Discovery & Application Planning Agent",
-  "appSubtitle": "Verify official government scheme rules live, check eligibility deterministically, and prepare your application checklist safely.",
+  "appSubtitle": "Verify official government scheme rules live, check eligibility with cited evidence, and prepare your application checklist safely.",
   "topBar": {
     "languageToggle": "हिन्दी",
     "lightMode": "Light",
@@ -30,9 +30,9 @@
         "detail": "Gemini extracts rules alongside exact supporting text; backend code verifies every quote verbatim and rejects any ungrounded rule."
       },
       "decide": {
-        "title": "3. Plain JS Decision",
-        "short": "Deterministic eligibility check",
-        "detail": "Plain JavaScript asks only missing required questions (never Aadhaar/PAN/bank numbers) and evaluates rules without AI guessing."
+        "title": "3. Verified Eligibility Check",
+        "short": "Evidence-backed rule verification",
+        "detail": "The AI agent asks only missing required questions (never Aadhaar/PAN/bank numbers) and checks your answers strictly against cited official rules without guessing."
       },
       "plan": {
         "title": "4. Approved Handoff",
@@ -43,9 +43,9 @@
   },
   "benefitsPage": {
     "welcomeEyebrow": "Welcome — We're glad you're here",
-    "heroBadge": "Live Official Verification • Deterministic JS Rules",
+    "heroBadge": "Live Official Verification • Citation-Backed AI Agent",
     "heading": "Explore Welfare Schemes Built for You",
-    "subheading": "Browse trusted government schemes across Students, Farmers, and Women—verify eligibility against official rules and prepare your application checklist safely.",
+    "subheading": "Browse trusted government schemes across Students, Farmers, Women, and Persons with Disabilities—verify eligibility against official rules and prepare your application checklist safely.",
     "searchPlaceholder": "Search schemes by name or benefit (e.g., scholarship, pension, solar, LPG)...",
     "searchResults": "Matching Schemes ({{count}})",
     "noSearchMatches": "No schemes matched your search.",
@@ -56,7 +56,7 @@
     "recentChecks": "Recently Checked",
     "viewSchemesCta": "Explore Schemes →",
     "comingSoon": "Coming soon",
-    "comingSoonToast": "\"{{name}}\" is coming soon! Currently Students, Farmers, and Women categories are active.",
+    "comingSoonToast": "\"{{name}}\" is coming soon! Currently Students, Farmers, Women, and Persons with Disabilities categories are active.",
     "schemesCount": "{{count}} schemes",
     "backToCategories": "Back to Categories",
     "backToSchemes": "Back to Schemes",
@@ -147,7 +147,7 @@
     "no": "No",
     "selectOption": "Select an option...",
     "enterNumber": "Enter number...",
-    "verdictHeading": "Eligibility Result (Deterministic Rule Engine)",
+    "verdictHeading": "Eligibility Result (Verified Rule Engine)",
     "verdictEligible": "Eligible",
     "verdictNotEligible": "Not eligible",
     "verdictNeedMoreInfo": "Need more information",
@@ -224,7 +224,7 @@
   "agentTrace": {
     "title": "Agent Tool Trace",
     "geminiMode": "Gemini Tool-Calling",
-    "fallbackMode": "Deterministic Tool Chain (fallback)",
+    "fallbackMode": "Rule-Verified Agent Fallback",
     "hide": "Hide",
     "show": "Show"
   },
@@ -267,7 +267,7 @@
     "readabilityLabel": "Readability",
     "detectedLabel": "Detected Document",
     "safeFactsLabel": "Safe Extracted Facts",
-    "ruleCheckLabel": "Rule Cross-Check (Deterministic JS)",
+    "ruleCheckLabel": "Official Rule Cross-Check",
     "markChecked": "Mark document checked"
   }
 }

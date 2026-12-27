@@ -14,6 +14,11 @@ export const BENEFICIARY_IMAGES = {
     altEn: 'Smiling Indian woman entrepreneur in her workshop',
     altHi: 'अपने कार्यस्थल में मुस्कुराती भारतीय महिला उद्यमी',
   },
+  PwD: {
+    src: '/images/pwd.jpg',
+    altEn: 'Smiling Indian professional using a wheelchair in an accessible workspace',
+    altHi: 'सुलभ कार्यस्थल में व्हीलचेयर पर मुस्कुराती भारतीय पेशेवर',
+  },
 };
 
 export function getBeneficiaryImage(category) {
