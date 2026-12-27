@@ -42,9 +42,10 @@
     }
   },
   "benefitsPage": {
+    "welcomeEyebrow": "Welcome — We're glad you're here",
     "heroBadge": "Live Official Verification • Deterministic JS Rules",
-    "heading": "Browse Government Benefits by Category",
-    "subheading": "Select an active category below or search schemes directly. Every check verifies the official source live.",
+    "heading": "Explore Welfare Schemes Built for You",
+    "subheading": "Browse trusted government schemes across Students, Farmers, and Women—verify eligibility against official rules and prepare your application checklist safely.",
     "searchPlaceholder": "Search schemes by name or benefit (e.g., scholarship, pension, solar, LPG)...",
     "searchResults": "Matching Schemes ({{count}})",
     "noSearchMatches": "No schemes matched your search.",
@@ -171,23 +172,13 @@
     "notFound": "Not found"
   },
   "footerInfo": {
-    "badge": "Information Notice",
-    "aboutTitle": "About This Platform",
-    "aboutBody": "Scheme Discovery & Application Planning Agent combines live official .gov.in source fetching, Gemini tool-calling orchestration, and deterministic JavaScript rule evaluation to help citizens plan welfare scheme applications accurately.",
-    "safetyTitle": "Safety & Informational Disclaimer",
-    "safetyBody": "Provided for informational and application-planning purposes only. This app never asks for Aadhaar, PAN, or bank account numbers and never submits applications automatically. Always confirm final terms on the official government portal.",
-    "ownerTitle": "Hackathon Project Info",
-    "defaultOwnerName": "HyperLearningTech Winter Hackathon '26",
-    "defaultRole": "Scheme Discovery & Application Planning Agent",
-    "defaultContact": "github.com/sagar18100/sirtHackth",
-    "defaultNote": "Seeded scheme records stay Unverified until manually reviewed against official .gov.in sources.",
-    "editBtn": "Customize Info",
-    "saveBtn": "Save Info",
-    "cancelBtn": "Cancel",
-    "namePlaceholder": "Your name or team name",
-    "rolePlaceholder": "Role / Organization",
-    "contactPlaceholder": "Email, link, or contact info",
-    "notePlaceholder": "Additional informational note"
+    "aboutTitle": "About Us",
+    "line1": "Scheme Discovery & Application Planning Agent is a citizen-first platform that helps people discover government schemes, check eligibility using verified rules, and plan applications clearly.",
+    "line2": "Explore schemes across Farmers, Students, and Women, verify official requirements live, and prepare your personalized checklist safely—without sharing Aadhaar, PAN, or bank numbers.",
+    "line3": "Built by Shivam, a B.Tech CSE student passionate about building simple, trustworthy tools that make confusing information easy for everyday users.",
+    "contactLabel": "Contact:",
+    "contactEmail": "rahshiv034@gmail.com",
+    "copyright": "© 2026 Scheme Discovery & Application Planning Agent"
   },
   "yourSiri": {
     "buttonLabel": "AI Voice Chat",

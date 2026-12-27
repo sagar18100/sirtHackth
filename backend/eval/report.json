@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T20:54:26.490Z",
+  "generatedAt": "2026-12-27T08:56:09.607Z",
   "mode": "deterministic_adaptive_eval",
   "totalProfiles": 5,
   "passedCount": 5,
@@ -56,7 +56,7 @@
           "outcome": "pass",
           "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2330936",
           "supportingText": "The scheme provides one lakh fresh scholarships every year to eligible Class IX students who qualify in the selection examination conducted by the respective State/UT Governments.",
-          "lastCheckedDate": "2026-12-26",
+          "lastCheckedDate": "2026-12-27",
           "exceptionApplied": null
         },
         {
@@ -64,7 +64,7 @@
           "outcome": "pass",
           "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2330936",
           "supportingText": "Eligible students studying in state government and government-aided schools and also schools managed by local self governments, receive ₹12,000 per annum",
-          "lastCheckedDate": "2026-12-26",
+          "lastCheckedDate": "2026-12-27",
           "exceptionApplied": null
         },
         {
@@ -72,7 +72,7 @@
           "outcome": "pass",
           "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2330936",
           "supportingText": "For appearing in the selection test, students must have secured at least 55 per cent marks or equivalent grade in Class VII, with a 5-percentage point relaxation for SC/ST students.",
-          "lastCheckedDate": "2026-12-26",
+          "lastCheckedDate": "2026-12-27",
           "exceptionApplied": "5-percentage point relaxation for SC/ST students (minimum 50% instead of 55%)"
         },
         {
@@ -80,7 +80,7 @@
           "outcome": "pass",
           "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2330936",
           "supportingText": "The parental income of the applicant should not exceed ₹3.50 lakh per annum.",
-          "lastCheckedDate": "2026-12-26",
+          "lastCheckedDate": "2026-12-27",
           "exceptionApplied": null
         }
       ]
@@ -126,7 +126,7 @@
           "outcome": "pass",
           "sourceUrl": "https://pib.gov.in/PressReleasePage.aspx?PRID=2242295",
           "supportingText": "The Pradhan Mantri Kisan Samman Nidhi (PM-KISAN) is a centrally sponsored scheme launched on 24 February 2019 to provide assured income support to landholding farmer families with cultivable land nationwide.",
-          "lastCheckedDate": "2026-12-26",
+          "lastCheckedDate": "2026-12-27",
           "exceptionApplied": null
         },
         {
@@ -134,7 +134,7 @@
           "outcome": "pass",
           "sourceUrl": "https://pib.gov.in/PressReleasePage.aspx?PRID=2242295",
           "supportingText": "Additionally, States and Union Territories are required to initiate recovery proceedings in cases where benefits have been disbursed to ineligible individuals, including income tax payers, government employees, public sector undertaking (PSU) personnel, and holders of constitutional posts.",
-          "lastCheckedDate": "2026-12-26",
+          "lastCheckedDate": "2026-12-27",
           "exceptionApplied": null
         },
         {
@@ -142,7 +142,7 @@
           "outcome": "pass",
           "sourceUrl": "https://pib.gov.in/PressReleasePage.aspx?PRID=2242295",
           "supportingText": "ineligible individuals, including income tax payers, government employees, public sector undertaking (PSU) personnel, and holders of constitutional posts.",
-          "lastCheckedDate": "2026-12-26",
+          "lastCheckedDate": "2026-12-27",
           "exceptionApplied": null
         }
       ]
@@ -193,7 +193,7 @@
           "outcome": "pass",
           "sourceUrl": "https://www.standupmitra.in/Home/SUISchemes",
           "supportingText": "SC/ST and/or woman entrepreneurs, above 18 years of age.",
-          "lastCheckedDate": "2026-12-26",
+          "lastCheckedDate": "2026-12-27",
           "exceptionApplied": null
         },
         {
@@ -201,7 +201,7 @@
           "outcome": "pass",
           "sourceUrl": "https://www.standupmitra.in/Home/SUISchemes",
           "supportingText": "SC/ST and/or woman entrepreneurs, above 18 years of age.",
-          "lastCheckedDate": "2026-12-26",
+          "lastCheckedDate": "2026-12-27",
           "exceptionApplied": null
         },
         {
@@ -209,7 +209,7 @@
           "outcome": "pass",
           "sourceUrl": "https://www.standupmitra.in/Home/SUISchemes",
           "supportingText": "Loans under the scheme is available for only green field project.",
-          "lastCheckedDate": "2026-12-26",
+          "lastCheckedDate": "2026-12-27",
           "exceptionApplied": null
         },
         {
@@ -217,7 +217,7 @@
           "outcome": "pass",
           "sourceUrl": "https://www.standupmitra.in/Home/SUISchemes",
           "supportingText": "Borrower should not be in default to any bank/financial institution.",
-          "lastCheckedDate": "2026-12-26",
+          "lastCheckedDate": "2026-12-27",
           "exceptionApplied": null
         }
       ]
@@ -259,7 +259,7 @@
           "outcome": "fail",
           "sourceUrl": "https://pib.gov.in/PressReleasePage.aspx?PRID=1779333",
           "supportingText": "To encourage girl students to pursue Technical Education, the All India Council for Technical Education (AICTE) has been implementing scholarship scheme namely AICTE Pragati Scholarship Scheme since 2014-15.",
-          "lastCheckedDate": "2026-12-26",
+          "lastCheckedDate": "2026-12-27",
           "exceptionApplied": null
         }
       ]
@@ -302,7 +302,7 @@
           "outcome": "pass",
           "sourceUrl": "https://pib.gov.in/PressReleasePage.aspx?PRID=2053142",
           "supportingText": "Farmers aged between 18 and 40 years need to contribute between Rs. 55 to Rs. 200 per month until they turn 60.",
-          "lastCheckedDate": "2026-12-26",
+          "lastCheckedDate": "2026-12-27",
           "exceptionApplied": null
         },
         {
@@ -310,7 +310,7 @@
           "outcome": "pass",
           "sourceUrl": "https://pib.gov.in/PressReleasePage.aspx?PRID=2053142",
           "supportingText": "Farmers aged between 18 and 40 years need to contribute between Rs. 55 to Rs. 200 per month until they turn 60.",
-          "lastCheckedDate": "2026-12-26",
+          "lastCheckedDate": "2026-12-27",
           "exceptionApplied": null
         },
         {
@@ -318,7 +318,7 @@
           "outcome": "unknown",
           "sourceUrl": "https://pib.gov.in/PressReleasePage.aspx?PRID=2053142",
           "supportingText": "All farmers with cultivable land holdings of up to 2 hectares and listed in state/UT land records as of 1st August 2019 are eligible for benefits under the scheme.",
-          "lastCheckedDate": "2026-12-26",
+          "lastCheckedDate": "2026-12-27",
           "exceptionApplied": null
         }
       ]

@@ -75,6 +75,7 @@ export default function CategoryGrid({
   return (
     <section className="fade-in">
       <div className="hero-panel hero-panel-centered">
+        <p className="welcome-eyebrow">{t('benefitsPage.welcomeEyebrow')}</p>
         <span className="badge badge-primary">{t('benefitsPage.heroBadge')}</span>
         <h2>{t('benefitsPage.heading')}</h2>
         <p>{t('benefitsPage.subheading')}</p>

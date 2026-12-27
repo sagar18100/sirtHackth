@@ -239,6 +239,52 @@ a {
   margin-right: auto;
 }
 
+.welcome-eyebrow {
+  margin: 0 0 0.55rem !important;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--primary) !important;
+  letter-spacing: 0.01em;
+}
+
+.about-footer {
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  margin-top: auto;
+  padding: 2.25rem 1.25rem 2.5rem;
+}
+
+.about-footer-inner {
+  max-width: 720px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.about-footer-inner h2 {
+  margin: 0 0 0.85rem;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.about-footer-inner p {
+  margin: 0 0 0.65rem;
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: var(--text-muted);
+}
+
+.about-contact {
+  margin-top: 0.95rem !important;
+  color: var(--text) !important;
+  font-weight: 500;
+}
+
+.about-copy {
+  margin-top: 0.8rem !important;
+  opacity: 0.82;
+}
+
 .hero-cta-row {
   display: flex;
   flex-wrap: wrap;
@@ -1631,6 +1677,7 @@ select:focus-visible {
   .siri-launcher,
   .siri-popup,
   .footer-info-wrapper,
+  .about-footer,
   .adaptive-input-area,
   .btn,
   .chip-btn {
