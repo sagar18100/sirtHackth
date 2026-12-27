@@ -1,0 +1,180 @@
+{
+  "generatedAt": "2026-12-27T09:00:51.151Z",
+  "mode": "live_gemini_tool_calling",
+  "model": "gemini-3.5-flash-lite",
+  "totalProfiles": 5,
+  "passedCount": 5,
+  "failedCount": 0,
+  "aiPoweredCount": 5,
+  "avgLatencyMs": 5748,
+  "profiles": [
+    {
+      "id": "eval-1-student-eligible",
+      "name": "Ananya (Fictional Student)",
+      "category": "Students",
+      "schemeSlug": "nmmss-scholarship",
+      "expectedResult": "Eligible",
+      "actualResult": "Eligible",
+      "pass": true,
+      "aiUsed": true,
+      "mode": "gemini_tool_calling",
+      "latencyMs": 6855,
+      "toolCalls": [
+        {
+          "tool": "get_scheme_corpus",
+          "status": "ok",
+          "durationMs": 0,
+          "summary": "Loaded 4 rules & 1 exception(s) for nmmss-scholarship."
+        },
+        {
+          "tool": "evaluate_eligibility_rules",
+          "status": "ok",
+          "durationMs": 2,
+          "summary": "JS evaluator verdict for nmmss-scholarship: Eligible."
+        },
+        {
+          "tool": "build_personalized_checklist",
+          "status": "ok",
+          "durationMs": 2,
+          "summary": "Built checklist with 5 personalized document(s) (human approval required)."
+        }
+      ],
+      "alternativesSuggested": []
+    },
+    {
+      "id": "eval-2-farmer-eligible",
+      "name": "Suresh (Fictional Farmer)",
+      "category": "Farmers",
+      "schemeSlug": "pm-kisan",
+      "expectedResult": "Eligible",
+      "actualResult": "Eligible",
+      "pass": true,
+      "aiUsed": true,
+      "mode": "gemini_tool_calling",
+      "latencyMs": 6499,
+      "toolCalls": [
+        {
+          "tool": "get_scheme_corpus",
+          "status": "ok",
+          "durationMs": 0,
+          "summary": "Loaded 3 rules & 0 exception(s) for pm-kisan."
+        },
+        {
+          "tool": "evaluate_eligibility_rules",
+          "status": "ok",
+          "durationMs": 0,
+          "summary": "JS evaluator verdict for pm-kisan: Eligible."
+        },
+        {
+          "tool": "build_personalized_checklist",
+          "status": "ok",
+          "durationMs": 0,
+          "summary": "Built checklist with 3 personalized document(s) (human approval required)."
+        }
+      ],
+      "alternativesSuggested": []
+    },
+    {
+      "id": "eval-3-woman-eligible",
+      "name": "Sunita (Fictional Woman Entrepreneur)",
+      "category": "Women",
+      "schemeSlug": "stand-up-india-women",
+      "expectedResult": "Eligible",
+      "actualResult": "Eligible",
+      "pass": true,
+      "aiUsed": true,
+      "mode": "gemini_tool_calling",
+      "latencyMs": 9591,
+      "toolCalls": [
+        {
+          "tool": "get_scheme_corpus",
+          "status": "ok",
+          "durationMs": 0,
+          "summary": "Loaded 4 rules & 0 exception(s) for stand-up-india-women."
+        },
+        {
+          "tool": "evaluate_eligibility_rules",
+          "status": "ok",
+          "durationMs": 0,
+          "summary": "JS evaluator verdict for stand-up-india-women: Eligible."
+        },
+        {
+          "tool": "build_personalized_checklist",
+          "status": "ok",
+          "durationMs": 0,
+          "summary": "Built checklist with 4 personalized document(s) (human approval required)."
+        }
+      ],
+      "alternativesSuggested": []
+    },
+    {
+      "id": "eval-4-student-ineligible",
+      "name": "Rohan (Fictional Student — Ineligible)",
+      "category": "Students",
+      "schemeSlug": "aicte-pragati-scholarship",
+      "expectedResult": "Not Eligible",
+      "actualResult": "Not Eligible",
+      "pass": true,
+      "aiUsed": true,
+      "mode": "gemini_tool_calling",
+      "latencyMs": 4790,
+      "toolCalls": [
+        {
+          "tool": "get_scheme_corpus",
+          "status": "ok",
+          "durationMs": 0,
+          "summary": "Loaded 4 rules & 0 exception(s) for aicte-pragati-scholarship."
+        },
+        {
+          "tool": "evaluate_eligibility_rules",
+          "status": "ok",
+          "durationMs": 1,
+          "summary": "JS evaluator verdict for aicte-pragati-scholarship: Not Eligible (missing: girlChildRankInFamily)."
+        },
+        {
+          "tool": "suggest_alternative_schemes",
+          "status": "ok",
+          "durationMs": 5,
+          "summary": "Found 2 alternative scheme(s) using captured facts."
+        }
+      ],
+      "alternativesSuggested": [
+        "aicte-saksham-scholarship",
+        "pm-vidyalaxmi"
+      ]
+    },
+    {
+      "id": "eval-5-farmer-cannot-determine",
+      "name": "Ramesh (Fictional Farmer — Insufficient Info)",
+      "category": "Farmers",
+      "schemeSlug": "pm-kmy",
+      "expectedResult": "Cannot Determine",
+      "actualResult": "Cannot Determine",
+      "pass": true,
+      "aiUsed": true,
+      "mode": "gemini_tool_calling",
+      "latencyMs": 1005,
+      "toolCalls": [
+        {
+          "tool": "get_scheme_corpus",
+          "status": "ok",
+          "durationMs": 0,
+          "summary": "Loaded 3 rules & 0 exception(s) for pm-kmy."
+        },
+        {
+          "tool": "evaluate_eligibility_rules",
+          "status": "ok",
+          "durationMs": 1,
+          "summary": "JS evaluator verdict for pm-kmy: Cannot Determine (missing: landHoldingHectares)."
+        },
+        {
+          "tool": "build_personalized_checklist",
+          "status": "ok",
+          "durationMs": 0,
+          "summary": "Built checklist with 4 personalized document(s) (human approval required)."
+        }
+      ],
+      "alternativesSuggested": []
+    }
+  ]
+}

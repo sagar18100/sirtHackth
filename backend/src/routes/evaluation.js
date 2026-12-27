@@ -18,9 +18,10 @@ function readJsonIfExists(filePath) {
   }
 }
 
-// GET /api/evaluation — Serves the 5-profile evaluation report & corpus readability summary for judges
+// GET /api/evaluation — Serves deterministic + optional live Gemini evaluation reports & corpus summary
 router.get('/', (_req, res) => {
   const evaluation = readJsonIfExists(path.join(backendRoot, 'eval', 'report.json'));
+  const liveEvaluation = readJsonIfExists(path.join(backendRoot, 'eval', 'live-report.json'));
   const corpus = readJsonIfExists(path.join(backendRoot, 'corpus', 'report.json'));
 
   if (!evaluation) {
@@ -31,6 +32,7 @@ router.get('/', (_req, res) => {
 
   return res.json({
     evaluation,
+    liveEvaluation,
     corpus,
   });
 });

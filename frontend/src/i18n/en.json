@@ -259,6 +259,7 @@
     "citationsShown": "Citations Shown ({{count}})",
     "exceptionApplied": "Exception applied:",
     "lastChecked": "Last checked:",
-    "officialSource": "Official Source ↗"
+    "officialSource": "Official Source ↗",
+    "liveTitle": "Live Tool-Calling Orchestrator Run"
   }
 }

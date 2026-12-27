@@ -27,6 +27,7 @@ export default function EvaluationReport({ onBack }) {
   }, []);
 
   const evaluation = data?.evaluation;
+  const liveEvaluation = data?.liveEvaluation;
   const corpus = data?.corpus;
 
   return (
@@ -174,6 +175,46 @@ export default function EvaluationReport({ onBack }) {
               </div>
             </article>
           ))}
+
+          {liveEvaluation && (
+            <section className="card fade-in">
+              <div className="meta-row" style={{ justifyContent: 'space-between', marginBottom: '0.65rem' }}>
+                <div>
+                  <span className="badge badge-primary">
+                    {liveEvaluation.mode === 'live_gemini_tool_calling'
+                      ? t('agentTrace.geminiMode')
+                      : t('agentTrace.fallbackMode')}
+                  </span>
+                  <h3 style={{ margin: '0.35rem 0 0' }}>
+                    {t('evalReport.liveTitle')}
+                  </h3>
+                </div>
+                <span className="badge badge-success">
+                  {liveEvaluation.passedCount}/{liveEvaluation.totalProfiles} PASS • {liveEvaluation.avgLatencyMs}ms avg
+                </span>
+              </div>
+              <div className="details-grid">
+                {(liveEvaluation.profiles || []).map((lp) => (
+                  <div key={lp.id} className="detail-tile">
+                    <div className="meta-row" style={{ justifyContent: 'space-between', marginBottom: '0.25rem' }}>
+                      <strong>{lp.name}</strong>
+                      <span className={`badge ${lp.pass ? 'badge-success' : 'badge-danger'}`}>
+                        {lp.pass ? 'PASS' : 'FAIL'}
+                      </span>
+                    </div>
+                    <div style={{ fontSize: '0.83rem', color: 'var(--text-muted)' }}>
+                      {lp.actualResult} • {lp.latencyMs}ms • {lp.toolCalls?.length || 0} tools
+                    </div>
+                    {lp.alternativesSuggested?.length > 0 && (
+                      <div style={{ fontSize: '0.78rem', marginTop: '0.25rem', color: 'var(--primary)' }}>
+                        Alternatives: {lp.alternativesSuggested.join(', ')}
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
         </>
       )}
     </section>

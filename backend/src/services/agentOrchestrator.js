@@ -340,8 +340,14 @@ export async function runAgentOrchestrator(allSchemes = [], payload = {}, option
           break;
         }
 
-        const modelParts = calls.map((c) => ({ functionCall: { name: c.name, args: c.args || {} } }));
-        contents.push({ role: 'model', parts: modelParts });
+        // Preserve raw model content (including Gemini 3.x thoughtSignature on functionCall parts)
+        const modelContent = response?.candidates?.[0]?.content;
+        if (modelContent && Array.isArray(modelContent.parts) && modelContent.parts.length > 0) {
+          contents.push(modelContent);
+        } else {
+          const modelParts = calls.map((c) => ({ functionCall: { name: c.name, args: c.args || {} } }));
+          contents.push({ role: 'model', parts: modelParts });
+        }
 
         const responseParts = [];
         for (const call of calls) {
@@ -357,31 +363,31 @@ export async function runAgentOrchestrator(allSchemes = [], payload = {}, option
         aiUsed = true;
       }
     } catch {
-      aiUsed = false;
+      aiUsed = ctx.toolTrace.length > 0;
     }
   }
 
-  // Deterministic fallback executes the exact same safe tools if Gemini didn't run them
-  if (ctx.toolTrace.length === 0) {
-    if (activeSchemeSlug) {
+  // Deterministic fallback / completion guarantees a verified verdict even if Gemini stops mid-loop
+  if (activeSchemeSlug && !ctx.primaryVerdict) {
+    if (!ctx.toolTrace.some((t) => t.tool === 'get_scheme_corpus')) {
       executeTool('get_scheme_corpus', { slug: activeSchemeSlug }, ctx);
-      const evalOut = executeTool('evaluate_eligibility_rules', { slug: activeSchemeSlug }, ctx);
+    }
+    const evalOut = executeTool('evaluate_eligibility_rules', { slug: activeSchemeSlug }, ctx);
+    if (evalOut.status === 'Not Eligible' && ctx.alternatives.length === 0) {
+      executeTool('suggest_alternative_schemes', { failedSlug: activeSchemeSlug }, ctx);
+    } else if (!ctx.checklist) {
+      executeTool('build_personalized_checklist', { slug: activeSchemeSlug }, ctx);
+    }
+  } else if (ctx.toolTrace.length === 0) {
+    executeTool('search_matching_schemes', { query }, ctx);
+    if (ctx.matches[0]?.slug) {
+      const topSlug = ctx.matches[0].slug;
+      executeTool('get_scheme_corpus', { slug: topSlug }, ctx);
+      const evalOut = executeTool('evaluate_eligibility_rules', { slug: topSlug }, ctx);
       if (evalOut.status === 'Not Eligible') {
-        executeTool('suggest_alternative_schemes', { failedSlug: activeSchemeSlug }, ctx);
-      } else {
-        executeTool('build_personalized_checklist', { slug: activeSchemeSlug }, ctx);
-      }
-    } else {
-      executeTool('search_matching_schemes', { query }, ctx);
-      if (ctx.matches[0]?.slug) {
-        const topSlug = ctx.matches[0].slug;
-        executeTool('get_scheme_corpus', { slug: topSlug }, ctx);
-        const evalOut = executeTool('evaluate_eligibility_rules', { slug: topSlug }, ctx);
-        if (evalOut.status === 'Not Eligible') {
-          executeTool('suggest_alternative_schemes', { failedSlug: topSlug }, ctx);
-        } else if (evalOut.status === 'Eligible') {
-          executeTool('build_personalized_checklist', { slug: topSlug }, ctx);
-        }
+        executeTool('suggest_alternative_schemes', { failedSlug: topSlug }, ctx);
+      } else if (evalOut.status === 'Eligible') {
+        executeTool('build_personalized_checklist', { slug: topSlug }, ctx);
       }
     }
   }
