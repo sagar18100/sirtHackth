@@ -127,7 +127,15 @@ function EvaluationBlock({ title, evaluation, isHi, t, schemeOfficialUrl }) {
   );
 }
 
-export default function SchemeChecker({ scheme, allSchemes = [], onSelectScheme, onBack }) {
+export default function SchemeChecker({
+  scheme,
+  allSchemes = [],
+  user = null,
+  onSaveToCloud,
+  onRequireAuth,
+  onSelectScheme,
+  onBack,
+}) {
   const { t, i18n } = useTranslation();
   const isHi = i18n.language === 'hi';
 
@@ -155,6 +163,7 @@ export default function SchemeChecker({ scheme, allSchemes = [], onSelectScheme,
   const [activeOcrItem, setActiveOcrItem] = useState(null);
   const [ocrVerifiedItems, setOcrVerifiedItems] = useState({});
   const [savedProfile, setSavedProfile] = useState(() => loadSavedProfile());
+  const [cloudSavedMsg, setCloudSavedMsg] = useState('');
 
   useEffect(() => {
     try {
@@ -1078,6 +1087,39 @@ export default function SchemeChecker({ scheme, allSchemes = [], onSelectScheme,
                   >
                     🖨️ {isHi ? 'प्रिंट / PDF' : 'Print / PDF'}
                   </button>
+                  {onSaveToCloud && (
+                    <button
+                      type="button"
+                      className="btn btn-sm"
+                      onClick={async () => {
+                        setCloudSavedMsg('');
+                        try {
+                          const ok = await onSaveToCloud({
+                            schemeSlug: scheme.slug,
+                            schemeName: scheme.name,
+                            verdict: evaluationData?.savedEvaluation?.status || 'Cannot Determine',
+                            approved: checklistApproved,
+                            approvedAt,
+                            completedCount: checkedCount,
+                            totalCount: checklist.items.length,
+                            startDate,
+                            lastDate,
+                            officialUrl: scheme.officialUrl,
+                            portalUrl: checklist.portalUrl,
+                            items: checklist.items,
+                          });
+                          if (ok) {
+                            setCloudSavedMsg(isHi ? 'क्लाउड में सहेजा गया ✓' : 'Saved to cloud ✓');
+                            setTimeout(() => setCloudSavedMsg(''), 2500);
+                          }
+                        } catch (err) {
+                          setErrorMsg(err.message || 'Could not save checklist to cloud.');
+                        }
+                      }}
+                    >
+                      ☁️ {cloudSavedMsg || (user ? (isHi ? 'क्लाउड में सहेजें' : 'Save to Cloud') : (isHi ? 'सहेजने के लिए लॉगिन' : 'Save to Cloud'))}
+                    </button>
+                  )}
                 </div>
               </div>
               <p style={{ color: 'var(--text-muted)', marginTop: '0.35rem' }}>
@@ -1190,6 +1232,8 @@ export default function SchemeChecker({ scheme, allSchemes = [], onSelectScheme,
                           schemeSlug={scheme.slug}
                           expectedDocument={item.textEn.replace(/^Keep ready for official portal submission:\s*/i, '')}
                           userAnswers={answers}
+                          user={user}
+                          onRequireAuth={onRequireAuth}
                           onConfirmChecked={() => {
                             setCheckedItems((prev) => ({ ...prev, [item.id]: true }));
                             setOcrVerifiedItems((prev) => ({ ...prev, [item.id]: true }));

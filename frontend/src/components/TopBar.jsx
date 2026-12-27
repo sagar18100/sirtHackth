@@ -6,6 +6,8 @@ export default function TopBar({
   onToggleTheme,
   onGoHome,
   onOpenEvaluation,
+  onOpenMenu,
+  user = null,
   backendStatus = 'checking',
   onRetryBackend,
 }) {
@@ -36,13 +38,25 @@ export default function TopBar({
       <div className="civic-accent-strip" aria-hidden="true" />
       <header className="top-bar">
         <div className="top-bar-inner">
-          <div
-            className="brand"
-            onClick={onGoHome}
-            onKeyDown={handleBrandKeyDown}
-            role="button"
-            tabIndex={0}
-          >
+          <div className="meta-row" style={{ gap: '0.6rem', flexWrap: 'nowrap' }}>
+            <button
+              type="button"
+              className="hamburger-btn"
+              onClick={onOpenMenu}
+              aria-label={user ? 'Open account menu (Signed In)' : 'Open account menu (Guest Mode)'}
+              title={user ? `Signed in: ${user.email}` : 'Guest Mode — Open Menu'}
+            >
+              <span />
+              <span />
+              <span />
+            </button>
+            <div
+              className="brand"
+              onClick={onGoHome}
+              onKeyDown={handleBrandKeyDown}
+              role="button"
+              tabIndex={0}
+            >
             <div className="brand-mark" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2">
                 <path d="M12 2L4 5v6c0 5.25 3.4 10.1 8 11 4.6-.9 8-5.75 8-11V5l-8-3z" />
@@ -53,6 +67,7 @@ export default function TopBar({
               <h1 className="brand-title">{t('appTitle')}</h1>
               <p className="brand-sub">{t('appSubtitle')}</p>
             </div>
+          </div>
           </div>
           <div className="top-controls">
             <button

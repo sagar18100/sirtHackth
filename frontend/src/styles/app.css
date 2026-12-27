@@ -1589,6 +1589,118 @@ a {
   border-bottom: 3px solid #0d9488;
 }
 
+/* Minimal Hamburger Toggle, Slide-Out Account Drawer & Auth Modal */
+.hamburger-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+  flex-shrink: 0;
+  padding: 0;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.hamburger-btn:hover {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.hamburger-btn span {
+  display: block;
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--text);
+}
+
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(0, 0, 0, 0.42);
+  display: flex;
+  justify-content: flex-start;
+}
+
+.account-drawer {
+  width: min(330px, 90vw);
+  height: 100%;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.28);
+  padding: 1.15rem 1.1rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.drawer-section {
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.drawer-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.drawer-list-item {
+  background: var(--surface-muted);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.6rem 0.7rem;
+}
+
+.auth-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.auth-modal {
+  width: min(420px, 100%);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.25rem 1.3rem;
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.32);
+}
+
+.auth-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 0.85rem;
+}
+
+.auth-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
 .category-cta {
   font-size: 0.84rem;
   font-weight: 700;
@@ -1734,6 +1846,9 @@ select:focus-visible {
   .siri-popup,
   .footer-info-wrapper,
   .about-footer,
+  .drawer-backdrop,
+  .auth-modal-backdrop,
+  .hamburger-btn,
   .adaptive-input-area,
   .btn,
   .chip-btn {

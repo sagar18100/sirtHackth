@@ -2,11 +2,12 @@ import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { fetchEvaluationReport } from '../api/client.js';
 
-export default function EvaluationReport({ onBack }) {
+export default function EvaluationReport({ user = null, onSaveToCloud, onBack }) {
   const { t } = useTranslation();
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [saveMsg, setSaveMsg] = useState('');
 
   useEffect(() => {
     let active = true;
@@ -32,10 +33,38 @@ export default function EvaluationReport({ onBack }) {
 
   return (
     <section className="fade-in">
-      <div style={{ marginBottom: '1rem' }}>
+      <div className="meta-row" style={{ justifyContent: 'space-between', marginBottom: '1rem' }}>
         <button type="button" className="btn" onClick={onBack}>
           ← {t('evalReport.back')}
         </button>
+        {onSaveToCloud && evaluation && (
+          <button
+            type="button"
+            className="btn btn-sm"
+            onClick={async () => {
+              setSaveMsg('');
+              try {
+                const ok = await onSaveToCloud({
+                  title: `Eval Snapshot (${new Date().toLocaleDateString()})`,
+                  mode: evaluation.mode,
+                  totalProfiles: evaluation.totalProfiles,
+                  passedCount: evaluation.passedCount,
+                  failedCount: evaluation.failedCount,
+                  livePassedCount: liveEvaluation?.passedCount ?? null,
+                  snapshot: { generatedAt: evaluation.generatedAt, model: liveEvaluation?.model || null },
+                });
+                if (ok) {
+                  setSaveMsg('Saved to cloud ✓');
+                  setTimeout(() => setSaveMsg(''), 2500);
+                }
+              } catch (err) {
+                setError(err.message || 'Could not save report.');
+              }
+            }}
+          >
+            ☁️ {saveMsg || (user ? 'Save Report to Cloud' : 'Save Report to Cloud')}
+          </button>
+        )}
       </div>
 
       <div className="hero-panel">

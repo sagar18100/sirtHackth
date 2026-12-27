@@ -9,7 +9,21 @@ import SchemeChecker from './components/SchemeChecker.jsx';
 import FooterInfoBox from './components/FooterInfoBox.jsx';
 import YourSiriPopup from './components/YourSiriPopup.jsx';
 import EvaluationReport from './components/EvaluationReport.jsx';
-import { checkBackendHealth, fetchSchemes } from './api/client.js';
+import AccountDrawer from './components/AccountDrawer.jsx';
+import AuthModal from './components/AuthModal.jsx';
+import {
+  checkBackendHealth,
+  fetchSchemes,
+  getStoredAuthToken,
+  setStoredAuthToken,
+  authMe,
+  fetchSavedChecklists,
+  saveCloudChecklist,
+  deleteCloudChecklist,
+  fetchSavedEvalReports,
+  saveCloudEvalReport,
+  deleteCloudEvalReport,
+} from './api/client.js';
 
 export default function App() {
   const { t, i18n } = useTranslation();
@@ -25,6 +39,110 @@ export default function App() {
   const [selectedCategory, setSelectedCategory] = useState(null);
   const [selectedScheme, setSelectedScheme] = useState(null);
   const [showEvalReport, setShowEvalReport] = useState(false);
+  const [user, setUser] = useState(null);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [authModalOpen, setAuthModalOpen] = useState(false);
+  const [authModalMode, setAuthModalMode] = useState('signin');
+  const [authContextMsg, setAuthContextMsg] = useState('');
+  const [urlResetToken, setUrlResetToken] = useState('');
+  const [savedChecklists, setSavedChecklists] = useState([]);
+  const [savedEvalReports, setSavedEvalReports] = useState([]);
+
+  const loadCloudData = useCallback(async () => {
+    try {
+      const [clRes, erRes] = await Promise.all([
+        fetchSavedChecklists(),
+        fetchSavedEvalReports(),
+      ]);
+      setSavedChecklists(clRes.checklists || []);
+      setSavedEvalReports(erRes.reports || []);
+    } catch {
+      // Non-blocking
+    }
+  }, []);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const rt = params.get('resetToken');
+    if (rt) {
+      setUrlResetToken(rt);
+      setAuthModalMode('reset');
+      setAuthModalOpen(true);
+    }
+
+    if (getStoredAuthToken()) {
+      authMe()
+        .then((res) => {
+          if (res?.user) {
+            setUser(res.user);
+            loadCloudData();
+          }
+        })
+        .catch(() => {
+          setStoredAuthToken('');
+          setUser(null);
+        });
+    }
+  }, [loadCloudData]);
+
+  const openAuthModal = (mode = 'signin', contextMsg = '') => {
+    setDrawerOpen(false);
+    setAuthModalMode(mode);
+    setAuthContextMsg(contextMsg);
+    setAuthModalOpen(true);
+  };
+
+  const handleAuthSuccess = (res) => {
+    if (res?.token) setStoredAuthToken(res.token);
+    if (res?.user) setUser(res.user);
+    setAuthModalOpen(false);
+    setUrlResetToken('');
+    loadCloudData();
+  };
+
+  const handleSignOut = () => {
+    setStoredAuthToken('');
+    setUser(null);
+    setSavedChecklists([]);
+    setSavedEvalReports([]);
+    setDrawerOpen(false);
+  };
+
+  const handleSaveChecklistToCloud = async (payload) => {
+    if (!user) {
+      openAuthModal(
+        'signin',
+        'Sign in to save this checklist to the cloud. Guest drafts stay local on this device.'
+      );
+      return false;
+    }
+    await saveCloudChecklist(payload);
+    await loadCloudData();
+    return true;
+  };
+
+  const handleSaveEvalReportToCloud = async (payload) => {
+    if (!user) {
+      openAuthModal(
+        'signin',
+        'Sign in to save evaluation reports to the cloud. Guest reports stay session-only.'
+      );
+      return false;
+    }
+    await saveCloudEvalReport(payload);
+    await loadCloudData();
+    return true;
+  };
+
+  const handleDeleteChecklist = async (id) => {
+    await deleteCloudChecklist(id);
+    setSavedChecklists((prev) => prev.filter((c) => c._id !== id));
+  };
+
+  const handleDeleteEvalReport = async (id) => {
+    await deleteCloudEvalReport(id);
+    setSavedEvalReports((prev) => prev.filter((r) => r._id !== id));
+  };
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -85,8 +203,45 @@ export default function App() {
           setShowEvalReport(true);
           setSelectedScheme(null);
         }}
+        onOpenMenu={() => setDrawerOpen(true)}
+        user={user}
         backendStatus={backendStatus}
         onRetryBackend={loadAppData}
+      />
+
+      <AccountDrawer
+        open={drawerOpen}
+        user={user}
+        savedChecklists={savedChecklists}
+        savedEvalReports={savedEvalReports}
+        onClose={() => setDrawerOpen(false)}
+        onOpenAuth={openAuthModal}
+        onSignOut={handleSignOut}
+        onOpenChecklistScheme={(slug) => {
+          const found = schemes.find((s) => s.slug === slug);
+          if (found) {
+            setSelectedCategory(found.category);
+            setSelectedScheme(found);
+            setShowEvalReport(false);
+          }
+          setDrawerOpen(false);
+        }}
+        onDeleteChecklist={handleDeleteChecklist}
+        onDeleteEvalReport={handleDeleteEvalReport}
+        onOpenEvalReport={() => {
+          setShowEvalReport(true);
+          setSelectedScheme(null);
+          setDrawerOpen(false);
+        }}
+      />
+
+      <AuthModal
+        open={authModalOpen}
+        initialMode={authModalMode}
+        initialResetToken={urlResetToken}
+        contextMessage={authContextMsg}
+        onSuccess={handleAuthSuccess}
+        onClose={() => setAuthModalOpen(false)}
       />
 
       <main className="main-content">
@@ -148,7 +303,11 @@ export default function App() {
         )}
 
         {!loading && !error && showEvalReport && (
-          <EvaluationReport onBack={() => setShowEvalReport(false)} />
+          <EvaluationReport
+            user={user}
+            onSaveToCloud={handleSaveEvalReportToCloud}
+            onBack={() => setShowEvalReport(false)}
+          />
         )}
 
         {!loading && !error && !showEvalReport && !selectedCategory && !selectedScheme && (
@@ -191,6 +350,9 @@ export default function App() {
           <SchemeChecker
             scheme={selectedScheme}
             allSchemes={schemes}
+            user={user}
+            onSaveToCloud={handleSaveChecklistToCloud}
+            onRequireAuth={openAuthModal}
             onSelectScheme={(altScheme) => {
               setSelectedCategory(altScheme.category);
               setSelectedScheme(altScheme);

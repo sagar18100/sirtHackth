@@ -17,6 +17,8 @@ export default function DocumentOcrPanel({
   schemeSlug,
   expectedDocument,
   userAnswers = {},
+  user = null,
+  onRequireAuth,
   onConfirmChecked,
   onClose,
 }) {
@@ -241,11 +243,27 @@ export default function DocumentOcrPanel({
             <span style={{ fontSize: '0.76rem', color: 'var(--text-muted)' }}>
               {result.disclaimer}
             </span>
-            {result.status === 'Ready' && onConfirmChecked && (
-              <button type="button" className="btn btn-primary btn-sm" onClick={onConfirmChecked}>
-                ✓ {t('ocr.markChecked')}
-              </button>
-            )}
+            <div className="meta-row" style={{ gap: '0.4rem' }}>
+              {onRequireAuth && !user && (
+                <button
+                  type="button"
+                  className="btn btn-sm"
+                  onClick={() =>
+                    onRequireAuth(
+                      'signin',
+                      'Permanent document vault saving requires Sign In. Guest OCR stays in-memory only for this session.'
+                    )
+                  }
+                >
+                  🔒 Save to Vault
+                </button>
+              )}
+              {result.status === 'Ready' && onConfirmChecked && (
+                <button type="button" className="btn btn-primary btn-sm" onClick={onConfirmChecked}>
+                  ✓ {t('ocr.markChecked')}
+                </button>
+              )}
+            </div>
           </div>
         </div>
       )}
