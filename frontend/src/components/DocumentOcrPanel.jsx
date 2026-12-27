@@ -16,6 +16,7 @@ function readFileAsDataUrl(file) {
 export default function DocumentOcrPanel({
   schemeSlug,
   expectedDocument,
+  userAnswers = {},
   onConfirmChecked,
   onClose,
 }) {
@@ -56,6 +57,7 @@ export default function DocumentOcrPanel({
         fileName: selectedFile.name,
         mimeType: selectedFile.type || 'image/png',
         fileBase64,
+        userAnswers,
         preferredLanguage: isHi ? 'hi' : 'en',
       });
       setResult(res);
@@ -74,6 +76,10 @@ export default function DocumentOcrPanel({
         : 'badge-warning';
 
   const safeFacts = result?.extractedSafeFacts ? Object.entries(result.extractedSafeFacts) : [];
+  const fieldMatching = Array.isArray(result?.fieldMatching) ? result.fieldMatching : [];
+  const matchedFieldsCount = fieldMatching.filter((m) => m.matchStatus === 'matched').length;
+  const matchPct =
+    fieldMatching.length > 0 ? Math.round((matchedFieldsCount / fieldMatching.length) * 100) : 0;
   const warnings = isHi ? result?.warningsHi || [] : result?.warningsEn || [];
 
   return (
@@ -112,6 +118,12 @@ export default function DocumentOcrPanel({
         </button>
       </div>
 
+      {checking && (
+        <div className="progress-track" style={{ marginTop: '0.7rem' }} aria-label="Scanning document">
+          <div className="progress-fill progress-indeterminate" />
+        </div>
+      )}
+
       {error && (
         <div className="banner banner-danger" style={{ marginTop: '0.75rem', fontSize: '0.84rem' }}>
           {error}
@@ -133,6 +145,59 @@ export default function DocumentOcrPanel({
             <strong>{t('ocr.detectedLabel')}:</strong> {result.detectedDocumentType}
           </div>
 
+          {fieldMatching.length > 0 && (
+            <div className="ocr-match-box">
+              <div className="meta-row" style={{ justifyContent: 'space-between', marginBottom: '0.3rem' }}>
+                <span className="scheme-meta-label">
+                  {isHi ? 'रीयल-टाइम फ़ील्ड मिलान' : 'Real-Time Field Matching Feedback'}
+                </span>
+                <span className={`badge ${matchPct === 100 ? 'badge-success' : 'badge-warning'}`}>
+                  {matchedFieldsCount}/{fieldMatching.length} {isHi ? 'मेल' : 'matched'} ({matchPct}%)
+                </span>
+              </div>
+              <div className="progress-track" style={{ margin: '0.35rem 0 0.6rem' }}>
+                <div
+                  className={`progress-fill ${matchPct === 100 ? 'complete' : ''}`}
+                  style={{ width: `${matchPct}%` }}
+                />
+              </div>
+              {fieldMatching.map((fm) => (
+                <div key={fm.field} className="ocr-match-row">
+                  <div className="meta-row" style={{ justifyContent: 'space-between' }}>
+                    <strong style={{ fontSize: '0.84rem' }}>
+                      {isHi ? fm.labelHi : fm.labelEn}
+                    </strong>
+                    <span
+                      className={`badge ${
+                        fm.matchStatus === 'matched'
+                          ? 'badge-success'
+                          : fm.matchStatus === 'mismatch'
+                            ? 'badge-danger'
+                            : 'badge-warning'
+                      }`}
+                    >
+                      {fm.matchStatus === 'matched'
+                        ? isHi ? 'मेल खाता है' : 'Matched'
+                        : fm.matchStatus === 'mismatch'
+                          ? isHi ? 'अंतर मिला' : 'Mismatch'
+                          : isHi ? 'दस्तावेज़ में नहीं मिला' : 'Missing in Doc'}
+                    </span>
+                  </div>
+                  <div className="ocr-match-values">
+                    <span>{isHi ? 'दस्तावेज़:' : 'Doc:'} <strong>{fm.documentValue ?? '—'}</strong></span>
+                    {fm.profileValue !== null && (
+                      <span>{isHi ? 'प्रोफ़ाइल:' : 'Your Answer:'} <strong>{String(fm.profileValue)}</strong></span>
+                    )}
+                    <span>{isHi ? 'नियम:' : 'Rule:'} <code>{fm.officialRequirement}</code></span>
+                  </div>
+                  <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginTop: '0.18rem' }}>
+                    {isHi ? fm.messageHi : fm.messageEn}
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+
           {safeFacts.length > 0 && (
             <div className="facts-strip" style={{ marginBottom: '0.6rem' }}>
               <span className="scheme-meta-label">{t('ocr.safeFactsLabel')}:</span>
@@ -144,7 +209,7 @@ export default function DocumentOcrPanel({
             </div>
           )}
 
-          {result.ruleChecks?.length > 0 && (
+          {result.ruleChecks?.length > 0 && fieldMatching.length === 0 && (
             <div style={{ marginBottom: '0.6rem' }}>
               <div className="scheme-meta-label" style={{ marginBottom: '0.25rem' }}>
                 {t('ocr.ruleCheckLabel')}

@@ -32,6 +32,7 @@ export const OcrVerifyRequestSchema = z.object({
   fileName: z.string().max(260).optional().default(''),
   mimeType: z.string().min(5),
   fileBase64: z.string().min(20),
+  userAnswers: z.record(z.unknown()).optional().default({}),
   preferredLanguage: z.enum(['en', 'hi']).optional().default('en'),
 });
 
@@ -145,9 +146,75 @@ export function checkExtractedFactsAgainstScheme(safeFacts, scheme, answers = {}
  * NEVER stores uploaded files, NEVER returns Aadhaar/PAN/bank numbers,
  * and NEVER auto-approves or auto-submits applications.
  */
+export function buildFieldMatchingFeedback(safeFacts = {}, scheme, rawUserAnswers = {}) {
+  const safeAnswers = sanitizeSafeFacts(rawUserAnswers);
+  const matches = [];
+  const schemeRules = Array.isArray(scheme?.rules) ? scheme.rules : [];
+
+  for (const rule of schemeRules) {
+    if (!SAFE_FACT_KEYS.has(rule.field)) continue;
+    const hasDoc = rule.field in safeFacts;
+    const hasProfile = rule.field in safeAnswers;
+    if (!hasDoc && !hasProfile) continue;
+
+    const docVal = hasDoc ? safeFacts[rule.field] : null;
+    const profileVal = hasProfile ? safeAnswers[rule.field] : null;
+    const ruleEval = hasDoc ? evaluateSingleRule(rule, docVal, { ...safeAnswers, ...safeFacts }) : null;
+
+    let matchStatus = 'missing_in_doc';
+    let messageEn = `Could not detect "${rule.field}" on this document.`;
+    let messageHi = `इस दस्तावेज़ में "${rule.field}" की पहचान नहीं हो सकी।`;
+
+    if (hasDoc && hasProfile) {
+      const sameValue =
+        typeof docVal === 'number' && typeof profileVal === 'number'
+          ? Math.abs(docVal - profileVal) < 0.001
+          : String(docVal).trim().toLowerCase() === String(profileVal).trim().toLowerCase();
+
+      if (sameValue && ruleEval?.outcome !== 'fail') {
+        matchStatus = 'matched';
+        messageEn = `Matches your saved answer (${profileVal}) and official rule.`;
+        messageHi = `आपके सहेजे गए उत्तर (${profileVal}) और आधिकारिक नियम से मेल खाता है।`;
+      } else if (!sameValue) {
+        matchStatus = 'mismatch';
+        messageEn = `Mismatch: document shows ${docVal}, your profile says ${profileVal}.`;
+        messageHi = `अंतर: दस्तावेज़ में ${docVal} है, आपकी प्रोफ़ाइल में ${profileVal} है।`;
+      } else {
+        matchStatus = 'mismatch';
+        messageEn = `Document matches your answer (${docVal}), but fails the official rule (${rule.operator} ${rule.value}).`;
+        messageHi = `दस्तावेज़ आपके उत्तर (${docVal}) से मेल खाता है, पर आधिकारिक नियम (${rule.operator} ${rule.value}) पूरा नहीं करता।`;
+      }
+    } else if (hasDoc && !hasProfile) {
+      matchStatus = ruleEval?.outcome === 'fail' ? 'mismatch' : 'matched';
+      messageEn =
+        ruleEval?.outcome === 'fail'
+          ? `Document value (${docVal}) fails official rule (${rule.operator} ${rule.value}).`
+          : `Document value (${docVal}) satisfies official rule (${rule.operator} ${rule.value}).`;
+      messageHi =
+        ruleEval?.outcome === 'fail'
+          ? `दस्तावेज़ मान (${docVal}) आधिकारिक नियम (${rule.operator} ${rule.value}) पूरा नहीं करता।`
+          : `दस्तावेज़ मान (${docVal}) आधिकारिक नियम (${rule.operator} ${rule.value}) पूरा करता है।`;
+    }
+
+    matches.push({
+      field: rule.field,
+      labelEn: rule.condition || rule.labelEn || rule.field,
+      labelHi: rule.labelHi || rule.condition || rule.field,
+      documentValue: docVal,
+      profileValue: profileVal,
+      officialRequirement: `${rule.operator} ${JSON.stringify(rule.value)}`,
+      matchStatus,
+      messageEn,
+      messageHi,
+    });
+  }
+
+  return matches;
+}
+
 export async function verifyDocumentWithOcr(payload, scheme, options = {}) {
   const parsed = OcrVerifyRequestSchema.parse(payload);
-  const { expectedDocument, fileName, mimeType, fileBase64, preferredLanguage } = parsed;
+  const { expectedDocument, fileName, mimeType, fileBase64, userAnswers, preferredLanguage } = parsed;
 
   const cleanMime = mimeType.split(';')[0].trim().toLowerCase();
   if (!ALLOWED_MIME_TYPES.has(cleanMime)) {
@@ -236,7 +303,9 @@ export async function verifyDocumentWithOcr(payload, scheme, options = {}) {
   }
 
   const extractedSafeFacts = sanitizeSafeFacts(out.extractedSafeFacts);
-  const ruleChecks = checkExtractedFactsAgainstScheme(extractedSafeFacts, scheme);
+  const ruleChecks = checkExtractedFactsAgainstScheme(extractedSafeFacts, scheme, userAnswers);
+  const fieldMatching = buildFieldMatchingFeedback(extractedSafeFacts, scheme, userAnswers);
+  const hasFieldMismatch = fieldMatching.some((m) => m.matchStatus === 'mismatch');
   const warningsEn = [...out.warningsEn];
   const warningsHi = [...out.warningsHi];
 
@@ -257,7 +326,7 @@ export async function verifyDocumentWithOcr(payload, scheme, options = {}) {
     status = 'Unreadable';
   } else if (!out.matchesExpected) {
     status = 'Wrong Document';
-  } else if (hasFailedRule || expired || out.readability === 'partial' || warningsEn.length > 0) {
+  } else if (hasFailedRule || hasFieldMismatch || expired || out.readability === 'partial' || warningsEn.length > 0) {
     status = 'Needs Attention';
   }
 
@@ -288,6 +357,7 @@ export async function verifyDocumentWithOcr(payload, scheme, options = {}) {
     readability: out.readability,
     extractedSafeFacts,
     ruleChecks,
+    fieldMatching,
     warningsEn,
     warningsHi,
     message: preferredLanguage === 'hi' ? messageHi : messageEn,

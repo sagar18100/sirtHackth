@@ -9,6 +9,13 @@ import {
 import AgentToolTrace from './AgentToolTrace.jsx';
 import DocumentOcrPanel from './DocumentOcrPanel.jsx';
 import { getBeneficiaryImage } from '../utils/beneficiaryImages.js';
+import {
+  loadSavedProfile,
+  saveProfileFacts,
+  clearSavedProfile,
+  loadChecklistState,
+  saveChecklistState,
+} from '../utils/userProfileStorage.js';
 
 const SENSITIVE_DOC_REGEX =
   /\b(aadhaar|aadhar|pan\s*card|pan\s*number|bank\s*account|passbook|cancelled\s*cheque|account\s*number|ifsc)\b|(आधार|पैन|बैंक\s*खाता|पासबुक)/i;
@@ -146,6 +153,8 @@ export default function SchemeChecker({ scheme, allSchemes = [], onSelectScheme,
   const [agentMode, setAgentMode] = useState('deterministic_tool_chain');
   const [alternatives, setAlternatives] = useState([]);
   const [activeOcrItem, setActiveOcrItem] = useState(null);
+  const [ocrVerifiedItems, setOcrVerifiedItems] = useState({});
+  const [savedProfile, setSavedProfile] = useState(() => loadSavedProfile());
 
   useEffect(() => {
     try {
@@ -169,7 +178,9 @@ export default function SchemeChecker({ scheme, allSchemes = [], onSelectScheme,
     setTypedInput('');
     setCurrentQuestion(null);
     setAdaptiveDone(false);
-    setCheckedItems({});
+    const persistedList = loadChecklistState(scheme.slug);
+    setCheckedItems(persistedList.checkedItems);
+    setOcrVerifiedItems(persistedList.ocrVerifiedItems);
     setChecklistApproved(false);
     setApprovedAt(null);
     setCopied(false);
@@ -209,6 +220,10 @@ export default function SchemeChecker({ scheme, allSchemes = [], onSelectScheme,
     };
   }, [scheme.slug, retryCounter]);
 
+  useEffect(() => {
+    saveChecklistState(scheme.slug, checkedItems, ocrVerifiedItems);
+  }, [scheme.slug, checkedItems, ocrVerifiedItems]);
+
   const clearApproval = () => {
     setChecklistApproved(false);
     setApprovedAt(null);
@@ -234,7 +249,9 @@ export default function SchemeChecker({ scheme, allSchemes = [], onSelectScheme,
         comparison,
       });
 
-      setAnswers(res.updatedAnswers || {});
+      const nextAnswers = res.updatedAnswers || {};
+      setAnswers(nextAnswers);
+      setSavedProfile(saveProfileFacts(nextAnswers));
       setAskedFields(res.askedFields || []);
       setEvaluationData(res.evaluation);
       setCurrentQuestion(res.nextQuestion || null);
@@ -285,6 +302,7 @@ export default function SchemeChecker({ scheme, allSchemes = [], onSelectScheme,
     try {
       const res = await evaluateSchemeAnswers(scheme.slug, merged, comparison);
       setAnswers(merged);
+      setSavedProfile(saveProfileFacts(merged));
       setDraftAnswers({});
       setEvaluationData(res.evaluation);
       const nextQ = res.evaluation?.nextQuestions?.[0] || null;
@@ -434,8 +452,44 @@ export default function SchemeChecker({ scheme, allSchemes = [], onSelectScheme,
   const totalRuleCount = citedRules.length || 1;
   const ruleProgressPct = Math.round((answeredRuleCount / totalRuleCount) * 100);
 
+  const handleApplySavedProfile = async () => {
+    const profile = loadSavedProfile();
+    if (Object.keys(profile).length === 0 || submitting) return;
+    setSubmitting(true);
+    setErrorMsg('');
+    clearApproval();
+    try {
+      const merged = { ...profile, ...answers };
+      const res = await evaluateSchemeAnswers(scheme.slug, merged, comparison);
+      setAnswers(merged);
+      setEvaluationData(res.evaluation);
+      const nextQ = res.evaluation?.nextQuestions?.[0] || null;
+      setCurrentQuestion(nextQ);
+      setAdaptiveDone(
+        res.evaluation?.savedEvaluation?.status === 'Not Eligible' || !nextQ
+      );
+      if (nextQ) {
+        setChatLog((prev) => [
+          ...prev,
+          { role: 'assistant', text: isHi ? nextQ.promptHi : nextQ.promptEn, field: nextQ.field },
+        ]);
+      }
+    } catch (err) {
+      setErrorMsg(err.message || 'Could not apply saved profile.');
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const handleClearSavedProfile = () => {
+    clearSavedProfile();
+    setSavedProfile({});
+  };
+
   const totalChecklistItems = checklist?.items?.length || 1;
   const checkedCount = (checklist?.items || []).filter((it) => checkedItems[it.id]).length;
+  const ocrVerifiedCount = (checklist?.items || []).filter((it) => ocrVerifiedItems[it.id]).length;
+  const pendingChecklistCount = Math.max(0, (checklist?.items?.length || 0) - checkedCount);
   const checklistProgressPct = Math.round((checkedCount / totalChecklistItems) * 100);
 
   const showVerdict =
@@ -639,6 +693,26 @@ export default function SchemeChecker({ scheme, allSchemes = [], onSelectScheme,
                 >
                   {isHi ? 'त्वरित फ़ॉर्म' : 'Quick Form'}
                 </button>
+                {Object.keys(savedProfile).length > 0 && (
+                  <>
+                    <button
+                      type="button"
+                      className="btn btn-sm"
+                      onClick={handleApplySavedProfile}
+                      disabled={submitting}
+                    >
+                      💾 {isHi ? `सहेजी प्रोफ़ाइल लागू करें (${Object.keys(savedProfile).length})` : `Use Saved Profile (${Object.keys(savedProfile).length})`}
+                    </button>
+                    <button
+                      type="button"
+                      className="btn btn-sm"
+                      onClick={handleClearSavedProfile}
+                      disabled={submitting}
+                    >
+                      {isHi ? 'प्रोफ़ाइल साफ़ करें' : 'Clear Profile'}
+                    </button>
+                  </>
+                )}
                 {Object.keys(answers).length > 0 && (
                   <button type="button" className="btn btn-sm" onClick={handleResetAnswers} disabled={submitting}>
                     {t('checker.resetAnswers')}
@@ -1010,8 +1084,26 @@ export default function SchemeChecker({ scheme, allSchemes = [], onSelectScheme,
                 {t('checker.checklistSubtitle')}
               </p>
 
+              <div className="checklist-summary-row">
+                <span className="badge badge-success">
+                  ✓ {checkedCount} {isHi ? 'पूर्ण' : 'Done'}
+                </span>
+                <span className="badge badge-warning">
+                  ◷ {pendingChecklistCount} {isHi ? 'शेष' : 'Pending'}
+                </span>
+                <span className="badge badge-primary">
+                  📄 {ocrVerifiedCount} {isHi ? 'OCR सत्यापित' : 'OCR Verified'}
+                </span>
+                <span className="badge badge-muted">
+                  {checklistProgressPct}% {checklistProgressPct === 100 ? (isHi ? 'तैयार!' : 'Ready!') : (isHi ? 'प्रगति' : 'Complete')}
+                </span>
+              </div>
+
               <div className="progress-track" aria-hidden="true">
-                <div className="progress-fill" style={{ width: `${checklistProgressPct}%` }} />
+                <div
+                  className={`progress-fill ${checklistProgressPct === 100 ? 'complete' : ''}`}
+                  style={{ width: `${checklistProgressPct}%` }}
+                />
               </div>
 
               <div>
@@ -1020,14 +1112,28 @@ export default function SchemeChecker({ scheme, allSchemes = [], onSelectScheme,
                     item.category === 'documents' &&
                     !SENSITIVE_DOC_REGEX.test(`${item.textEn} ${item.textHi}`);
                   const docDisplayName = isHi ? item.textHi : item.textEn;
+                  const isDone = Boolean(checkedItems[item.id]);
+                  const isOcrVerified = Boolean(ocrVerifiedItems[item.id]);
+                  const statusBadge = isOcrVerified
+                    ? { cls: 'badge-success', text: isHi ? 'OCR सत्यापित' : 'Verified (OCR)' }
+                    : isDone
+                      ? { cls: 'badge-success', text: isHi ? 'पूर्ण' : 'Done' }
+                      : { cls: 'badge-warning', text: isHi ? 'शेष' : 'Pending' };
+                  const catLabels = {
+                    eligibility: isHi ? 'पात्रता' : 'Eligibility',
+                    verification: isHi ? 'सत्यापन' : 'Verification',
+                    timeline: isHi ? 'समयसीमा' : 'Deadline',
+                    documents: isHi ? 'दस्तावेज़' : 'Document',
+                    safety: isHi ? 'सुरक्षा' : 'Safety',
+                  };
                   return (
                     <div key={item.id}>
                       <label
-                        className={`checklist-item ${checkedItems[item.id] ? 'checked' : ''}`}
+                        className={`checklist-item ${isDone ? 'checked' : ''}`}
                       >
                         <input
                           type="checkbox"
-                          checked={Boolean(checkedItems[item.id])}
+                          checked={isDone}
                           onChange={(e) =>
                             setCheckedItems((prev) => ({
                               ...prev,
@@ -1036,6 +1142,16 @@ export default function SchemeChecker({ scheme, allSchemes = [], onSelectScheme,
                           }
                         />
                         <div style={{ flex: 1 }}>
+                          <div className="meta-row" style={{ gap: '0.35rem', marginBottom: '0.2rem' }}>
+                            <span className={`badge ${statusBadge.cls}`}>
+                              {statusBadge.text}
+                            </span>
+                            {item.category && (
+                              <span className="badge badge-muted">
+                                {catLabels[item.category] || item.category}
+                              </span>
+                            )}
+                          </div>
                           <span>{docDisplayName}</span>
                           <div className="citation-meta-row" style={{ marginTop: '0.2rem', justifyContent: 'space-between' }}>
                             <div className="meta-row" style={{ gap: '0.35rem' }}>
@@ -1073,8 +1189,10 @@ export default function SchemeChecker({ scheme, allSchemes = [], onSelectScheme,
                         <DocumentOcrPanel
                           schemeSlug={scheme.slug}
                           expectedDocument={item.textEn.replace(/^Keep ready for official portal submission:\s*/i, '')}
+                          userAnswers={answers}
                           onConfirmChecked={() => {
                             setCheckedItems((prev) => ({ ...prev, [item.id]: true }));
+                            setOcrVerifiedItems((prev) => ({ ...prev, [item.id]: true }));
                             setActiveOcrItem(null);
                           }}
                           onClose={() => setActiveOcrItem(null)}

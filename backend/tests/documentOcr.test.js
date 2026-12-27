@@ -154,4 +154,58 @@ describe('Optional Privacy-First Document OCR Pre-Check', () => {
     );
     expect(blurry.status).toBe('Unreadable');
   });
+
+  it('provides real-time fieldMatching feedback comparing document vs user profile answers', async () => {
+    const mismatch = await verifyDocumentWithOcr(
+      {
+        schemeSlug: nmmss.slug,
+        expectedDocument: 'Income Certificate',
+        mimeType: 'image/png',
+        fileBase64: sampleBase64,
+        userAnswers: { annualFamilyIncome: 180000 },
+      },
+      nmmss,
+      {
+        client: mockClient({
+          containsSensitiveId: false,
+          detectedDocumentType: 'Income Certificate',
+          matchesExpected: true,
+          readability: 'clear',
+          extractedSafeFacts: { annualFamilyIncome: 240000 },
+          warningsEn: [],
+          warningsHi: [],
+        }),
+      }
+    );
+
+    expect(mismatch.status).toBe('Needs Attention');
+    const incomeMatch = mismatch.fieldMatching.find((m) => m.field === 'annualFamilyIncome');
+    expect(incomeMatch?.matchStatus).toBe('mismatch');
+    expect(incomeMatch?.documentValue).toBe(240000);
+    expect(incomeMatch?.profileValue).toBe(180000);
+
+    const exact = await verifyDocumentWithOcr(
+      {
+        schemeSlug: nmmss.slug,
+        expectedDocument: 'Income Certificate',
+        mimeType: 'image/png',
+        fileBase64: sampleBase64,
+        userAnswers: { annualFamilyIncome: 240000 },
+      },
+      nmmss,
+      {
+        client: mockClient({
+          containsSensitiveId: false,
+          detectedDocumentType: 'Income Certificate',
+          matchesExpected: true,
+          readability: 'clear',
+          extractedSafeFacts: { annualFamilyIncome: 240000 },
+          warningsEn: [],
+          warningsHi: [],
+        }),
+      }
+    );
+    expect(exact.status).toBe('Ready');
+    expect(exact.fieldMatching.find((m) => m.field === 'annualFamilyIncome')?.matchStatus).toBe('matched');
+  });
 });
