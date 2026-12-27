@@ -21,7 +21,7 @@ Unlike a traditional website or an unconstrained chatbot, the system runs a 7-st
 
 ```text
 [1. Intent / Trigger]
-   User picks a scheme OR speaks in EN/HI via "Your Siri" Voice Agent
+   User picks a scheme OR speaks in EN/HI via "AI Voice Chat"
          │
          ▼
 [2. Perception — Live Official Portal Fetch (<= 10s)]
@@ -65,7 +65,7 @@ Unlike a traditional website or an unconstrained chatbot, the system runs a 7-st
 - **Live Portal Fetching & Extraction:** Fetches official `.gov.in` HTML/PDF pages (`cheerio`, `pdf-parse`) and extracts structured rules with verbatim quotes via Gemini (`@google/genai`).
 - **Grounding & Rule Comparison Guardrail:** Verifies extracted quotes exist verbatim on the source page and compares live rules against the saved MongoDB record.
 - **Deterministic Eligibility Evaluator:** Pure JavaScript rule evaluation (`backend/src/engine/`) with targeted follow-up questioning and PII blocking (no Aadhaar, PAN, or bank numbers).
-- **Voice Assistant ("Your Siri"):** Accepts English/Hindi text or audio input via `/api/voice-assistant`.
+- **Voice Assistant ("AI Voice Chat"):** Accepts English/Hindi text or audio input via `/api/voice-assistant` and reads live official pages (with snapshot/catalog fallback).
 - **Personalised Checklist & Safe Handoff:** Produces a cited checklist with official source links for human review before opening the official portal.
 - **Automated Unit Tests:** Vitest test suite covering profiles, rule comparison, seed data validation, live fetching, AI extraction, and voice assistant logic.
 

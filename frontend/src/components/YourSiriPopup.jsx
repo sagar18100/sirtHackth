@@ -489,7 +489,7 @@ export default function YourSiriPopup({ activeScheme, schemes = [], onOpenScheme
                 stopAllVoiceActivity();
                 setIsOpen(false);
               }}
-              aria-label="Close Your Siri"
+              aria-label="Close AI Voice Chat"
             >
               ✕
             </button>
@@ -585,13 +585,28 @@ export default function YourSiriPopup({ activeScheme, schemes = [], onOpenScheme
             </div>
           ))}
 
-          {replyData && (replyData.machineTranslated || replyData.officialUrl || matchedSchemeObj) && (
+          {replyData && (replyData.sourceMode || replyData.machineTranslated || replyData.officialUrl || matchedSchemeObj) && (
             <div className="siri-caption-box">
-              {replyData.machineTranslated && (
-                <div style={{ marginBottom: '0.45rem' }}>
+              <div className="meta-row" style={{ marginBottom: '0.45rem' }}>
+                {replyData.sourceMode === 'live_page' && (
+                  <span className="badge badge-success">
+                    {i18n.language === 'hi' ? 'लाइव आधिकारिक पृष्ठ' : 'Live Official Page'}
+                  </span>
+                )}
+                {replyData.sourceMode === 'corpus_snapshot' && (
+                  <span className="badge badge-primary">
+                    {i18n.language === 'hi' ? 'सहेजा आधिकारिक स्नैपशॉट' : 'Saved Official Snapshot'}
+                  </span>
+                )}
+                {replyData.sourceMode === 'saved_catalog' && (
+                  <span className="badge badge-muted">
+                    {i18n.language === 'hi' ? 'सहेजा डेटा कैटलॉग' : 'Saved Catalog'}
+                  </span>
+                )}
+                {replyData.machineTranslated && (
                   <span className="badge badge-muted">{t('yourSiri.machineTranslated')}</span>
-                </div>
-              )}
+                )}
+              </div>
 
               <div className="meta-row" style={{ justifyContent: 'space-between' }}>
                 {replyData.officialUrl && (
