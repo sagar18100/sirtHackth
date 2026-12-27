@@ -153,14 +153,6 @@ export default function App() {
 
         {!loading && !error && !showEvalReport && !selectedCategory && !selectedScheme && (
           <>
-            <AgentPipelineBanner />
-            <AgentDiscoveryBox
-              schemes={schemes}
-              onSelectScheme={(scheme) => {
-                setSelectedCategory(scheme.category);
-                setSelectedScheme(scheme);
-              }}
-            />
             <CategoryGrid
               schemes={schemes}
               countsByCategory={countsByCategory}
@@ -173,6 +165,16 @@ export default function App() {
                 setSelectedScheme(scheme);
               }}
             />
+            <div style={{ marginTop: '1.5rem' }}>
+              <AgentPipelineBanner />
+              <AgentDiscoveryBox
+                schemes={schemes}
+                onSelectScheme={(scheme) => {
+                  setSelectedCategory(scheme.category);
+                  setSelectedScheme(scheme);
+                }}
+              />
+            </div>
           </>
         )}
 

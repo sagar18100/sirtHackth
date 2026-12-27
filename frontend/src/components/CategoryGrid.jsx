@@ -57,17 +57,38 @@ export default function CategoryGrid({
     });
   }, [schemes, searchQuery]);
 
+  const activeCategoriesCount = Object.keys(countsByCategory || {}).filter(
+    (k) => (countsByCategory[k] || 0) > 0
+  ).length;
+  const readableSourcesCount = schemes.filter((s) => s.corpusStatus?.readable).length;
+
+  const scrollToAgent = () => {
+    const el = document.getElementById('agent-discovery-section');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      const input = el.querySelector('input');
+      if (input) input.focus({ preventScroll: true });
+    }
+  };
+
   return (
     <section className="fade-in">
-      <div className="hero-panel">
+      <div className="hero-panel hero-panel-centered">
         <span className="badge badge-primary">{t('benefitsPage.heroBadge')}</span>
         <h2>{t('benefitsPage.heading')}</h2>
         <p>{t('benefitsPage.subheading')}</p>
 
-        <div className="search-bar">
+        <div className="hero-cta-row">
+          <button type="button" className="btn btn-primary btn-hero" onClick={scrollToAgent}>
+            {isHi ? 'मेरे लिए योजनाएं खोजें →' : 'Find Schemes For You →'}
+          </button>
+        </div>
+
+        <div className="search-bar" style={{ width: '100%', maxWidth: '720px' }}>
           <input
             type="search"
             className="search-input"
+            style={{ borderRadius: '999px', paddingLeft: '1.15rem' }}
             placeholder={t('benefitsPage.searchPlaceholder')}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
@@ -77,6 +98,7 @@ export default function CategoryGrid({
             <button
               type="button"
               className="btn"
+              style={{ borderRadius: '999px' }}
               onClick={() => setSearchQuery('')}
             >
               {t('benefitsPage.clearSearch')}
@@ -85,7 +107,7 @@ export default function CategoryGrid({
         </div>
 
         {quickTags.length > 0 && (
-          <div className="quick-chips-row">
+          <div className="quick-chips-row" style={{ justifyContent: 'center' }}>
             <span className="quick-chips-label">{t('benefitsPage.quickTagsLabel')}</span>
             {quickTags.map((tag) => (
               <button
@@ -103,6 +125,26 @@ export default function CategoryGrid({
             ))}
           </div>
         )}
+      </div>
+
+      <div className="stats-strip" aria-label="Platform Stats">
+        <div className="stat-tile">
+          <div className="stat-value">{schemes.length}</div>
+          <div className="stat-label">{isHi ? 'कुल योजनाएं' : 'Total Schemes'}</div>
+        </div>
+        <div className="stat-tile">
+          <div className="stat-value">{activeCategoriesCount}</div>
+          <div className="stat-label">{isHi ? 'सक्रिय श्रेणियां' : 'Active Categories'}</div>
+        </div>
+        <div className="stat-tile">
+          <div className="stat-value">{readableSourcesCount}/{schemes.length}</div>
+          <div className="stat-label">{isHi ? 'पठनीय आधिकारिक स्रोत' : 'Official Sources Readable'}</div>
+        </div>
+      </div>
+
+      <div className="section-header-centered">
+        <h2>{isHi ? 'श्रेणी के अनुसार योजनाएं खोजें' : 'Find Schemes Based on Categories'}</h2>
+        <p>{isHi ? 'अपनी श्रेणी चुनें या ऊपर AI एजेंट से पूछें' : 'Select a citizen category below to browse verified schemes & eligibility rules'}</p>
       </div>
 
       {recentSchemes.length > 0 && !searchQuery.trim() && (

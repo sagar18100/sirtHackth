@@ -43,7 +43,7 @@ export default function AgentDiscoveryBox({ schemes = [], onSelectScheme }) {
   };
 
   return (
-    <section className="card fade-in">
+    <section id="agent-discovery-section" className="card fade-in">
       <div className="meta-row" style={{ justifyContent: 'space-between', marginBottom: '0.45rem' }}>
         <div className="meta-row">
           <span className="badge badge-primary">AI Orchestrator • Tool Calling</span>
