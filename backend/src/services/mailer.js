@@ -127,6 +127,35 @@ export async function sendPasswordResetEmail({ to, resetToken, appUrl }) {
     'This token expires in 30 minutes. If you did not request this, ignore this email.',
   ].join('\n');
 
+  // Prefer HTTPS email API (Resend, port 443) when configured — Render Free blocks outbound SMTP ports 465/587
+  if (isResendConfigured()) {
+    const response = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        from: process.env.EMAIL_FROM,
+        to: [to],
+        subject,
+        text,
+      }),
+    });
+
+    if (!response.ok) {
+      const errBody = await response.text().catch(() => '');
+      return {
+        sent: false,
+        emailConfigured: true,
+        provider: 'resend',
+        reason: `Email provider returned HTTP ${response.status}${errBody ? `: ${errBody.slice(0, 140)}` : '.'}`,
+      };
+    }
+
+    return { sent: true, emailConfigured: true, provider: 'resend' };
+  }
+
   if (isSmtpConfigured()) {
     const from = process.env.EMAIL_FROM || process.env.SMTP_USER;
     try {
@@ -145,33 +174,14 @@ export async function sendPasswordResetEmail({ to, resetToken, appUrl }) {
         sent: false,
         emailConfigured: true,
         provider: 'smtp',
-        reason: err.message,
+        reason: `${err.message} (Note: Render Free tier blocks outbound SMTP ports 465/587 — set RESEND_API_KEY to send over HTTPS.)`,
       };
     }
   }
 
-  const response = await fetch('https://api.resend.com/emails', {
-    method: 'POST',
-    headers: {
-      Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({
-      from: process.env.EMAIL_FROM,
-      to: [to],
-      subject,
-      text,
-    }),
-  });
-
-  if (!response.ok) {
-    return {
-      sent: false,
-      emailConfigured: true,
-      provider: 'resend',
-      reason: `Email provider returned HTTP ${response.status}.`,
-    };
-  }
-
-  return { sent: true, emailConfigured: true, provider: 'resend' };
+  return {
+    sent: false,
+    emailConfigured: false,
+    reason: 'No email provider configured.',
+  };
 }
