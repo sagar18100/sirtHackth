@@ -2,7 +2,8 @@
 
 > **Problem Statement:** `Open Innovation – Scheme Discovery and Application Planning Agent` *(replace with exact Problem Statement ID & Title if submitted under one of the 55 listed statements)*  
 > **Event:** HyperLearningTech Winter Hackathon '26 (26–27 December 2026)  
-> **Live App (Vercel):** https://sirt-hackth.vercel.app  
+> **Live App (Custom Domain):** https://www.shivamai.site  
+> **Vercel Mirror:** https://sirt-hackth.vercel.app  
 > **Backend API Health (Render):** https://sirthackth.onrender.com/api/health
 
 ---
@@ -164,7 +165,7 @@ npm run build          # Production build to dist/
 
 ## 8. Deployment Summary (Vercel + Render)
 
-- **Backend (Render Web Service):** Root `backend`, Build `npm install`, Start `npm start`, Health Check `/api/health`. Environment vars: `MONGODB_URI`, `GEMINI_API_KEY`, `GEMINI_MODEL`, `AUTH_JWT_SECRET`, `CORS_ORIGIN=https://sirt-hackth.vercel.app`, `APP_URL=https://sirt-hackth.vercel.app`, and email keys (`RESEND_API_KEY` + `EMAIL_FROM` recommended on Render Free tier, or `SMTP_*`).
+- **Backend (Render Web Service):** Root `backend`, Build `npm install`, Start `npm start`, Health Check `/api/health`. Environment vars: `MONGODB_URI`, `GEMINI_API_KEY`, `GEMINI_MODEL`, `AUTH_JWT_SECRET`, `CORS_ORIGIN=https://www.shivamai.site,https://shivamai.site,https://sirt-hackth.vercel.app`, `APP_URL=https://www.shivamai.site`, and email keys (`RESEND_API_KEY` + `EMAIL_FROM` recommended on Render Free tier, or `SMTP_*`).
 - **Frontend (Vercel Vite Project):** Root `frontend`, Build `npm run build`, Output `dist`. Environment var: `VITE_API_BASE_URL=https://sirthackth.onrender.com`.
 
 ## 9. Seed Data, Simulated Data & Verification Notice
